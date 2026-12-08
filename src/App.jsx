@@ -3274,7 +3274,10 @@ REPONSE: 0
 NATURE: Nom de la nature travaillée
 EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
 [[/QCM]]
-(REPONSE est l'index 0, 1, 2 ou 3 de la bonne réponse dans OPTIONS. Vérifie toujours que REPONSE correspond exactement au bon choix !)`;
+(REPONSE est l'index 0, 1, 2 ou 3 de la bonne réponse dans OPTIONS. Vérifie toujours que REPONSE correspond exactement au bon choix !)
+
+RAPPEL CRITIQUE AVANT DE RÉPONDRE :
+Si le dernier message de l'utilisateur n'est PAS une question sur la grammaire française ou un exercice GrammaMaître, tu DOIS commencer ta réponse par [[HORS_SUJET]] (et rien avant). Si l'utilisateur insiste hors sujet, commence par [[BLOQUER]] au lieu de [[HORS_SUJET]].`;
   }, [liveContext, progress]);
 
   const saveApiKey = (e) => {
@@ -3320,12 +3323,18 @@ EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
 
     try {
       const replyRaw = await callGeminiWithBackoff(buildSystemPrompt(), newMessages.slice(-10), apiKey);
-      const isOffTopic = /\[\[HORS_SUJET\]\]/i.test(replyRaw);
-      const cleanedReply = replyRaw.replace(/\[\[HORS_SUJET\]\]\s*/gi, '').trim();
+      const forceBlock = /\[\[BLOQUER\]\]/i.test(replyRaw);
+      const hasOffTopicTag = /\[\[HORS_SUJET\]\]/i.test(replyRaw);
+      const looksLikeRefusal =
+        /(uniquement|exclusivement|seulement).{0,40}(grammaire|français)|hors[\s-]sujet|ne (peux|dois|réponds|traite).{0,35}(que|qu').{0,35}grammaire/i.test(
+          replyRaw
+        );
+      const isOffTopic = forceBlock || hasOffTopicTag || looksLikeRefusal;
+      const cleanedReply = replyRaw.replace(/\[\[(HORS_SUJET|BLOQUER)\]\]\s*/gi, '').trim();
 
       if (isOffTopic) {
         const nextStreak = offTopicStreak + 1;
-        if (nextStreak >= 2) {
+        if (forceBlock || nextStreak >= 2) {
           const until = Date.now() + 60_000;
           setLockedUntil(until);
           setRemainingLockSec(60);
