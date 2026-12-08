@@ -21,7 +21,6 @@ import {
   Timer,
   RefreshCw,
   Key,
-  Wifi,
   Share2,
   Download,
   Copy,
@@ -1652,6 +1651,8 @@ function mapNatureNameToId(name) {
 const STORAGE_KEY = 'grammamaitre_zen_v3';
 const API_KEY_STORAGE = 'grammamaitre_gemini_api_key_v1';
 const P2P_PREFIX = 'grammamaitre-key-v1-';
+const NTFY_BASE = 'https://ntfy.sh';
+const NTFY_WS_BASE = 'wss://ntfy.sh';
 
 function loadApiKey() {
   try {
@@ -1711,7 +1712,7 @@ function loadPeerJS() {
     const tryLoad = (idx) => {
       if (idx >= urls.length) {
         peerJsLoaderPromise = null;
-        reject(new Error('Impossible de charger le module P2P (vérifie ta connexion internet).'));
+        reject(new Error('Module WebRTC indisponible.'));
         return;
       }
       const script = document.createElement('script');
@@ -1736,11 +1737,288 @@ const PEER_CONFIG = {
     iceServers: [
       { urls: 'stun:stun.l.google.com:19302' },
       { urls: 'stun:stun1.l.google.com:19302' },
-      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' },
       { urls: 'stun:global.stun.twilio.com:3478' }
     ]
   }
 };
+
+function bytesToBase64(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function generateEcdhPair() {
+  if (typeof window === 'undefined' || !window.crypto?.subtle) return null;
+  try {
+    const pair = await window.crypto.subtle.generateKey(
+      { name: 'ECDH', namedCurve: 'P-256' },
+      true,
+      ['deriveBits']
+    );
+    const pubJwk = await window.crypto.subtle.exportKey('jwk', pair.publicKey);
+    return { privateKey: pair.privateKey, pubJwk };
+  } catch {
+    return null;
+  }
+}
+
+async function deriveEcdhAesKey(privateKey, peerPubJwk, reqId) {
+  const peerKey = await window.crypto.subtle.importKey(
+    'jwk',
+    peerPubJwk,
+    { name: 'ECDH', namedCurve: 'P-256' },
+    false,
+    []
+  );
+  const sharedBits = await window.crypto.subtle.deriveBits(
+    { name: 'ECDH', public: peerKey },
+    privateKey,
+    256
+  );
+  const reqBytes = new TextEncoder().encode(reqId || '');
+  const combined = new Uint8Array(sharedBits.byteLength + reqBytes.length);
+  combined.set(new Uint8Array(sharedBits), 0);
+  combined.set(reqBytes, sharedBits.byteLength);
+  const keyBuf = await window.crypto.subtle.digest('SHA-256', combined);
+  return window.crypto.subtle.importKey('raw', keyBuf, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+
+async function deriveRelayContext(code) {
+  const clean = code.trim().toUpperCase();
+  const enc = new TextEncoder();
+  let topicHash = '';
+  let cryptoKey = null;
+
+  if (typeof window !== 'undefined' && window.crypto?.subtle) {
+    const hashBuf = await window.crypto.subtle.digest('SHA-256', enc.encode(`gm-relay-topic-v3-${clean}`));
+    topicHash = Array.from(new Uint8Array(hashBuf))
+      .slice(0, 12)
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    const keyBuf = await window.crypto.subtle.digest('SHA-256', enc.encode(`gm-relay-aes-v3-${clean}`));
+    cryptoKey = await window.crypto.subtle.importKey('raw', keyBuf, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+  } else {
+    topicHash = `fallback-${clean.toLowerCase()}`;
+  }
+
+  return { topic: `gm-key-${topicHash}`, cryptoKey };
+}
+
+async function encryptPayload(cryptoKey, payloadObj) {
+  const jsonBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+  if (!cryptoKey || typeof window === 'undefined' || !window.crypto?.subtle) {
+    return `plain:${bytesToBase64(jsonBytes)}`;
+  }
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const cipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoKey, jsonBytes);
+  const combined = new Uint8Array(iv.length + cipherBuf.byteLength);
+  combined.set(iv, 0);
+  combined.set(new Uint8Array(cipherBuf), iv.length);
+  return `aes:${bytesToBase64(combined)}`;
+}
+
+async function decryptPayload(cryptoKey, rawStr) {
+  if (!rawStr || typeof rawStr !== 'string') return null;
+  try {
+    if (rawStr.startsWith('plain:')) {
+      const json = new TextDecoder().decode(base64ToBytes(rawStr.slice(6)));
+      return JSON.parse(json);
+    }
+    if (rawStr.startsWith('aes:') && cryptoKey && typeof window !== 'undefined' && window.crypto?.subtle) {
+      const bytes = base64ToBytes(rawStr.slice(4));
+      if (bytes.length <= 12) return null;
+      const iv = bytes.slice(0, 12);
+      const data = bytes.slice(12);
+      const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, cryptoKey, data);
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+async function sendRelayMessage(topic, cryptoKey, payloadObj) {
+  const body = await encryptPayload(cryptoKey, payloadObj);
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`${NTFY_BASE}/${topic}`, {
+        method: 'POST',
+        body
+      });
+      if (res.ok) return;
+      lastErr = new Error(`Relay HTTP ${res.status}`);
+    } catch (err) {
+      lastErr = err;
+    }
+    if (attempt === 0) await new Promise((r) => setTimeout(r, 500));
+  }
+  throw lastErr;
+}
+
+// Souscription multi-transport résiliente pour mobile & PC :
+// WebSocket -> EventSource (fallback) + catch-up polling HTTPS et reprise sur visibilitychange.
+function subscribeRelayChannel({ topic, cryptoKey, initialSince = '20s', onPayload }) {
+  let closed = false;
+  const seenMsgIds = new Set();
+  let sinceCursor = initialSince;
+  let ws = null;
+  let es = null;
+  let pollTimer = null;
+  let pollInFlight = false;
+  let pollDelayMs = 2500;
+
+  const processEventJson = async (rawLine) => {
+    if (closed || !rawLine) return;
+    try {
+      const parsed = JSON.parse(rawLine);
+      if (!parsed || typeof parsed !== 'object') return;
+      if (parsed.event === 'open' && typeof parsed.time === 'number' && sinceCursor === initialSince) {
+        // Ancre le curseur sur l'horloge serveur pour éviter tout décalage d'horloge locale
+        sinceCursor = String(Math.max(1, parsed.time - 15));
+        return;
+      }
+      if (parsed.event !== 'message' || !parsed.message) return;
+      if (parsed.id) {
+        if (seenMsgIds.has(parsed.id)) return;
+        seenMsgIds.add(parsed.id);
+      }
+      if (typeof parsed.time === 'number') {
+        sinceCursor = String(Math.max(1, parsed.time - 1));
+      }
+      const payload = await decryptPayload(cryptoKey, parsed.message);
+      if (payload && !closed) onPayload(payload);
+    } catch {
+      // ignore
+    }
+  };
+
+  const pollOnce = async () => {
+    if (closed || pollInFlight) return;
+    pollInFlight = true;
+    try {
+      const res = await fetch(`${NTFY_BASE}/${topic}/json?poll=1&since=${encodeURIComponent(sinceCursor)}`, {
+        cache: 'no-store'
+      });
+      if (res.status === 429) {
+        pollDelayMs = 6000;
+        return;
+      }
+      if (!res.ok) return;
+      pollDelayMs = 2500;
+      const text = await res.text();
+      if (!text.trim()) return;
+      const lines = text.trim().split('\n');
+      for (const line of lines) {
+        await processEventJson(line);
+      }
+    } catch {
+      // ignore transient network errors during poll
+    } finally {
+      pollInFlight = false;
+    }
+  };
+
+  const schedulePoll = () => {
+    if (closed) return;
+    pollTimer = setTimeout(async () => {
+      await pollOnce();
+      schedulePoll();
+    }, pollDelayMs);
+  };
+
+  const openSseFallback = () => {
+    if (closed || es || typeof EventSource === 'undefined') return;
+    try {
+      es = new EventSource(`${NTFY_BASE}/${topic}/sse?since=${encodeURIComponent(sinceCursor)}`);
+      es.addEventListener('message', (ev) => processEventJson(ev.data));
+      es.addEventListener('open', (ev) => {
+        if (ev?.data) processEventJson(ev.data);
+      });
+    } catch {
+      // polling handles delivery
+    }
+  };
+
+  const openRealtime = () => {
+    if (closed) return;
+    if (typeof WebSocket !== 'undefined') {
+      try {
+        let openedOnce = false;
+        ws = new WebSocket(`${NTFY_WS_BASE}/${topic}/ws?since=${encodeURIComponent(sinceCursor)}`);
+        ws.addEventListener('open', () => {
+          openedOnce = true;
+        });
+        ws.addEventListener('message', (ev) => processEventJson(ev.data));
+        ws.addEventListener('error', () => {
+          if (!openedOnce && !closed) openSseFallback();
+        });
+        ws.addEventListener('close', () => {
+          ws = null;
+          if (!closed && !es) openSseFallback();
+        });
+        return;
+      } catch {
+        // fallback to SSE
+      }
+    }
+    openSseFallback();
+  };
+
+  const handleResume = () => {
+    if (closed) return;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    pollOnce();
+    if (!ws && !es) openRealtime();
+  };
+
+  openRealtime();
+  schedulePoll();
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', handleResume);
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('focus', handleResume);
+  }
+
+  return () => {
+    closed = true;
+    if (pollTimer) clearTimeout(pollTimer);
+    if (ws) {
+      try {
+        ws.close();
+      } catch {
+        // ignore
+      }
+      ws = null;
+    }
+    if (es) {
+      try {
+        es.close();
+      } catch {
+        // ignore
+      }
+      es = null;
+    }
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', handleResume);
+    }
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('focus', handleResume);
+    }
+  };
+}
 
 const DEFAULT_PROGRESS = {
   completedSteps: [],
@@ -1980,16 +2258,11 @@ export default function App() {
 
               <button
                 onClick={() => setShowKeyModal(true)}
-                className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold border transition shrink-0 ${
-                  apiKey
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
-                    : 'bg-white border-[#E7E5E0] text-stone-600 hover:border-indigo-300 hover:text-indigo-700'
-                }`}
-                title="Clé API & Partage P2P"
+                className="p-2 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition shrink-0"
+                title="Clé API"
+                aria-label="Paramètres clé API"
               >
-                <span className={`w-2 h-2 rounded-full ${apiKey ? 'bg-emerald-500' : 'bg-amber-400'}`} />
-                <Wifi className="w-3.5 h-3.5" />
-                <span>{apiKey ? 'Clé / P2P' : 'P2P Clé'}</span>
+                <Key className="w-4 h-4" />
               </button>
             </div>
           </header>
@@ -2139,9 +2412,9 @@ export default function App() {
         </>
       )}
 
-      {/* MODAL CLÉ API & PARTAGE P2P */}
+      {/* MODAL CLÉ API */}
       {showKeyModal && (
-        <ApiKeyP2PModal
+        <ApiKeyModal
           apiKey={apiKey}
           onSaveKey={handleUpdateApiKey}
           onClose={() => setShowKeyModal(false)}
@@ -3401,7 +3674,7 @@ EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
     } catch (err) {
       const isNoKey = err?.message === 'NO_API_KEY';
       const errText = isNoKey
-        ? 'Aucune clé API n\'est configurée sur cet appareil. Clique sur « Clé / P2P » en haut pour entrer ta clé ou la recevoir par code P2P depuis un autre appareil connecté !'
+        ? 'Aucune clé API n\'est configurée. Clique sur l\'icône clé en haut pour en ajouter une.'
         : 'Désolé, je n\'ai pas réussi à joindre l\'assistant pour le moment. Vérifie ta clé API ou réessaie dans un instant.';
       setMessages((prev) => [...prev, { role: 'assistant', rawText: errText, segments: [{ type: 'text', content: errText }] }]);
     } finally {
@@ -3429,18 +3702,15 @@ EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
           <Sparkles className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-indigo-600 sm:text-stone-400" />
           <span className="text-sm sm:text-xs font-semibold text-[#1C1917]">Assistant grammaire</span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => onOpenKeyModal?.()}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
-              apiKey
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                : 'bg-amber-50 border-amber-200 text-amber-800'
-            }`}
+            className="p-1.5 sm:p-1 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition"
+            title="Clé API"
+            aria-label="Configurer la clé API"
           >
-            <Wifi className="w-3 h-3" />
-            {apiKey ? 'Clé active' : 'Recevoir clé P2P'}
+            <Key className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
           </button>
           <button
             onClick={() => setOpen(false)}
@@ -3453,14 +3723,14 @@ EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
       </div>
 
       {!apiKey && (
-        <div className="px-4 py-2.5 bg-amber-50/90 border-b border-amber-200/70 flex items-center justify-between gap-2 text-xs text-amber-950">
-          <span>Clé API requise pour l'IA.</span>
+        <div className="px-4 py-2 bg-stone-50 border-b border-[#E7E5E0] flex items-center justify-between gap-2 text-xs text-stone-600">
+          <span>Clé API non configurée.</span>
           <button
             type="button"
             onClick={() => onOpenKeyModal?.()}
-            className="px-2.5 py-1 rounded-xl bg-amber-900 text-white font-semibold text-[11px] shrink-0 active:scale-95 transition"
+            className="px-2.5 py-1 rounded-xl bg-[#1C1917] text-white font-medium text-[11px] shrink-0 active:scale-95 transition"
           >
-            Connecter / P2P
+            Configurer
           </button>
         </div>
       )}
@@ -3577,27 +3847,33 @@ EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
 }
 
 // ============================================================================
-// 13. PARTAGE P2P DE CLÉ API (WEBRTC / PEERJS — COMPATIBLE TOUS APPAREILS)
+// 13. GESTION CLÉ API & TRANSFERT MULTI-APPAREILS (DOUBLE TECHNO PC/MOBILE)
 // ============================================================================
 
-function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
-  const [mode, setMode] = useState(apiKey ? 'share' : 'receive'); // 'receive' | 'share' | 'manual'
+function ApiKeyModal({ apiKey, onSaveKey, onClose }) {
+  const [mode, setMode] = useState('manual'); // 'manual' | 'receive' | 'share'
 
   // --- État Partage (Host) ---
   const [shareCode, setShareCode] = useState('');
   const [hostStatus, setHostStatus] = useState('idle'); // 'idle' | 'starting' | 'waiting' | 'error'
   const [hostError, setHostError] = useState('');
   const [copied, setCopied] = useState(false);
-  const [pendingReq, setPendingReq] = useState(null); // { conn, deviceName }
+  const [pendingReq, setPendingReq] = useState(null); // { reqId, deviceName, pubJwk?, conn? }
   const [sentCount, setSentCount] = useState(0);
   const hostPeerRef = useRef(null);
+  const hostRelayUnsubRef = useRef(null);
+  const hostRelayRef = useRef(null); // { topic, cryptoKey, senderId }
+  const seenReqIdsRef = useRef(new Set());
 
   // --- État Réception (Client) ---
   const [codeInput, setCodeInput] = useState('');
   const [clientStatus, setClientStatus] = useState('idle'); // 'idle' | 'connecting' | 'waiting_approval' | 'success' | 'error'
   const [clientMessage, setClientMessage] = useState('');
   const clientPeerRef = useRef(null);
+  const clientRelayUnsubRef = useRef(null);
   const clientTimeoutRef = useRef(null);
+  const clientRetryTimerRef = useRef(null);
+  const clientDoneRef = useRef(false);
 
   // --- État Manuel ---
   const [manualKey, setManualKey] = useState(apiKey || '');
@@ -3612,6 +3888,16 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
       }
       hostPeerRef.current = null;
     }
+    if (hostRelayUnsubRef.current) {
+      try {
+        hostRelayUnsubRef.current();
+      } catch {
+        // ignore
+      }
+      hostRelayUnsubRef.current = null;
+    }
+    hostRelayRef.current = null;
+    seenReqIdsRef.current.clear();
     setPendingReq(null);
     setHostStatus('idle');
     setShareCode('');
@@ -3622,6 +3908,10 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
       clearTimeout(clientTimeoutRef.current);
       clientTimeoutRef.current = null;
     }
+    if (clientRetryTimerRef.current) {
+      clearTimeout(clientRetryTimerRef.current);
+      clientRetryTimerRef.current = null;
+    }
     if (clientPeerRef.current) {
       try {
         clientPeerRef.current.destroy();
@@ -3629,6 +3919,14 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
         // ignore
       }
       clientPeerRef.current = null;
+    }
+    if (clientRelayUnsubRef.current) {
+      try {
+        clientRelayUnsubRef.current();
+      } catch {
+        // ignore
+      }
+      clientRelayUnsubRef.current = null;
     }
   }, []);
 
@@ -3649,10 +3947,10 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
     setMode(nextMode);
   };
 
-  // --- Démarrer le partage P2P (Host) ---
+  // --- Démarrer le partage (Double techno : Relais WSS/SSE/Polling E2EE + WebRTC P2P) ---
   const startSharing = async () => {
     if (!apiKey) {
-      setHostError('Entre d\'abord ta clé API dans l\'onglet « Ma clé » pour pouvoir la partager.');
+      setHostError('Ajoute d\'abord ta clé dans l\'onglet « Ma clé ».');
       setHostStatus('error');
       return;
     }
@@ -3661,79 +3959,187 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
     setHostStatus('starting');
 
     try {
-      const Peer = await loadPeerJS();
       const code = generateP2PCode(5);
-      const peer = new Peer(`${P2P_PREFIX}${code}`, PEER_CONFIG);
-      hostPeerRef.current = peer;
+      const senderId = `host_${Math.random().toString(36).slice(2, 10)}`;
+      const { topic, cryptoKey } = await deriveRelayContext(code);
+      hostRelayRef.current = { topic, cryptoKey, senderId };
 
-      peer.on('open', () => {
-        setShareCode(code);
-        setHostStatus('waiting');
-      });
-
-      peer.on('connection', (conn) => {
-        conn.on('data', (data) => {
-          if (data && data.type === 'REQUEST_KEY') {
-            setPendingReq({
-              conn,
-              deviceName: typeof data.deviceName === 'string' ? data.deviceName : 'Un appareil'
-            });
+      const handleIncomingRequest = (reqId, deviceName, pubJwk = null, conn = null) => {
+        const key = reqId || `${deviceName}_${Date.now()}`;
+        if (seenReqIdsRef.current.has(key)) {
+          if (conn || pubJwk) {
+            setPendingReq((curr) =>
+              curr && curr.reqId === key
+                ? { ...curr, conn: conn || curr.conn, pubJwk: pubJwk || curr.pubJwk }
+                : curr
+            );
           }
-        });
-        conn.on('close', () => {
-          setPendingReq((curr) => (curr && curr.conn === conn ? null : curr));
-        });
-      });
-
-      peer.on('error', (err) => {
-        if (err?.type === 'unavailable-id') {
-          startSharing();
           return;
         }
-        setHostError('Erreur P2P : impossible d\'ouvrir la session. Vérifie ta connexion internet.');
-        setHostStatus('error');
+        seenReqIdsRef.current.add(key);
+        setPendingReq({
+          reqId: key,
+          deviceName: typeof deviceName === 'string' ? deviceName : 'Un appareil',
+          pubJwk,
+          conn
+        });
+      };
+
+      // Techno 1 : Relais chiffré multi-transport (WebSocket -> SSE -> Polling HTTPS)
+      hostRelayUnsubRef.current = subscribeRelayChannel({
+        topic,
+        cryptoKey,
+        initialSince: '20s',
+        onPayload: (payload) => {
+          if (!payload || payload.senderId === senderId) return;
+          if (payload.type === 'REQUEST_KEY') {
+            handleIncomingRequest(payload.reqId, payload.deviceName, payload.pubJwk || null, null);
+          }
+        }
       });
+
+      setShareCode(code);
+      setHostStatus('waiting');
+
+      // Techno 2 : WebRTC P2P direct (en parallèle, compatible mobile via serialization: 'json')
+      loadPeerJS()
+        .then((Peer) => {
+          if (!hostRelayRef.current || hostRelayRef.current.senderId !== senderId) return;
+          const peer = new Peer(`${P2P_PREFIX}${code}`, PEER_CONFIG);
+          hostPeerRef.current = peer;
+
+          peer.on('disconnected', () => {
+            if (!peer.destroyed) {
+              try {
+                peer.reconnect();
+              } catch {
+                // ignore
+              }
+            }
+          });
+
+          peer.on('connection', (conn) => {
+            conn.on('data', (data) => {
+              if (data && data.type === 'REQUEST_KEY') {
+                handleIncomingRequest(data.reqId, data.deviceName, data.pubJwk || null, conn);
+              }
+            });
+          });
+
+          peer.on('error', () => {
+            // Silencieux : le relais chiffré reste actif
+          });
+        })
+        .catch(() => {
+          // Silencieux : le relais chiffré reste actif
+        });
     } catch (err) {
-      setHostError(err?.message || 'Impossible d\'initialiser le partage P2P.');
+      setHostError(err?.message || 'Impossible de générer le code.');
       setHostStatus('error');
     }
   };
 
-  const handleApproveRequest = () => {
+  const handleApproveRequest = async () => {
     if (!pendingReq) return;
-    try {
-      pendingReq.conn.send({ type: 'API_KEY', apiKey });
-      setSentCount((c) => c + 1);
-      const connToClose = pendingReq.conn;
-      setTimeout(() => {
-        try {
-          connToClose.close();
-        } catch {
-          // ignore
-        }
-      }, 1200);
-    } catch {
-      setHostError('Échec de l\'envoi de la clé. Demande à l\'autre appareil de réessayer.');
-    }
+    const req = pendingReq;
     setPendingReq(null);
+    let sent = false;
+
+    const senderId = hostRelayRef.current?.senderId || 'host';
+    let responsePayload = {
+      type: 'API_KEY',
+      reqId: req.reqId,
+      senderId,
+      apiKey
+    };
+
+    // Chiffrement éphémère ECDH P-256 si les deux appareils sont en contexte sécurisé (HTTPS)
+    if (req.pubJwk && typeof window !== 'undefined' && window.crypto?.subtle) {
+      try {
+        const hostEcdh = await generateEcdhPair();
+        if (hostEcdh) {
+          const sharedAes = await deriveEcdhAesKey(hostEcdh.privateKey, req.pubJwk, req.reqId);
+          const encApiKey = await encryptPayload(sharedAes, { apiKey });
+          responsePayload = {
+            type: 'API_KEY',
+            reqId: req.reqId,
+            senderId,
+            hostPubJwk: hostEcdh.pubJwk,
+            encApiKey
+          };
+        }
+      } catch {
+        // Fallback sur l'enveloppe AES-GCM du relais
+      }
+    }
+
+    // Envoi via WebRTC P2P si canal ouvert
+    if (req.conn && req.conn.open) {
+      try {
+        req.conn.send(responsePayload);
+        sent = true;
+        setTimeout(() => {
+          try {
+            req.conn.close();
+          } catch {
+            // ignore
+          }
+        }, 1500);
+      } catch {
+        // le relais prend le relais
+      }
+    }
+
+    // Envoi via Relais chiffré multi-transport
+    if (hostRelayRef.current) {
+      try {
+        const { topic, cryptoKey } = hostRelayRef.current;
+        await sendRelayMessage(topic, cryptoKey, responsePayload);
+        sent = true;
+      } catch {
+        // ignore si WebRTC a déjà envoyé
+      }
+    }
+
+    if (sent) {
+      setSentCount((c) => c + 1);
+    } else {
+      setHostError('Échec de l\'envoi. Demande à l\'autre appareil de réessayer.');
+    }
   };
 
-  const handleRejectRequest = () => {
+  const handleRejectRequest = async () => {
     if (!pendingReq) return;
-    try {
-      pendingReq.conn.send({ type: 'REJECTED' });
-      const connToClose = pendingReq.conn;
-      setTimeout(() => {
-        try {
-          connToClose.close();
-        } catch {
-          // ignore
-        }
-      }, 400);
-    } catch {
-      // ignore
-    }
+    const req = pendingReq;
     setPendingReq(null);
+    const senderId = hostRelayRef.current?.senderId || 'host';
+
+    if (req.conn && req.conn.open) {
+      try {
+        req.conn.send({ type: 'REJECTED', reqId: req.reqId, senderId });
+        setTimeout(() => {
+          try {
+            req.conn.close();
+          } catch {
+            // ignore
+          }
+        }, 400);
+      } catch {
+        // ignore
+      }
+    }
+    if (hostRelayRef.current) {
+      try {
+        const { topic, cryptoKey } = hostRelayRef.current;
+        await sendRelayMessage(topic, cryptoKey, {
+          type: 'REJECTED',
+          reqId: req.reqId,
+          senderId
+        });
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const handleCopyCode = async () => {
@@ -3747,75 +4153,189 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
     }
   };
 
-  // --- Demander la clé via code P2P (Client / Mobile) ---
+  // --- Demander la clé via code (Double techno : Relais WSS/SSE/Polling E2EE + WebRTC P2P) ---
   const requestKeyByCode = async (e) => {
     if (e) e.preventDefault();
     const cleaned = codeInput.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (cleaned.length < 4 || cleaned.length > 5) {
       setClientStatus('error');
-      setClientMessage('Entre le code de 4 ou 5 lettres/chiffres affiché sur l\'autre écran.');
+      setClientMessage('Entre le code de 4 ou 5 caractères affiché sur l\'autre appareil.');
       return;
     }
 
     cleanupClient();
+    clientDoneRef.current = false;
     setClientStatus('connecting');
-    setClientMessage('Connexion P2P en cours...');
+    setClientMessage('Envoi de la demande...');
 
-    try {
-      const Peer = await loadPeerJS();
-      const peer = new Peer(PEER_CONFIG);
-      clientPeerRef.current = peer;
+    const reqId = `req_${Math.random().toString(36).slice(2, 10)}`;
+    const senderId = `client_${Math.random().toString(36).slice(2, 10)}`;
+    const deviceName = detectDeviceLabel();
+    const clientEcdh = await generateEcdhPair();
 
-      clientTimeoutRef.current = setTimeout(() => {
-        cleanupClient();
-        setClientStatus('error');
-        setClientMessage('Délai dépassé : vérifie que le code est exact et que l\'autre écran est toujours ouvert sur le partage.');
-      }, 25000);
+    let relayDoneFailed = false;
+    let webrtcDoneFailed = false;
 
-      peer.on('open', () => {
-        const conn = peer.connect(`${P2P_PREFIX}${cleaned}`, { reliable: true });
+    const finishSuccess = (receivedKey) => {
+      if (clientDoneRef.current) return;
+      clientDoneRef.current = true;
+      onSaveKey(receivedKey.trim());
+      setManualKey(receivedKey.trim());
+      cleanupClient();
+      setClientStatus('success');
+      setClientMessage('Clé API enregistrée sur cet appareil.');
+    };
 
-        conn.on('open', () => {
-          setClientStatus('waiting_approval');
-          setClientMessage('Connecté ! Demande envoyée — valide sur l\'autre écran pour recevoir la clé.');
-          conn.send({ type: 'REQUEST_KEY', deviceName: detectDeviceLabel() });
-        });
-
-        conn.on('data', (data) => {
-          if (data && data.type === 'API_KEY' && typeof data.apiKey === 'string' && data.apiKey.trim()) {
-            onSaveKey(data.apiKey.trim());
-            setManualKey(data.apiKey.trim());
-            cleanupClient();
-            setClientStatus('success');
-            setClientMessage('Clé API reçue et enregistrée sur cet appareil ! L\'assistant IA est prêt.');
-          } else if (data && data.type === 'REJECTED') {
-            cleanupClient();
-            setClientStatus('error');
-            setClientMessage('La demande a été refusée par l\'autre appareil.');
-          }
-        });
-
-        conn.on('error', () => {
-          cleanupClient();
-          setClientStatus('error');
-          setClientMessage('Impossible de joindre cet appareil. Vérifie le code et réessaie.');
-        });
-      });
-
-      peer.on('error', (err) => {
-        cleanupClient();
-        setClientStatus('error');
-        if (err?.type === 'peer-unavailable') {
-          setClientMessage('Code introuvable : vérifie les 5 caractères ou demande un nouveau code.');
-        } else {
-          setClientMessage('Erreur de connexion P2P. Vérifie ta connexion internet et réessaie.');
-        }
-      });
-    } catch (err) {
+    const finishRejected = () => {
+      if (clientDoneRef.current) return;
+      clientDoneRef.current = true;
       cleanupClient();
       setClientStatus('error');
-      setClientMessage(err?.message || 'Impossible de charger le module P2P.');
-    }
+      setClientMessage('La demande a été refusée par l\'autre appareil.');
+    };
+
+    const maybeFailBoth = () => {
+      if (relayDoneFailed && webrtcDoneFailed && !clientDoneRef.current) {
+        cleanupClient();
+        setClientStatus('error');
+        setClientMessage('Impossible de joindre l\'autre appareil. Vérifie le code et ta connexion.');
+      }
+    };
+
+    const handleIncomingResponse = async (data) => {
+      if (!data || clientDoneRef.current) return;
+      if (data.senderId && data.senderId === senderId) return;
+      if (data.reqId && data.reqId !== reqId) return;
+
+      if (data.type === 'REJECTED') {
+        finishRejected();
+        return;
+      }
+
+      if (data.type === 'API_KEY') {
+        if (data.encApiKey && data.hostPubJwk && clientEcdh) {
+          try {
+            const sharedAes = await deriveEcdhAesKey(clientEcdh.privateKey, data.hostPubJwk, reqId);
+            const inner = await decryptPayload(sharedAes, data.encApiKey);
+            if (inner && typeof inner.apiKey === 'string' && inner.apiKey.trim()) {
+              finishSuccess(inner.apiKey);
+              return;
+            }
+          } catch {
+            // ignore decryption failure
+          }
+        }
+        if (typeof data.apiKey === 'string' && data.apiKey.trim()) {
+          finishSuccess(data.apiKey);
+        }
+      }
+    };
+
+    clientTimeoutRef.current = setTimeout(() => {
+      if (clientDoneRef.current) return;
+      cleanupClient();
+      setClientStatus('error');
+      setClientMessage('Aucune réponse : vérifie que le code est exact et toujours affiché sur l\'autre écran.');
+    }, 35000);
+
+    // Techno 1 : Relais chiffré multi-transport (WebSocket -> SSE -> Polling HTTPS)
+    (async () => {
+      try {
+        const { topic, cryptoKey } = await deriveRelayContext(cleaned);
+        if (clientDoneRef.current) return;
+
+        clientRelayUnsubRef.current = subscribeRelayChannel({
+          topic,
+          cryptoKey,
+          initialSince: '15s',
+          onPayload: handleIncomingResponse
+        });
+
+        await sendRelayMessage(topic, cryptoKey, {
+          type: 'REQUEST_KEY',
+          reqId,
+          senderId,
+          deviceName,
+          pubJwk: clientEcdh?.pubJwk || null
+        });
+
+        if (!clientDoneRef.current) {
+          setClientStatus('waiting_approval');
+          setClientMessage('Demande envoyée — valide sur l\'autre appareil pour recevoir la clé.');
+        }
+      } catch {
+        relayDoneFailed = true;
+        maybeFailBoth();
+      }
+    })();
+
+    // Techno 2 : WebRTC P2P en parallèle (serialization: 'json' pour compatibilité iOS/Android)
+    (async () => {
+      try {
+        const Peer = await loadPeerJS();
+        if (clientDoneRef.current) return;
+
+        const peer = new Peer(PEER_CONFIG);
+        clientPeerRef.current = peer;
+        let webrtcConnected = false;
+        let retried = false;
+
+        const connectPeer = () => {
+          if (clientDoneRef.current || peer.destroyed) return;
+          const conn = peer.connect(`${P2P_PREFIX}${cleaned}`, { serialization: 'json' });
+          conn.on('open', () => {
+            webrtcConnected = true;
+            if (!clientDoneRef.current) {
+              setClientStatus((curr) => (curr === 'connecting' ? 'waiting_approval' : curr));
+              setClientMessage((curr) =>
+                curr === 'Envoi de la demande...'
+                  ? 'Demande envoyée — valide sur l\'autre appareil pour recevoir la clé.'
+                  : curr
+              );
+              conn.send({
+                type: 'REQUEST_KEY',
+                reqId,
+                senderId,
+                deviceName,
+                pubJwk: clientEcdh?.pubJwk || null
+              });
+            }
+          });
+          conn.on('data', handleIncomingResponse);
+          conn.on('error', () => {
+            if (!webrtcConnected) {
+              webrtcDoneFailed = true;
+              maybeFailBoth();
+            }
+          });
+        };
+
+        peer.on('open', connectPeer);
+        peer.on('disconnected', () => {
+          if (!peer.destroyed && !clientDoneRef.current) {
+            try {
+              peer.reconnect();
+            } catch {
+              // ignore
+            }
+          }
+        });
+        peer.on('error', (err) => {
+          if (err?.type === 'peer-unavailable' && !retried && !webrtcConnected && !clientDoneRef.current) {
+            retried = true;
+            clientRetryTimerRef.current = setTimeout(connectPeer, 1200);
+            return;
+          }
+          if (!webrtcConnected) {
+            webrtcDoneFailed = true;
+            maybeFailBoth();
+          }
+        });
+      } catch {
+        webrtcDoneFailed = true;
+        maybeFailBoth();
+      }
+    })();
   };
 
   const maskedKey = apiKey
@@ -3833,8 +4353,8 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#E7E5E0] bg-[#FAF9F6] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Wifi className="w-4 h-4 text-indigo-600" />
-            <h2 className="font-bold text-sm sm:text-base text-[#1C1917]">Clé API & Partage P2P</h2>
+            <Key className="w-4 h-4 text-stone-500" />
+            <h2 className="font-bold text-sm sm:text-base text-[#1C1917]">Clé API</h2>
           </div>
           <button
             onClick={onClose}
@@ -3848,6 +4368,16 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
         {/* Onglets */}
         <div className="px-4 pt-3 pb-1 bg-white">
           <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-stone-100 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => switchMode('manual')}
+              className={`py-2 rounded-xl transition flex items-center justify-center gap-1.5 ${
+                mode === 'manual' ? 'bg-white text-[#1C1917] shadow-xs' : 'text-stone-500 hover:text-stone-700'
+              }`}
+            >
+              <Key className="w-3.5 h-3.5" />
+              Ma clé
+            </button>
             <button
               type="button"
               onClick={() => switchMode('receive')}
@@ -3868,218 +4398,12 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
               <Share2 className="w-3.5 h-3.5" />
               Partager
             </button>
-            <button
-              type="button"
-              onClick={() => switchMode('manual')}
-              className={`py-2 rounded-xl transition flex items-center justify-center gap-1.5 ${
-                mode === 'manual' ? 'bg-white text-[#1C1917] shadow-xs' : 'text-stone-500 hover:text-stone-700'
-              }`}
-            >
-              <Key className="w-3.5 h-3.5" />
-              Ma clé
-            </button>
           </div>
         </div>
 
         {/* Contenu */}
         <div className="p-5 overflow-y-auto space-y-4">
-          {/* ONGLET RECEVOIR (MOBILE / CLIENT) */}
-          {mode === 'receive' && (
-            <div className="space-y-4">
-              <div className="text-xs text-stone-600 leading-relaxed">
-                Demande la clé API à un appareil déjà connecté (PC, tablette ou autre mobile) en entrant le{' '}
-                <strong>code à 5 caractères</strong> affiché sur son écran.
-              </div>
-
-              <form onSubmit={requestKeyByCode} className="space-y-3">
-                <input
-                  type="text"
-                  inputMode="text"
-                  autoCapitalize="characters"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  maxLength={5}
-                  value={codeInput}
-                  onChange={(e) => setCodeInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-                  placeholder="EX: K7M9P"
-                  disabled={clientStatus === 'connecting' || clientStatus === 'waiting_approval'}
-                  className="w-full text-center font-mono text-2xl sm:text-3xl font-bold tracking-[0.25em] py-3.5 px-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] text-[#1C1917] placeholder:text-stone-300 focus:outline-none focus:border-indigo-500 uppercase"
-                />
-
-                <button
-                  type="submit"
-                  disabled={codeInput.trim().length < 4 || clientStatus === 'connecting' || clientStatus === 'waiting_approval'}
-                  className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-sm transition active:scale-[0.98] inline-flex items-center justify-center gap-2"
-                >
-                  {clientStatus === 'connecting' || clientStatus === 'waiting_approval' ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      {clientStatus === 'connecting' ? 'Connexion...' : 'En attente de validation...'}
-                    </>
-                  ) : (
-                    <>
-                      <Wifi className="w-4 h-4" />
-                      Demander la clé
-                    </>
-                  )}
-                </button>
-              </form>
-
-              {clientMessage && (
-                <div
-                  className={`p-3.5 rounded-2xl border text-xs leading-relaxed flex items-start gap-2.5 ${
-                    clientStatus === 'success'
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                      : clientStatus === 'error'
-                      ? 'bg-rose-50 border-rose-200 text-rose-900'
-                      : 'bg-indigo-50 border-indigo-200 text-indigo-900'
-                  }`}
-                >
-                  {clientStatus === 'success' ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  ) : clientStatus === 'error' ? (
-                    <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                  ) : (
-                    <Loader2 className="w-4 h-4 text-indigo-600 animate-spin shrink-0 mt-0.5" />
-                  )}
-                  <span>{clientMessage}</span>
-                </div>
-              )}
-
-              {clientStatus === 'success' && (
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="w-full py-3 rounded-2xl bg-[#1C1917] text-white font-semibold text-sm transition"
-                >
-                  Commencer à réviser
-                </button>
-              )}
-            </div>
-          )}
-
-          {/* ONGLET PARTAGER (HOST) */}
-          {mode === 'share' && (
-            <div className="space-y-4">
-              {!apiKey ? (
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-2.5">
-                  <p>
-                    Tu n'as pas encore enregistré de clé API sur cet appareil. Ajoute-la d'abord dans{' '}
-                    <strong>Ma clé</strong> pour pouvoir la partager en P2P.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => switchMode('manual')}
-                    className="px-3 py-1.5 rounded-xl bg-amber-900 text-white font-semibold text-xs"
-                  >
-                    Configurer ma clé
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div className="text-xs text-stone-600 leading-relaxed">
-                    Génère un code temporaire à 5 caractères. L'autre appareil (mobile, tablette ou PC) le saisit et tu
-                    valides la transmission directe chiffrée (WebRTC P2P).
-                  </div>
-
-                  {hostStatus === 'idle' || hostStatus === 'error' ? (
-                    <button
-                      type="button"
-                      onClick={startSharing}
-                      className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition active:scale-[0.98] inline-flex items-center justify-center gap-2"
-                    >
-                      <Share2 className="w-4 h-4" />
-                      Afficher un code de partage
-                    </button>
-                  ) : hostStatus === 'starting' ? (
-                    <div className="py-8 flex flex-col items-center gap-2 text-xs text-stone-500">
-                      <Loader2 className="w-6 h-6 animate-spin text-indigo-600" />
-                      Création du canal P2P sécurisé...
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      <div className="p-5 rounded-3xl bg-[#FAF9F6] border border-[#E7E5E0] text-center space-y-2.5">
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
-                          Code à taper sur l'autre appareil
-                        </div>
-                        <div className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.28em] text-[#1C1917] select-all pl-2">
-                          {shareCode}
-                        </div>
-                        <div className="flex items-center justify-center gap-2 pt-1">
-                          <button
-                            type="button"
-                            onClick={handleCopyCode}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] hover:border-stone-300 text-xs font-medium text-stone-600 transition"
-                          >
-                            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                            {copied ? 'Copié !' : 'Copier'}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={cleanupHost}
-                            className="px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] hover:border-rose-200 text-xs font-medium text-stone-500 hover:text-rose-600 transition"
-                          >
-                            Arrêter
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Demande entrante à valider */}
-                      {pendingReq ? (
-                        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-3">
-                          <div className="flex items-start gap-2.5">
-                            <Smartphone className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
-                            <div className="text-xs text-indigo-950">
-                              <div className="font-bold">Demande de clé reçue !</div>
-                              <p className="mt-0.5">
-                                <strong>{pendingReq.deviceName}</strong> souhaite recevoir ta clé API Gemini.
-                              </p>
-                            </div>
-                          </div>
-                          <div className="grid grid-cols-2 gap-2">
-                            <button
-                              type="button"
-                              onClick={handleRejectRequest}
-                              className="py-2.5 rounded-xl bg-white border border-stone-200 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition"
-                            >
-                              Refuser
-                            </button>
-                            <button
-                              type="button"
-                              onClick={handleApproveRequest}
-                              className="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition"
-                            >
-                              Accepter et envoyer
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="flex items-center justify-center gap-2 text-xs text-stone-500 py-1">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                          En attente d'une demande...
-                        </div>
-                      )}
-
-                      {sentCount > 0 && (
-                        <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                          Clé transmise avec succès ({sentCount} appareil{sentCount > 1 ? 's' : ''}).
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {hostError && (
-                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
-                      {hostError}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          )}
-
-          {/* ONGLET MA CLÉ (SAISIE MANUELLE) */}
+          {/* ONGLET MA CLÉ (PAR DÉFAUT) */}
           {mode === 'manual' && (
             <div className="space-y-4">
               {apiKey && (
@@ -4115,8 +4439,7 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
                   className="w-full px-3.5 py-3 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] text-sm font-mono text-[#1C1917] placeholder:text-stone-400 focus:outline-none focus:border-indigo-500"
                 />
                 <p className="text-[11px] text-stone-500 leading-relaxed">
-                  Stockée uniquement dans ton navigateur (localStorage). Tu pourras ensuite la partager sur ton mobile
-                  via l'onglet <strong>Partager</strong>.
+                  Stockée uniquement dans ton navigateur (localStorage).
                 </p>
               </div>
 
@@ -4130,19 +4453,196 @@ function ApiKeyP2PModal({ apiKey, onSaveKey, onClose }) {
                 disabled={!manualKey.trim()}
                 className="w-full py-3 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-40 text-white font-semibold text-sm transition"
               >
-                {manualSaved ? 'Clé enregistrée !' : 'Enregistrer la clé'}
+                {manualSaved ? 'Clé enregistrée !' : 'Enregistrer'}
               </button>
             </div>
           )}
 
-          {/* Note sécurité P2P */}
-          <div className="pt-2 border-t border-[#E7E5E0] flex items-start gap-2 text-[11px] text-stone-400 leading-relaxed">
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-            <span>
-              Transfert direct pair-à-pair chiffré (WebRTC / PeerJS) compatible iOS, Android, Windows, macOS et Linux,
-              en Wi-Fi ou 4G/5G.
-            </span>
-          </div>
+          {/* ONGLET RECEVOIR */}
+          {mode === 'receive' && (
+            <div className="space-y-4">
+              <div className="text-xs text-stone-600 leading-relaxed">
+                Entre le code à 5 caractères affiché sur un autre appareil déjà configuré pour récupérer sa clé.
+              </div>
+
+              <form onSubmit={requestKeyByCode} className="space-y-3">
+                <input
+                  type="text"
+                  inputMode="text"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  maxLength={5}
+                  value={codeInput}
+                  onChange={(e) => setCodeInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+                  placeholder="EX: K7M9P"
+                  disabled={clientStatus === 'connecting' || clientStatus === 'waiting_approval'}
+                  className="w-full text-center font-mono text-2xl sm:text-3xl font-bold tracking-[0.25em] py-3.5 px-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] text-[#1C1917] placeholder:text-stone-300 focus:outline-none focus:border-indigo-500 uppercase"
+                />
+
+                <button
+                  type="submit"
+                  disabled={codeInput.trim().length < 4 || clientStatus === 'connecting' || clientStatus === 'waiting_approval'}
+                  className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-40 text-white font-semibold text-sm transition active:scale-[0.98] inline-flex items-center justify-center gap-2"
+                >
+                  {clientStatus === 'connecting' || clientStatus === 'waiting_approval' ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {clientStatus === 'connecting' ? 'Envoi...' : 'En attente de validation...'}
+                    </>
+                  ) : (
+                    'Demander la clé'
+                  )}
+                </button>
+              </form>
+
+              {clientMessage && (
+                <div
+                  className={`p-3.5 rounded-2xl border text-xs leading-relaxed flex items-start gap-2.5 ${
+                    clientStatus === 'success'
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                      : clientStatus === 'error'
+                      ? 'bg-rose-50 border-rose-200 text-rose-900'
+                      : 'bg-indigo-50 border-indigo-200 text-indigo-900'
+                  }`}
+                >
+                  {clientStatus === 'success' ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : clientStatus === 'error' ? (
+                    <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Loader2 className="w-4 h-4 text-indigo-600 animate-spin shrink-0 mt-0.5" />
+                  )}
+                  <span>{clientMessage}</span>
+                </div>
+              )}
+
+              {clientStatus === 'success' && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition"
+                >
+                  Fermer
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* ONGLET PARTAGER */}
+          {mode === 'share' && (
+            <div className="space-y-4">
+              {!apiKey ? (
+                <div className="p-4 rounded-2xl bg-stone-50 border border-[#E7E5E0] text-xs text-stone-600 space-y-2.5">
+                  <p>Ajoute d'abord ta clé dans l'onglet <strong>Ma clé</strong> pour pouvoir la transférer.</p>
+                  <button
+                    type="button"
+                    onClick={() => switchMode('manual')}
+                    className="px-3 py-1.5 rounded-xl bg-[#1C1917] text-white font-semibold text-xs"
+                  >
+                    Aller à Ma clé
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="text-xs text-stone-600 leading-relaxed">
+                    Génère un code temporaire pour envoyer ta clé vers un autre appareil (PC ou mobile).
+                  </div>
+
+                  {hostStatus === 'idle' || hostStatus === 'error' ? (
+                    <button
+                      type="button"
+                      onClick={startSharing}
+                      className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition active:scale-[0.98]"
+                    >
+                      Générer un code
+                    </button>
+                  ) : hostStatus === 'starting' ? (
+                    <div className="py-6 flex flex-col items-center gap-2 text-xs text-stone-500">
+                      <Loader2 className="w-5 h-5 animate-spin text-stone-500" />
+                      Préparation...
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <div className="p-5 rounded-3xl bg-[#FAF9F6] border border-[#E7E5E0] text-center space-y-2.5">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                          Code à saisir sur l'autre appareil
+                        </div>
+                        <div className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.28em] text-[#1C1917] select-all pl-2">
+                          {shareCode}
+                        </div>
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={handleCopyCode}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] hover:border-stone-300 text-xs font-medium text-stone-600 transition"
+                          >
+                            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copied ? 'Copié' : 'Copier'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={cleanupHost}
+                            className="px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] hover:border-rose-200 text-xs font-medium text-stone-500 hover:text-rose-600 transition"
+                          >
+                            Arrêter
+                          </button>
+                        </div>
+                      </div>
+
+                      {pendingReq ? (
+                        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-3">
+                          <div className="flex items-start gap-2.5">
+                            <Smartphone className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                            <div className="text-xs text-indigo-950">
+                              <div className="font-bold">Demande reçue</div>
+                              <p className="mt-0.5">
+                                <strong>{pendingReq.deviceName}</strong> demande ta clé API.
+                              </p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              type="button"
+                              onClick={handleRejectRequest}
+                              className="py-2.5 rounded-xl bg-white border border-stone-200 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition"
+                            >
+                              Refuser
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleApproveRequest}
+                              className="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition"
+                            >
+                              Accepter et envoyer
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center justify-center gap-2 text-xs text-stone-500 py-1">
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                          En attente d'une demande...
+                        </div>
+                      )}
+
+                      {sentCount > 0 && (
+                        <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          Clé transmise ({sentCount} appareil{sentCount > 1 ? 's' : ''}).
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {hostError && (
+                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+                      {hostError}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
