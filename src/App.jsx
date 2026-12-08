@@ -2459,7 +2459,7 @@ export default function App() {
         onRecordResult={recordResult}
         apiKey={apiKey}
         onOpenKeyModal={() => setShowKeyModal(true)}
-        hasBottomNav={!activeStep && !examConfig}
+        hasBottomNav={!activeStepId && !examConfig}
       />
 
       {/* MODAL CLÉ API (RENDU APRÈS L'ASSISTANT ET Z-60 POUR PASSER AU-DESSUS SUR MOBILE) */}
