@@ -18,8 +18,7 @@ import {
   Loader2,
   HelpCircle,
   PenTool,
-  Timer,
-  RefreshCw,
+  Search,
   Key,
   Share2,
   Download,
@@ -187,151 +186,7 @@ const CLASSIC_PITFALLS_MEMO = [
 ];
 
 // ============================================================================
-// 2. ATELIER ARDOISE (12 DÉFIS DE RAPPEL ACTIF POUR ARDOISE PHYSIQUE)
-// ============================================================================
-
-const ARDOISE_CHALLENGES = [
-  {
-    id: 'ard_1',
-    natureId: 'general',
-    title: 'Les 10 natures en 2 colonnes',
-    prompt: 'Trace 2 colonnes sur ton ardoise (« Variables » et « Invariables ») et écris les 10 natures de mots de mémoire.',
-    checklist: [
-      'Variables (5) : Déterminant, Nom, Adjectif, Pronom, Verbe',
-      'Invariables (5) : Conjonction de coordination, Adverbe, Préposition, Interjection, Conjonction de subordination'
-    ],
-    tip: 'Vérifie qu\'il y a bien 5 natures dans chaque colonne !'
-  },
-  {
-    id: 'ard_2',
-    natureId: 'conj_coord',
-    title: 'Les 7 conjonctions de coordination',
-    prompt: 'Écris sur ton ardoise les 7 conjonctions de coordination sans aucune faute.',
-    checklist: [
-      'mais', 'ou (sans accent !)', 'et', 'donc', 'or', 'ni', 'car'
-    ],
-    tip: 'Astuce : « Mais où est donc Ornicar ? » (mais « ou » s\'écrit sans accent).'
-  },
-  {
-    id: 'ard_3',
-    natureId: 'preposition',
-    title: 'Au moins 10 prépositions',
-    prompt: 'Écris au moins 10 prépositions de ta fiche sur ton ardoise.',
-    checklist: [
-      'à, dans, par, pour, en, vers',
-      'avec, de, sans, sous, chez, sur, contre'
-    ],
-    tip: 'Astuce : « Adam part pour Anvers avec deux cents sous sûrs chez Contre ».'
-  },
-  {
-    id: 'ard_4',
-    natureId: 'determinant',
-    title: 'Les 11 sous-catégories de déterminants',
-    prompt: 'Écris les 4 types d\'articles puis les 7 autres types de déterminants sur ton ardoise.',
-    checklist: [
-      '4 articles : défini, indéfini, défini contracté, partitif',
-      'Déterminant possessif (mon, ma...) & démonstratif (ce, cette...)',
-      'Déterminant indéfini (chaque, plusieurs...)',
-      'Déterminant numéral cardinal (deux) & ordinal (dixième)',
-      'Déterminant interrogatif (quel ?) & exclamatif (quel !)'
-    ],
-    tip: 'Regroupe-les toujours : 4 articles + 7 déterminants = 11.'
-  },
-  {
-    id: 'ard_5',
-    natureId: 'pronom',
-    title: 'Les 8 familles de pronoms',
-    prompt: 'Écris les 8 catégories de pronoms avec un exemple pour chacune.',
-    checklist: [
-      'Personnel (je, le, lui, en, y...) & Possessif (le mien...)',
-      'Démonstratif (celui-ci, cela, ça...)',
-      'Relatif (qui, que, dont, où...) & Interrogatif (qui ?, lequel ?)',
-      'Indéfini (chacun, plusieurs, tout...)',
-      'Numéral cardinal (Deux dorment) & ordinal (Il est arrivé dixième)'
-    ],
-    tip: 'Compare avec le déterminant : ce sont presque les mêmes familles, mais le pronom remplace le nom !'
-  },
-  {
-    id: 'ard_6',
-    natureId: 'verbe',
-    title: 'Au moins 8 verbes d\'état',
-    prompt: 'Écris au moins 8 verbes d\'état de ta fiche sur ton ardoise.',
-    checklist: [
-      'être, paraître / apparaître, sembler, devenir / redevenir',
-      'avoir l\'air, demeurer, rester',
-      'se révéler, se trouver, tomber, naître, mourir, se montrer, s\'avérer'
-    ],
-    tip: 'Test infaillible : on peut les remplacer par « être » dans la phrase.'
-  },
-  {
-    id: 'ard_7',
-    natureId: 'conj_sub',
-    title: 'Les conjonctions de subordination',
-    prompt: 'Écris au moins 6 conjonctions de subordination de ta fiche sur ton ardoise.',
-    checklist: [
-      'que, comme, lorsque, puisque, quand, quoique, si'
-    ],
-    tip: 'Elles introduisent toujours une proposition avec un sujet + un verbe.'
-  },
-  {
-    id: 'ard_8',
-    natureId: 'interjection',
-    title: 'Interjections & Adverbes',
-    prompt: 'Écris 4 interjections et 4 adverbes différents sur ton ardoise.',
-    checklist: [
-      '4 interjections (ex : ah, oh, zut, hélas, chut, mince...)',
-      '4 adverbes invariables (ex : vite, demain, très, beaucoup, déjà, ne... pas...)'
-    ],
-    tip: 'L\'interjection exprime une émotion autonome (!) ; l\'adverbe nuance un autre mot.'
-  },
-  {
-    id: 'ard_9',
-    natureId: 'pronom',
-    title: 'Piège « le / la / les »',
-    prompt: 'Écris 2 phrases avec le mot « le » : une fois article défini, une fois pronom personnel (COD).',
-    checklist: [
-      'Phrase 1 : « le » est placé devant un NOM (ex : Le chien joue.)',
-      'Phrase 2 : « le » est placé devant un VERBE et remplace un nom (ex : Je le regarde.)'
-    ],
-    tip: 'le + NOM = Article défini / le + VERBE = Pronom personnel COD.'
-  },
-  {
-    id: 'ard_10',
-    natureId: 'conj_sub',
-    title: 'Piège « que »',
-    prompt: 'Écris 2 phrases avec le mot « que » : une fois pronom relatif, une fois conjonction de subordination.',
-    checklist: [
-      'Phrase 1 (Pronom relatif) : « que » suit un NOM qu\'il reprend (ex : Le livre que je lis.)',
-      'Phrase 2 (Conj. de subordination) : « que » suit un VERBE (ex : Je pense que tu réussiras.)'
-    ],
-    tip: 'Regarde toujours le mot juste AVANT « que » : nom ou verbe !'
-  },
-  {
-    id: 'ard_11',
-    natureId: 'determinant',
-    title: 'Piège « du »',
-    prompt: 'Écris 2 phrases avec « du » : une fois article défini contracté, une fois article partitif.',
-    checklist: [
-      'Phrase 1 (Contracté) : « du » = de + le (ex : Il parle du contrôle.)',
-      'Phrase 2 (Partitif) : « du » = un peu de, indénombrable (ex : Donne-moi du sel.)'
-    ],
-    tip: 'Si tu peux remplacer par « un peu de », c\'est un article partitif.'
-  },
-  {
-    id: 'ard_12',
-    natureId: 'verbe',
-    title: 'Piège « être / avoir »',
-    prompt: 'Écris 2 phrases avec « est » : une fois verbe d\'état, une fois auxiliaire.',
-    checklist: [
-      'Phrase 1 (Verbe d\'état) : « est » suivi d\'un adjectif/nom (ex : Il est content.)',
-      'Phrase 2 (Auxiliaire) : « est » suivi d\'un participe passé (ex : Il est arrivé.)'
-    ],
-    tip: 'être/avoir + participe passé = Auxiliaire.'
-  }
-];
-
-// ============================================================================
-// 3. PARCOURS ENRICHI EN 8 ÉTAPES (AVEC PAUSES ARDOISE INTÉGRÉES)
+// 2. PARCOURS PROGRESSIF EN 8 ÉTAPES (MÉMOS + EXOS + ARDOISE + RETOURS EN ARRIÈRE)
 // ============================================================================
 
 const STEPS_DATA = [
@@ -427,6 +282,19 @@ const STEPS_DATA = [
         testTip: 'Retiens les 5 invariables : Conj. coordination, Adverbe, Préposition, Interjection, Conj. subordination.'
       },
       {
+        type: 'qcm',
+        natureId: 'conj_coord',
+        sentence: 'Il essaie, mais il hésite encore.',
+        target: 'mais',
+        prompt: 'Le mot « mais » est une conjonction de coordination. Est-il variable ou invariable ?',
+        options: ['Variable', 'Invariable'],
+        answer: 1,
+        hint: 'Peut-on mettre « mais » au pluriel ou au féminin ?',
+        explanationRight: 'Exact ! Les 7 conjonctions de coordination (mais, ou, et, donc, or, ni, car) sont toujours invariables.',
+        explanationWrong: '« mais » ne change jamais d\'orthographe : toutes les conjonctions de coordination sont invariables.',
+        testTip: 'Mais, ou, et, donc, or, ni, car = 100 % invariables.'
+      },
+      {
         type: 'ardoise',
         natureId: 'general',
         title: 'Pause Ardoise — Les 2 colonnes',
@@ -434,7 +302,8 @@ const STEPS_DATA = [
         checklist: [
           'Variables (5) : Déterminant, Nom, Adjectif, Pronom, Verbe',
           'Invariables (5) : Conj. de coordination, Adverbe, Préposition, Interjection, Conj. de subordination'
-        ]
+        ],
+        tip: 'Vérifie qu\'il y a bien 5 natures dans chaque colonne !'
       }
     ]
   },
@@ -558,6 +427,63 @@ const STEPS_DATA = [
         explanationRight: 'Exact ! « coureur » est précédé d\'un déterminant (« Le ») et désigne une personne de façon générale : nom commun.',
         explanationWrong: '« coureur » ne se conjugue pas (pas un verbe) et ne caractérise pas un autre nom : c\'est le nom noyau du sujet (« Le dixième coureur »).',
         testTip: 'Test : on peut le remplacer par « athlète » ou « élève » = nom commun.'
+      },
+      {
+        type: 'qcm',
+        natureId: 'adjectif',
+        sentence: 'Elles sont très fières de leur réussite.',
+        target: 'fières',
+        prompt: 'Pourquoi « fières » est-il un adjectif ?',
+        options: [
+          'Il caractérise « Elles » et s\'accorde au féminin pluriel',
+          'Il est toujours invariable',
+          'Il remplace un verbe'
+        ],
+        answer: 0,
+        hint: 'Regarde la terminaison -es de « fières ».',
+        explanationRight: 'Exact ! « fières » s\'accorde avec « Elles » (féminin pluriel) : c\'est un adjectif (noyau du groupe adjectival « très fières de leur réussite »).',
+        explanationWrong: 'Un adjectif caractérise un nom ou un pronom et s\'accorde en genre et en nombre avec lui.',
+        testTip: 'Accord en genre et en nombre avec un nom/pronom = Adjectif.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 1',
+        natureId: 'general',
+        prompt: 'Parmi ces 4 natures, laquelle appartient à la famille des mots INVARIABLES ?',
+        options: ['Adjectif', 'Nom', 'Adverbe', 'Déterminant'],
+        answer: 2,
+        hint: 'Trois de ces mots changent au pluriel ou au féminin.',
+        explanationRight: 'Bien retenu ! L\'adverbe (vite, très, demain...) est invariable, alors que le nom, l\'adjectif et le déterminant varient.',
+        explanationWrong: 'Le nom, l\'adjectif et le déterminant s\'accordent (variables). Seul l\'adverbe ne change jamais.',
+        testTip: '« Elles sont très contentes » → « très » ne prend jamais de -s.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 1',
+        natureId: 'preposition',
+        sentence: 'Le chat dort sous la table.',
+        target: 'sous',
+        prompt: 'Le mot « sous » est une préposition. Est-il variable ou invariable ?',
+        options: ['Variable', 'Invariable'],
+        answer: 1,
+        hint: 'Même s\'il y avait plusieurs tables, « sous » changerait-il ?',
+        explanationRight: 'Exact ! « sous » ne change jamais de forme : c\'est un mot invariable.',
+        explanationWrong: 'La préposition ne s\'accorde jamais : elle fait partie des 5 natures invariables.',
+        testTip: 'Test : « sous les tables » → « sous » reste identique.'
+      },
+      {
+        type: 'ardoise',
+        natureId: 'nom',
+        title: 'Pause Ardoise — GN avec Nom et Adjectif',
+        prompt: 'Écris sur ton ardoise un groupe nominal (GN) au pluriel contenant un déterminant, un nom commun et un adjectif bien accordé.',
+        checklist: [
+          'Un déterminant au pluriel (ex : des, les, mes...)',
+          'Un nom commun noyau avec la marque du pluriel',
+          'Un adjectif accordé en genre et en nombre avec le nom (ex : des voitures rouges)'
+        ],
+        tip: 'Vérifie que l\'adjectif porte bien la même marque de genre et de nombre que le nom !'
       }
     ]
   },
@@ -702,16 +628,45 @@ const STEPS_DATA = [
         testTip: 'quel(s)/quelle(s) + nom + (!) = Déterminant exclamatif.'
       },
       {
+        type: 'clickword',
+        isReview: true,
+        reviewFrom: 'Étape 2',
+        natureId: 'adjectif',
+        prompt: 'Clique sur l\'ADJECTIF dans cette phrase :',
+        tokens: ['Nos', 'nouveaux', 'voisins', 'arrivent', 'demain.'],
+        correctIndex: 1,
+        hint: 'Cherche le mot qui caractérise le nom « voisins » et s\'accorde avec lui.',
+        explanationRight: 'Exact ! « nouveaux » caractérise « voisins » et s\'accorde au masculin pluriel : c\'est un adjectif.',
+        explanationWrong: '« Nos » est un déterminant possessif, « voisins » est le nom commun, « arrivent » le verbe et « demain » un adverbe. L\'adjectif est « nouveaux ».',
+        testTip: 'Remplace par « gentils » : « Nos gentils voisins » → Adjectif.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étapes 1–2',
+        natureId: 'nom',
+        sentence: 'Paris reste une ville magnifique.',
+        target: 'Paris',
+        prompt: 'Quelle est la nature précise de « Paris » ?',
+        options: ['Nom commun', 'Nom propre', 'Adjectif'],
+        answer: 1,
+        hint: 'Il désigne une ville unique et commence par une majuscule.',
+        explanationRight: 'Parfait ! Un lieu unique avec majuscule est un nom propre.',
+        explanationWrong: '« Paris » désigne une ville unique (avec majuscule) : c\'est un nom propre (et « ville » est le nom commun).',
+        testTip: 'Lieu unique + majuscule = Nom propre.'
+      },
+      {
         type: 'ardoise',
         natureId: 'determinant',
-        title: 'Pause Ardoise — Les 4 articles',
-        prompt: 'Écris sur ton ardoise les 4 types d\'articles avec un exemple pour chacun.',
+        title: 'Pause Ardoise — Les 11 déterminants',
+        prompt: 'Écris sur ton ardoise les 4 types d\'articles puis les 7 autres types de déterminants.',
         checklist: [
-          'Article défini (le, la, les, l\')',
-          'Article indéfini (un, une, des, de, d\')',
-          'Article défini contracté (du, des, au, aux)',
-          'Article partitif (du, de la, de l\' — quantité indénombrable)'
-        ]
+          '4 articles : défini (le...), indéfini (un...), contracté (du, au...), partitif (du sel...)',
+          'Possessif (mon...), démonstratif (ce...), indéfini (chaque, plusieurs...)',
+          'Numéral cardinal (deux...) & ordinal (dixième...)',
+          'Interrogatif (quel ?) & exclamatif (quel !)'
+        ],
+        tip: 'Regroupe-les toujours : 4 articles + 7 déterminants = 11.'
       }
     ]
   },
@@ -839,6 +794,50 @@ const STEPS_DATA = [
         explanationRight: 'Parfait ! « lequel, laquelle, auquel... » dans une question sont des pronoms interrogatifs.',
         explanationWrong: 'Un déterminant interrogatif serait « Quel livre ». Ici « Lequel » remplace directement le livre dans une question : pronom interrogatif.',
         testTip: 'lequel / laquelle / auquel dans une question = Pronom interrogatif.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 3',
+        natureId: 'determinant',
+        sentence: 'Nous parlons souvent du dernier chapitre.',
+        target: 'du',
+        prompt: 'Ici, « du » remplace « de + le ». Quelle est sa nature précise ?',
+        options: ['Article partitif', 'Article défini contracté', 'Pronom personnel'],
+        answer: 1,
+        hint: 'On dit « parler de quelque chose » : « du » = de + le.',
+        explanationRight: 'Bien vu ! « parler de + le dernier chapitre » donne l\'article défini contracté « du ».',
+        explanationWrong: 'Ce n\'est pas une quantité indénombrable (partitif), mais la contraction de la préposition « de » et de l\'article « le » : article défini contracté.',
+        testTip: 'Remplace par « de ce » : « parler de ce chapitre » fonctionne = contracté.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 2',
+        natureId: 'adjectif',
+        sentence: 'Cette histoire semble très originale.',
+        target: 'originale',
+        prompt: 'Quelle est la nature du mot « originale » ?',
+        options: ['Adverbe', 'Nom commun', 'Adjectif'],
+        answer: 2,
+        hint: 'Passe « histoire » au pluriel : « Ces histoires semblent très originales ».',
+        explanationRight: 'Exact ! « originale » caractérise le nom « histoire » et prend un -s au pluriel : c\'est un adjectif.',
+        explanationWrong: 'Un adverbe ne s\'accorde jamais. Ici « originale » s\'accorde au féminin avec « histoire » : c\'est un adjectif.',
+        testTip: 'Si ça s\'accorde avec le nom, c\'est un adjectif !'
+      },
+      {
+        type: 'ardoise',
+        natureId: 'pronom',
+        title: 'Pause Ardoise — Les 8 familles de pronoms',
+        prompt: 'Écris sur ton ardoise les 8 catégories de pronoms avec un exemple pour chacune.',
+        checklist: [
+          'Personnel (je, le, lui, en, y...) & Possessif (le mien...)',
+          'Démonstratif (celui-ci, cela, ça...)',
+          'Relatif (qui, que, dont, où...) & Interrogatif (qui ?, lequel ?)',
+          'Indéfini (chacun, plusieurs, tout...)',
+          'Numéral cardinal (Deux dorment) & ordinal (Il est arrivé dixième)'
+        ],
+        tip: 'Contrairement au déterminant, le pronom n\'est pas suivi d\'un nom : il le remplace.'
       }
     ]
   },
@@ -957,6 +956,36 @@ const STEPS_DATA = [
         testTip: 'rester + adjectif = Verbe d\'état.'
       },
       {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 4',
+        natureId: 'pronom',
+        sentence: 'Ces exercices sont simples : je les réussis facilement.',
+        target: 'les',
+        prompt: 'Quelle est la nature de « les » devant « réussis » ?',
+        options: ['Article défini', 'Pronom personnel (COD)', 'Déterminant démonstratif'],
+        answer: 1,
+        hint: '« les » est placé devant un verbe conjugué et remplace « ces exercices ».',
+        explanationRight: 'Exact ! Placé devant un verbe, « les » remplace un nom : c\'est un pronom personnel (COD).',
+        explanationWrong: 'Un article est toujours devant un nom. Devant le verbe « réussis », « les » est un pronom personnel.',
+        testTip: 'le / la / les + VERBE = Pronom personnel.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 3',
+        natureId: 'determinant',
+        sentence: 'Plusieurs élèves ont déjà terminé leur feuille.',
+        target: 'Plusieurs',
+        prompt: 'Quelle est la nature précise de « Plusieurs » ?',
+        options: ['Pronom indéfini', 'Déterminant indéfini', 'Adverbe'],
+        answer: 1,
+        hint: 'Regarde juste après « Plusieurs » : y a-t-il un nom ?',
+        explanationRight: 'Bravo ! « Plusieurs » accompagne le nom « élèves » : c\'est un déterminant indéfini.',
+        explanationWrong: 'S\'il était seul (« Plusieurs ont terminé »), ce serait un pronom. Suivi du nom « élèves », c\'est un déterminant indéfini.',
+        testTip: 'Suivi d\'un NOM = Déterminant.'
+      },
+      {
         type: 'ardoise',
         natureId: 'verbe',
         title: 'Pause Ardoise — Les verbes d\'état',
@@ -964,7 +993,8 @@ const STEPS_DATA = [
         checklist: [
           'être, paraître / apparaître, sembler, devenir / redevenir',
           'avoir l\'air, demeurer, rester, se révéler, s\'avérer, se montrer...'
-        ]
+        ],
+        tip: 'Test infaillible : on peut les remplacer par « être » dans la phrase.'
       }
     ]
   },
@@ -1081,11 +1111,53 @@ const STEPS_DATA = [
         testTip: 'que, comme, lorsque, puisque, quand, quoique, si = Conjonctions de subordination.'
       },
       {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 5',
+        natureId: 'verbe',
+        sentence: 'Ce film demeure passionnant du début à la fin.',
+        target: 'demeure',
+        prompt: 'Dans cette phrase, « demeure » est un...',
+        options: ['Verbe d\'état', 'Auxiliaire', 'Verbe d\'action'],
+        answer: 0,
+        hint: 'Essaie de remplacer « demeure » par « est ».',
+        explanationRight: 'Exact ! « Ce film est passionnant » fonctionne parfaitement : « demeure » est un verbe d\'état.',
+        explanationWrong: 'Il n\'y a pas de participe passé (pas auxiliaire) et il exprime un état du sujet : c\'est un verbe d\'état.',
+        testTip: 'Remplaçable par « être » = Verbe d\'état.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 4',
+        natureId: 'pronom',
+        sentence: 'Le stylo dont je me sers écrit très bien.',
+        target: 'dont',
+        prompt: 'Quelle est la nature précise de « dont » ?',
+        options: ['Préposition', 'Conjonction de subordination', 'Pronom relatif'],
+        answer: 2,
+        hint: 'Il reprend le nom « Le stylo » placé juste avant.',
+        explanationRight: 'Bien joué ! « dont » reprend le nom antécédent « Le stylo » : c\'est un pronom relatif.',
+        explanationWrong: '« qui, que, dont, où, lequel » qui reprennent un nom placé avant sont des pronoms relatifs.',
+        testTip: 'Antécédent (nom) + dont = Pronom relatif.'
+      },
+      {
         type: 'ardoise',
         natureId: 'conj_coord',
         title: 'Pause Ardoise — Les 7 conjonctions de coordination',
         prompt: 'Écris sur ton ardoise les 7 conjonctions de coordination sans oublier l\'orthographe de « ou ».',
-        checklist: ['mais', 'ou (sans accent)', 'et', 'donc', 'or', 'ni', 'car']
+        checklist: ['mais', 'ou (sans accent)', 'et', 'donc', 'or', 'ni', 'car'],
+        tip: 'Astuce : « Mais où est donc Ornicar ? » (toujours sans accent sur « ou »).'
+      },
+      {
+        type: 'ardoise',
+        natureId: 'preposition',
+        title: 'Pause Ardoise — Prépositions & Subordination',
+        prompt: 'Écris sur ton ardoise au moins 8 prépositions et 5 conjonctions de subordination de mémoire.',
+        checklist: [
+          'Prépositions : à, dans, par, pour, en, vers, avec, de, sans, sous, chez, sur, contre...',
+          'Conj. de subordination : que, comme, lorsque, puisque, quand, quoique, si...'
+        ],
+        tip: 'Astuce prépositions : « Adam part pour Anvers avec deux cents sous sûrs chez Contre ».'
       }
     ]
   },
@@ -1224,6 +1296,47 @@ const STEPS_DATA = [
         explanationRight: 'Exact ! Placé devant le verbe « aime », « les » remplace des personnes ou des choses : pronom personnel (COD).',
         explanationWrong: 'Un article défini est toujours devant un nom (« les amis »). Ici « les » est devant le verbe « aime » : c\'est un pronom personnel.',
         testTip: 'les + VERBE = Pronom personnel (COD).'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 6',
+        natureId: 'adverbe',
+        sentence: 'Ces voitures roulent vite sur l\'autoroute.',
+        target: 'vite',
+        prompt: 'Quelle est la nature de « vite » ?',
+        options: ['Adjectif', 'Adverbe', 'Préposition'],
+        answer: 1,
+        hint: 'Modifie-t-il un nom ou le verbe « roulent » ? Prend-il un -s au pluriel ?',
+        explanationRight: 'Exact ! « vite » modifie le verbe « roulent » et reste invariable : c\'est un adverbe.',
+        explanationWrong: 'Un adjectif s\'accorderait avec « voitures ». Ici « vite » ne prend pas de -s et précise la manière de rouler : c\'est un adverbe.',
+        testTip: 'Modifie un verbe + invariable = Adverbe.'
+      },
+      {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 5',
+        natureId: 'verbe',
+        sentence: 'Elle est restée calme pendant toute l\'épreuve.',
+        target: 'est',
+        prompt: 'Quelle est la nature précise de « est » ici ?',
+        options: ['Verbe d\'état', 'Auxiliaire', 'Verbe d\'action'],
+        answer: 1,
+        hint: 'Regarde ce qui suit « est » : « restée » est un participe passé !',
+        explanationRight: 'Bravo ! Même si « rester » est un verbe d\'état, ici « est » est suivi du participe passé « restée » : c\'est donc l\'auxiliaire être.',
+        explanationWrong: 'Attention au piège : « restée » est un participe passé, donc « est » sert à former le passé composé : c\'est un auxiliaire.',
+        testTip: 'être / avoir + PARTICIPE PASSÉ = Auxiliaire.'
+      },
+      {
+        type: 'ardoise',
+        natureId: 'pronom',
+        title: 'Pause Ardoise — Piège « le / la / les »',
+        prompt: 'Écris sur ton ardoise 2 phrases avec « le » : une fois article défini, une fois pronom personnel (COD).',
+        checklist: [
+          'Article défini : « le » placé devant un NOM (ex : Le chien joue.)',
+          'Pronom personnel : « le » placé devant un VERBE (ex : Je le regarde.)'
+        ],
+        tip: 'le + NOM = Article défini / le + VERBE = Pronom personnel COD.'
       }
     ]
   },
@@ -1350,6 +1463,21 @@ const STEPS_DATA = [
         testTip: 'quand + sujet + verbe = Conjonction de subordination.'
       },
       {
+        type: 'qcm',
+        isReview: true,
+        reviewFrom: 'Étape 7',
+        natureId: 'pronom',
+        sentence: 'Je leur ai déjà expliqué la règle.',
+        target: 'leur',
+        prompt: 'Quelle est la nature de « leur » dans cette phrase ?',
+        options: ['Déterminant possessif', 'Pronom personnel', 'Adverbe'],
+        answer: 1,
+        hint: '« leur » est devant le verbe « ai expliqué » et signifie « à eux ».',
+        explanationRight: 'Exact ! Devant un verbe, « leur » (= à eux) ne prend jamais de -s : c\'est un pronom personnel.',
+        explanationWrong: 'Un déterminant possessif est devant un nom (« leur livre »). Devant un verbe, « leur » est un pronom personnel.',
+        testTip: 'leur + VERBE = Pronom personnel.'
+      },
+      {
         type: 'ardoise',
         natureId: 'conj_sub',
         title: 'Pause Ardoise — Défi « que »',
@@ -1357,7 +1485,8 @@ const STEPS_DATA = [
         checklist: [
           'Pronom relatif : « que » juste après un NOM (ex : Le film que j\'ai vu.)',
           'Conjonction de subordination : « que » juste après un VERBE (ex : Je pense que tu vas réussir.)'
-        ]
+        ],
+        tip: 'Regarde toujours le mot juste AVANT « que » : nom ou verbe !'
       }
     ]
   }
@@ -2212,8 +2341,7 @@ export default function App() {
     if (activeStepId === null && examConfig === null) {
       const labels = {
         parcours: 'Parcours (liste des 8 étapes)',
-        ardoise: 'Atelier Ardoise (rappel actif)',
-        fiches: 'Fiches de révision',
+        fiches: 'Cours et fiches de révision',
         examen: 'Examen (choix du niveau)'
       };
       setLiveContext({ screen: labels[tab] || 'Accueil', exercise: null });
@@ -2274,8 +2402,7 @@ export default function App() {
               <nav className="hidden sm:flex items-center gap-1">
                 {[
                   { id: 'parcours', label: 'Parcours' },
-                  { id: 'ardoise', label: 'Ardoise' },
-                  { id: 'fiches', label: 'Fiches' },
+                  { id: 'fiches', label: 'Cours' },
                   { id: 'examen', label: 'Examen' }
                 ].map((item) => (
                   <button
@@ -2398,14 +2525,6 @@ export default function App() {
               </div>
             )}
 
-            {tab === 'ardoise' && (
-              <ArdoiseView
-                ardoiseStatus={progress.ardoiseStatus}
-                onMarkStatus={markArdoiseStatus}
-                onContextChange={setLiveContext}
-              />
-            )}
-
             {tab === 'fiches' && <SheetsView />}
 
             {tab === 'examen' && (
@@ -2425,11 +2544,10 @@ export default function App() {
             className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E7E5E0] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
             aria-label="Navigation mobile"
           >
-            <div className="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <div className="grid grid-cols-3 gap-1 max-w-md mx-auto">
               {[
                 { id: 'parcours', label: 'Parcours', Icon: Map },
-                { id: 'ardoise', label: 'Ardoise', Icon: PenTool },
-                { id: 'fiches', label: 'Fiches', Icon: BookOpen },
+                { id: 'fiches', label: 'Cours', Icon: BookOpen },
                 { id: 'examen', label: 'Examen', Icon: GraduationCap }
               ].map(({ id, label, Icon }) => {
                 const active = tab === id;
@@ -2470,200 +2588,6 @@ export default function App() {
           onClose={() => setShowKeyModal(false)}
         />
       )}
-    </div>
-  );
-}
-
-// ============================================================================
-// 7. ATELIER ARDOISE (12 DÉFIS DE RAPPEL ACTIF POUR ARDOISE PHYSIQUE)
-// ============================================================================
-
-function ArdoiseView({ ardoiseStatus, onMarkStatus, onContextChange }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
-  const [checkedItems, setCheckedItems] = useState({});
-  const [timerOn, setTimerOn] = useState(false);
-  const [seconds, setSeconds] = useState(0);
-
-  const challenge = ARDOISE_CHALLENGES[activeIndex];
-  const masteredCount = Object.values(ardoiseStatus).filter((v) => v === 'mastered').length;
-  const reviewCount = Object.values(ardoiseStatus).filter((v) => v === 'review').length;
-
-  useEffect(() => {
-    onContextChange({
-      screen: `Atelier Ardoise — Défi ${activeIndex + 1}/${ARDOISE_CHALLENGES.length} : ${challenge.title}`,
-      exercise: {
-        type: 'ardoise',
-        sentence: challenge.prompt,
-        target: challenge.title,
-        prompt: 'Défi de rappel actif sur ardoise physique',
-        options: challenge.checklist,
-        userChoice: null,
-        correctAnswer: challenge.checklist.join(' ; ')
-      }
-    });
-  }, [activeIndex, challenge, onContextChange]);
-
-  useEffect(() => {
-    if (!timerOn || revealed) return;
-    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(id);
-  }, [timerOn, revealed]);
-
-  const selectChallenge = (idx) => {
-    setActiveIndex(idx);
-    setRevealed(false);
-    setCheckedItems({});
-    setSeconds(0);
-    setTimerOn(false);
-  };
-
-  const handleEvaluate = (status) => {
-    onMarkStatus(challenge.id, status, challenge.natureId);
-    const nextIdx = (activeIndex + 1) % ARDOISE_CHALLENGES.length;
-    selectChallenge(nextIdx);
-  };
-
-  const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-[#1C1917]">Atelier Ardoise</h1>
-          <p className="text-sm text-stone-500 mt-1">
-            Écris sur ton ardoise physique, puis vérifie ta mémoire.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 text-xs">
-          <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/70">
-            {masteredCount}/12 maîtrisés
-          </span>
-          {reviewCount > 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200/70">
-              {reviewCount} à revoir
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* CARTE CENTRALE ZEN */}
-      <div className="bg-white rounded-3xl border border-[#E7E5E0] p-7 sm:p-8 space-y-6 shadow-xs">
-        <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
-            <PenTool className="w-3.5 h-3.5" />
-            Défi {activeIndex + 1} / {ARDOISE_CHALLENGES.length}
-          </span>
-
-          {!revealed && (
-            <button
-              type="button"
-              onClick={() => setTimerOn((t) => !t)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition ${
-                timerOn
-                  ? 'bg-stone-100 border-stone-300 text-[#1C1917]'
-                  : 'bg-white border-[#E7E5E0] text-stone-400 hover:text-stone-600'
-              }`}
-            >
-              <Timer className="w-3.5 h-3.5" />
-              {timerOn ? formatTime(seconds) : 'Chrono doux'}
-            </button>
-          )}
-        </div>
-
-        <div className="space-y-2 text-center py-2">
-          <h2 className="text-xl font-bold text-[#1C1917]">{challenge.title}</h2>
-          <p className="text-base text-stone-600 leading-relaxed max-w-lg mx-auto">
-            {challenge.prompt}
-          </p>
-        </div>
-
-        {!revealed ? (
-          <button
-            onClick={() => setRevealed(true)}
-            className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition"
-          >
-            J'ai écrit sur mon ardoise — Vérifier
-          </button>
-        ) : (
-          <div className="space-y-4 pt-2 border-t border-[#E7E5E0]">
-            <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">
-              Coche ce que tu as bien écrit sur ton ardoise :
-            </div>
-
-            <div className="space-y-2">
-              {challenge.checklist.map((item, idx) => {
-                const isChecked = Boolean(checkedItems[idx]);
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setCheckedItems((c) => ({ ...c, [idx]: !c[idx] }))}
-                    className={`w-full text-left px-4 py-3 rounded-2xl border text-sm transition flex items-start gap-3 ${
-                      isChecked
-                        ? 'bg-emerald-50/70 border-emerald-300 text-emerald-950'
-                        : 'bg-[#FAF9F6] border-[#E7E5E0] text-stone-700 hover:border-stone-300'
-                    }`}
-                  >
-                    <div
-                      className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition ${
-                        isChecked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-stone-300'
-                      }`}
-                    >
-                      {isChecked && <Check className="w-3.5 h-3.5" />}
-                    </div>
-                    <span>{item}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {challenge.tip && (
-              <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950">
-                💡 {challenge.tip}
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <button
-                onClick={() => handleEvaluate('review')}
-                className="py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-sm transition"
-              >
-                À revoir
-              </button>
-              <button
-                onClick={() => handleEvaluate('mastered')}
-                className="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition"
-              >
-                Maîtrisé
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* SÉLECTEUR DISCRET DES 12 DÉFIS */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        {ARDOISE_CHALLENGES.map((c, idx) => {
-          const st = ardoiseStatus[c.id];
-          const isCurrent = idx === activeIndex;
-          return (
-            <button
-              key={c.id}
-              onClick={() => selectChallenge(idx)}
-              className={`text-left px-3.5 py-2.5 rounded-2xl border text-xs transition flex items-center justify-between gap-2 ${
-                isCurrent
-                  ? 'bg-white border-indigo-400 text-[#1C1917] font-semibold'
-                  : 'bg-white/70 border-[#E7E5E0] text-stone-600 hover:bg-white'
-              }`}
-            >
-              <span className="truncate">{idx + 1}. {c.title}</span>
-              {st === 'mastered' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
-              {st === 'review' && <RefreshCw className="w-3.5 h-3.5 text-amber-600 shrink-0" />}
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -3001,8 +2925,14 @@ function StepPlayer({ step, onClose, onComplete, onRecordResult, onContextChange
                       </div>
                     ))}
                   </div>
+                  {card.tip && (
+                    <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950">
+                      💡 {card.tip}
+                    </div>
+                  )}
                   <div className="grid grid-cols-2 gap-3">
                     <button
+                      type="button"
                       onClick={() => {
                         onRecordResult(card.natureId, false);
                         goNext(false);
@@ -3012,6 +2942,7 @@ function StepPlayer({ step, onClose, onComplete, onRecordResult, onContextChange
                       À revoir plus tard
                     </button>
                     <button
+                      type="button"
                       onClick={() => {
                         onRecordResult(card.natureId, true);
                         goNext(false);
@@ -3026,11 +2957,15 @@ function StepPlayer({ step, onClose, onComplete, onRecordResult, onContextChange
             </div>
           ) : (
             <div className="space-y-4">
-              {card._isRetry && (
+              {card._isRetry ? (
                 <div className="text-center text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
                   On revoit tes erreurs pour bien ancrer
                 </div>
-              )}
+              ) : card.isReview ? (
+                <div className="text-center text-xs font-semibold text-stone-600 bg-stone-100 border border-[#E7E5E0] py-1.5 px-3 rounded-full w-fit mx-auto">
+                  Retour en arrière · {card.reviewFrom}
+                </div>
+              ) : null}
 
               <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-xs">
                 {card.type === 'duel' && (
@@ -3156,6 +3091,8 @@ function StepPlayer({ step, onClose, onComplete, onRecordResult, onContextChange
 
 function SheetsView() {
   const [openId, setOpenId] = useState(null);
+  const [filter, setFilter] = useState('all'); // 'all' | 'variable' | 'invariable' | 'pitfalls'
+  const [query, setQuery] = useState('');
   const [hideMode, setHideMode] = useState(false);
   const [revealed, setRevealed] = useState({});
 
@@ -3164,79 +3101,58 @@ function SheetsView() {
     setRevealed((r) => ({ ...r, [key]: !r[key] }));
   };
 
-  const renderGroup = (title, colorClass, category) => (
-    <div className="space-y-3">
-      <h2 className={`text-xs font-bold uppercase tracking-wider px-1 ${colorClass}`}>{title}</h2>
-      <div className="space-y-2.5">
-        {NATURES_SHEETS.filter((s) => s.category === category).map((sheet) => {
-          const isOpen = openId === sheet.id;
-          return (
-            <div key={sheet.id} className="bg-white rounded-3xl border border-[#E7E5E0] overflow-hidden">
-              <button
-                onClick={() => setOpenId(isOpen ? null : sheet.id)}
-                className="w-full text-left px-5 py-4 flex items-center justify-between hover:bg-stone-50/60 transition"
-              >
-                <div>
-                  <div className="font-semibold text-[#1C1917]">{sheet.name}</div>
-                  <div className="text-xs text-stone-500 mt-0.5">{sheet.summary}</div>
-                </div>
-                {isOpen ? <ChevronUp className="w-4 h-4 text-stone-400 shrink-0" /> : <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />}
-              </button>
+  const q = query.trim().toLowerCase();
 
-              {isOpen && (
-                <div className="px-5 pb-5 pt-2 border-t border-[#E7E5E0]/70 space-y-2.5">
-                  {sheet.items.map((item, idx) => {
-                    const rowKey = `${sheet.id}_${idx}`;
-                    const isHidden = hideMode && !revealed[rowKey];
-                    return (
-                      <div
-                        key={idx}
-                        role={hideMode ? 'button' : undefined}
-                        tabIndex={hideMode ? 0 : undefined}
-                        onClick={() => toggleRow(rowKey)}
-                        className={`p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 ${hideMode ? 'cursor-pointer hover:border-indigo-300' : ''}`}
-                      >
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="font-semibold text-sm text-[#1C1917]">{item.title}</span>
-                          <span className="text-xs text-stone-500">{item.desc}</span>
-                        </div>
-                        {isHidden ? (
-                          <div className="mt-2 text-xs text-indigo-600 font-medium">
-                            Clique pour révéler la liste et l'exemple...
-                          </div>
-                        ) : (
-                          <div className="mt-2 space-y-1">
-                            <div className="text-xs font-mono text-stone-700 bg-white px-2.5 py-1.5 rounded-xl border border-[#E7E5E0]/70">
-                              {item.words}
-                            </div>
-                            <div className="text-xs text-stone-600 italic">Ex : {item.example}</div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                  {sheet.pitfalls && (
-                    <div className="p-3 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950">
-                      <strong>Piège à éviter :</strong> {sheet.pitfalls}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+  const filteredSheets = useMemo(() => {
+    return NATURES_SHEETS.filter((s) => {
+      if (filter === 'variable' && s.category !== 'variable') return false;
+      if (filter === 'invariable' && s.category !== 'invariable') return false;
+      if (filter === 'pitfalls') return false;
+      if (!q) return true;
+      return (
+        s.name.toLowerCase().includes(q) ||
+        s.summary.toLowerCase().includes(q) ||
+        (s.pitfalls || '').toLowerCase().includes(q) ||
+        s.items.some(
+          (it) =>
+            it.title.toLowerCase().includes(q) ||
+            it.desc.toLowerCase().includes(q) ||
+            it.words.toLowerCase().includes(q) ||
+            it.example.toLowerCase().includes(q)
+        )
+      );
+    });
+  }, [filter, q]);
+
+  const filteredPitfalls = useMemo(() => {
+    if (filter === 'variable' || filter === 'invariable') return [];
+    if (!q) return CLASSIC_PITFALLS_MEMO;
+    return CLASSIC_PITFALLS_MEMO.filter(
+      (p) =>
+        p.word.toLowerCase().includes(q) ||
+        p.caseA.toLowerCase().includes(q) ||
+        p.caseB.toLowerCase().includes(q)
+    );
+  }, [filter, q]);
+
+  const jumpToSheet = (sheetId) => {
+    setFilter('all');
+    setQuery('');
+    setOpenId(sheetId);
+  };
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-6">
+      {/* En-tête simple */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#1C1917]">Fiches de cours</h1>
-          <p className="text-sm text-stone-500 mt-1">Terminologie moderne et 100 % fidèles à ta fiche.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#1C1917]">Cours & Fiches</h1>
+          <p className="text-sm text-stone-500 mt-1">
+            Les 10 natures de mots classées clairement, plus les 11 pièges classiques.
+          </p>
         </div>
         <button
+          type="button"
           onClick={() => {
             setHideMode((h) => !h);
             setRevealed({});
@@ -3248,42 +3164,227 @@ function SheetsView() {
           }`}
         >
           {hideMode ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-          Mode révision {hideMode ? 'actif' : '(masquer)'}
+          {hideMode ? 'Mode révision actif' : 'Masquer pour réviser'}
         </button>
       </div>
 
-      {renderGroup('5 Mots Variables', 'text-indigo-600', 'variable')}
-      {renderGroup('5 Mots Invariables', 'text-emerald-600', 'invariable')}
-
-      <div className="space-y-3 pt-2">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-amber-700 px-1">
-          Mémo des 11 pièges classiques (Homonymes)
-        </h2>
-        <div className="bg-white rounded-3xl border border-[#E7E5E0] overflow-hidden">
-          <button
-            onClick={() => setOpenId(openId === 'pitfalls' ? null : 'pitfalls')}
-            className="w-full text-left px-5 py-4 flex items-center justify-between hover:bg-stone-50/60 transition"
-          >
-            <div>
-              <div className="font-semibold text-[#1C1917]">Les 11 mots qui changent de nature</div>
-              <div className="text-xs text-stone-500 mt-0.5">le/la/les, leur, du, des, ce, plusieurs, deux, que, qui, en, être/avoir</div>
-            </div>
-            {openId === 'pitfalls' ? <ChevronUp className="w-4 h-4 text-stone-400" /> : <ChevronDown className="w-4 h-4 text-stone-400" />}
-          </button>
-
-          {openId === 'pitfalls' && (
-            <div className="px-5 pb-5 pt-2 border-t border-[#E7E5E0]/70 space-y-2.5">
-              {CLASSIC_PITFALLS_MEMO.map((p, idx) => (
-                <div key={idx} className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 text-xs space-y-1">
-                  <div className="font-bold text-indigo-800">{p.word}</div>
-                  <div className="text-stone-700">• {p.caseA}</div>
-                  <div className="text-stone-700">• {p.caseB}</div>
-                </div>
-              ))}
-            </div>
+      {/* Recherche + Filtres */}
+      <div className="space-y-3">
+        <div className="relative">
+          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Chercher un mot ou une nature (ex : leur, du, adverbe, état)..."
+            className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border border-[#E7E5E0] text-base sm:text-sm text-[#1C1917] placeholder:text-stone-400 focus:outline-none focus:border-indigo-400"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-stone-400 hover:text-stone-700"
+              aria-label="Effacer la recherche"
+            >
+              <X className="w-4 h-4" />
+            </button>
           )}
         </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: 'all', label: 'Tout (10 + pièges)' },
+            { id: 'variable', label: '5 Variables' },
+            { id: 'invariable', label: '5 Invariables' },
+            { id: 'pitfalls', label: '11 Pièges' }
+          ].map((tabItem) => (
+            <button
+              key={tabItem.id}
+              type="button"
+              onClick={() => setFilter(tabItem.id)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+                filter === tabItem.id
+                  ? 'bg-[#1C1917] text-white border-[#1C1917]'
+                  : 'bg-white text-stone-600 border-[#E7E5E0] hover:border-stone-300'
+              }`}
+            >
+              {tabItem.label}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {/* Vue repère rapide (quand Tout est affiché sans recherche) */}
+      {filter === 'all' && !q && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="p-4 rounded-3xl bg-white border border-[#E7E5E0] space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">5 Mots Variables</span>
+              <span className="text-[11px] text-stone-400">s'accordent / conjuguent</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {NATURES_SHEETS.filter((s) => s.category === 'variable').map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => jumpToSheet(s.id)}
+                  className={`px-2.5 py-1 rounded-xl text-xs font-medium border transition ${
+                    openId === s.id
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'bg-indigo-50/70 text-indigo-900 border-indigo-200/70 hover:bg-indigo-100'
+                  }`}
+                >
+                  {s.shortName}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-4 rounded-3xl bg-white border border-[#E7E5E0] space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">5 Mots Invariables</span>
+              <span className="text-[11px] text-stone-400">orthographe figée</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {NATURES_SHEETS.filter((s) => s.category === 'invariable').map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => jumpToSheet(s.id)}
+                  className={`px-2.5 py-1 rounded-xl text-xs font-medium border transition ${
+                    openId === s.id
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-emerald-50/70 text-emerald-900 border-emerald-200/70 hover:bg-emerald-100'
+                  }`}
+                >
+                  {s.shortName}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Liste claire des fiches */}
+      {filteredSheets.length > 0 && (
+        <div className="space-y-2.5">
+          {filteredSheets.map((sheet) => {
+            const isOpen = Boolean(q) || openId === sheet.id;
+            const isVar = sheet.category === 'variable';
+            return (
+              <div key={sheet.id} className="bg-white rounded-3xl border border-[#E7E5E0] overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setOpenId(openId === sheet.id ? null : sheet.id)}
+                  className="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-stone-50/60 transition"
+                >
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          isVar ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-emerald-700'
+                        }`}
+                      >
+                        {isVar ? 'Variable' : 'Invariable'}
+                      </span>
+                      <span className="font-bold text-sm sm:text-base text-[#1C1917]">{sheet.name}</span>
+                    </div>
+                    <p className="text-xs text-stone-500 leading-relaxed">{sheet.summary}</p>
+                  </div>
+                  {isOpen ? (
+                    <ChevronUp className="w-4 h-4 text-stone-400 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-stone-400 shrink-0" />
+                  )}
+                </button>
+
+                {isOpen && (
+                  <div className="px-5 pb-5 pt-3 border-t border-[#E7E5E0]/70 space-y-3">
+                    <div className="space-y-2">
+                      {sheet.items.map((item, idx) => {
+                        const rowKey = `${sheet.id}_${idx}`;
+                        const isHidden = hideMode && !revealed[rowKey];
+                        return (
+                          <div
+                            key={idx}
+                            role={hideMode ? 'button' : undefined}
+                            tabIndex={hideMode ? 0 : undefined}
+                            onClick={() => toggleRow(rowKey)}
+                            className={`p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 space-y-1.5 ${
+                              hideMode ? 'cursor-pointer hover:border-indigo-300' : ''
+                            }`}
+                          >
+                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                              <span className="font-semibold text-sm text-[#1C1917]">{item.title}</span>
+                              <span className="text-xs text-stone-500">— {item.desc}</span>
+                            </div>
+
+                            {isHidden ? (
+                              <div className="text-xs text-indigo-600 font-medium pt-0.5">
+                                Appuie pour révéler les mots et l'exemple…
+                              </div>
+                            ) : (
+                              <>
+                                <div className="text-xs font-mono text-stone-800 bg-white px-3 py-2 rounded-xl border border-[#E7E5E0]/70 leading-relaxed">
+                                  {item.words}
+                                </div>
+                                <div className="text-xs text-stone-600">
+                                  <span className="font-medium text-stone-500">Exemple :</span>{' '}
+                                  <span className="italic">{item.example}</span>
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {sheet.pitfalls && (
+                      <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950 leading-relaxed">
+                        <strong>Piège fréquent :</strong> {sheet.pitfalls}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Section claire des 11 pièges classiques */}
+      {filteredPitfalls.length > 0 && (
+        <div className="space-y-3 pt-1">
+          <div className="flex items-center justify-between px-1">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-amber-700">
+              Les 11 pièges classiques (mots qui changent de nature)
+            </h2>
+            <span className="text-[11px] text-stone-400">{filteredPitfalls.length} repères</span>
+          </div>
+
+          <div className="space-y-2.5">
+            {filteredPitfalls.map((p, idx) => (
+              <div key={idx} className="p-4 rounded-3xl bg-white border border-[#E7E5E0] space-y-2.5">
+                <div className="font-bold text-sm text-[#1C1917]">{p.word}</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 text-stone-700 leading-relaxed">
+                    {p.caseA}
+                  </div>
+                  <div className="p-3 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 text-stone-700 leading-relaxed">
+                    {p.caseB}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {filteredSheets.length === 0 && filteredPitfalls.length === 0 && (
+        <div className="p-8 rounded-3xl bg-white border border-[#E7E5E0] text-center text-sm text-stone-500">
+          Aucun résultat pour « {query} ».
+        </div>
+      )}
     </div>
   );
 }
@@ -3706,11 +3807,6 @@ function FloatingAssistant({ liveContext, progress, onRecordResult, apiKey, onOp
           .join('\n')
       : 'Aucune erreur récente.';
 
-    const ardoiseMastered = Object.values(progress.ardoiseStatus || {}).filter((v) => v === 'mastered').length;
-    const ardoiseReview = Object.entries(progress.ardoiseStatus || {})
-      .filter(([, v]) => v === 'review')
-      .map(([id]) => ARDOISE_CHALLENGES.find((c) => c.id === id)?.title || id);
-
     const currentExoSummary = liveContext.exercise
       ? `Exercice affiché : "${liveContext.exercise.sentence}" | Cible : "${liveContext.exercise.target}" | Consigne : "${liveContext.exercise.prompt}" | Choix : ${(liveContext.exercise.options || []).join(', ')} | Réponse élève : ${liveContext.exercise.userChoice || 'pas encore répondu'} | Bonne réponse : ${liveContext.exercise.correctAnswer}`
       : 'Aucun exercice affiché à l\'écran.';
@@ -3731,12 +3827,11 @@ RIGUEUR GRAMMATICALE & TERMINOLOGIE MODERNE (OBLIGATOIRE) :
 - « le, la, les, l' » devant un nom = article défini ; devant un verbe = PRONOM PERSONNEL (COD) car il remplace un nom (« Je le regarde », « Je les aime »).
 - Les 5 natures variables : Déterminant (11 sous-catégories), Nom (propre, commun, GN), Adjectif (GAdj), Pronom (8 sous-catégories), Verbe (état, action, auxiliaire, GV).
 - Les 5 natures invariables : Conjonction de coordination (mais, ou, et, donc, or, ni, car), Adverbe, Préposition (+ GP), Interjection, Conjonction de subordination (que, comme, lorsque, puisque, quand, quoique, si...).
-- L'élève dispose d'une ardoise physique à côté de son ordinateur : tu peux parfois lui proposer un mini-défi à écrire sur son ardoise si c'est pertinent.
+- L'élève dispose d'une ardoise physique intégrée aux pauses des parcours : tu peux parfois lui proposer un mini-défi à écrire sur son ardoise si c'est pertinent.
 
 CONTEXTE EN TEMPS RÉEL DE L'ÉLÈVE :
 - Écran actif : ${liveContext.screen}
 - Étapes du parcours terminées : ${progress.completedSteps.length}/8 (${progress.completedSteps.join(', ') || 'aucune'})
-- Atelier Ardoise : ${ardoiseMastered}/12 maîtrisés | À revoir : ${ardoiseReview.join(', ') || 'aucun'}
 - ${currentExoSummary}
 - Statistiques : ${statsSummary}
 - Natures les plus faibles : ${weakSummary}
