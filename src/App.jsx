@@ -1338,8 +1338,10 @@ const EXAM_BANK_L2_S2 = [
   { natureId: 'adjectif', sentence: '... fier de sa réussite...', target: 'fier de sa réussite', options: ['Groupe nominal (GN)', 'Groupe adjectival (GAdj)', 'Groupe verbal (GV)', 'Groupe prépositionnel (GP)'], answer: 1, hint: 'Quel est le mot noyau en tête du groupe ?', expRight: 'Organisé autour de l\'adjectif noyau « fier » : groupe adjectival (GAdj).', expWrong: 'Le noyau est l\'adjectif « fier » (complété par « de sa réussite ») : c\'est un groupe adjectival.', testTip: 'Noyau = adjectif = GAdj.' }
 ];
 
+
 // ============================================================================
 // 4. RÉFÉRENTIEL, PARCOURS & EXAMENS : LES TYPES ET FORMES DE PHRASES
+//    (ORGANISÉS EN COUPLES D'OPPOSITIONS : SOIT L'UNE, SOIT L'AUTRE)
 // ============================================================================
 
 const PHRASES_SHEETS = [
@@ -1361,10 +1363,10 @@ const PHRASES_SHEETS = [
     shortName: 'Interrogatif',
     category: 'type',
     summary: 'Il sert à poser une question, demander une information.',
-    pitfalls: 'Attention à ne pas confondre avec la phrase déclarative qui rapporte une question indirecte (« Je me demande s\'il mange des haricots. » est de type déclaratif).',
+    pitfalls: 'Ne confonds pas avec la phrase déclarative qui rapporte une question indirecte (« Je me demande s\'il mange des haricots. » est de type déclaratif).',
     items: [
       { title: 'Intention de communication', desc: 'Poser une question directe', words: 'Point d\'interrogation (?) · inversion, est-ce que, mot interrogatif', example: 'Mange-t-il des haricots ?' },
-      { title: 'Interrogatif + cumul de formes', desc: 'Peut être négatif, passif, emphatique ou exclamatif', words: 'Ne mange-t-il pas... ? / Est-ce lui qui... ?', example: 'Ne mange-t-il pas de haricots ?' }
+      { title: 'Compatible avec les couples de formes', desc: 'Peut être négatif, passif, emphatique ou exclamatif', words: 'Ne mange-t-il pas... ? / Est-ce lui qui... ?', example: 'Ne mange-t-il pas de haricots ?' }
     ]
   },
   {
@@ -1381,140 +1383,140 @@ const PHRASES_SHEETS = [
   },
   {
     id: 'forme_aff_neg',
-    name: 'Formes affirmative et négative',
+    name: 'Couple 1 : Affirmative ↔ Négative',
     shortName: 'Affirmative / Négative',
     category: 'forme',
-    summary: 'Elles s\'opposent : la forme affirmative exprime une affirmation/un fait ; la forme négative nuance le procès de façon négative.',
-    pitfalls: 'Une phrase négative n\'utilise pas toujours « ne... pas » : pense aussi à « ne... plus, ne... jamais, ne... rien, ne... personne, ne... aucun, ne... guère ».',
+    summary: 'Soit l\'une, soit l\'autre (jamais les deux) : on affirme un fait ou on nie le procès.',
+    pitfalls: 'Une phrase négative n\'utilise pas seulement « ne... pas » : repère aussi « ne... plus, ne... jamais, ne... rien, ne... personne, ne... aucun, ne... guère ».',
     items: [
-      { title: 'Forme affirmative', desc: 'Exprime une affirmation, une action ou un fait', words: 'S\'oppose à la forme négative', example: 'Il mange des haricots.' },
-      { title: 'Forme négative', desc: 'Nuance le procès de façon négative', words: 'ne... pas, ne... plus, ne... jamais, ne... rien, ne... personne...', example: 'Il ne mange pas des haricots.' }
+      { title: 'Forme affirmative', desc: 'Opposée à la forme négative — exprime un fait ou une action', words: 'Aucune négation autour du verbe', example: 'Il mange des haricots.' },
+      { title: 'Forme négative', desc: 'Opposée à la forme affirmative — nuance le procès négativement', words: 'ne... pas, ne... plus, ne... jamais, ne... rien, ne... personne, ne... aucun...', example: 'Il ne mange pas des haricots.' }
     ]
   },
   {
     id: 'forme_act_pass',
-    name: 'Formes active et passive',
+    name: 'Couple 2 : Active ↔ Passive',
     shortName: 'Active / Passive',
     category: 'forme',
-    summary: 'Elles s\'opposent : la forme active met en avant le sujet qui fait l\'action ; la forme passive nuance le procès de façon passive (le sujet subit l\'action).',
+    summary: 'Soit l\'une, soit l\'autre (jamais les deux) : soit le sujet accomplit l\'action, soit il la subit.',
     pitfalls: 'Ne confonds pas la forme passive (« Des haricots ont été mangés par lui ») avec un verbe actif au passé composé conjugué avec « être » (« Il est parti tôt » → le sujet fait l\'action : forme active !).',
     items: [
-      { title: 'Forme active', desc: 'Le sujet accomplit l\'action', words: 'Sujet agent + verbe actif', example: 'Il mange des haricots.' },
-      { title: 'Forme passive', desc: 'Le sujet subit l\'action (être + participe passé)', words: 'Auxiliaire être au temps voulu + participe passé (+ par / de)', example: 'Des haricots ont été mangés par lui.' }
-    ]
-  },
-  {
-    id: 'forme_exclamative',
-    name: 'La forme exclamative',
-    shortName: 'Exclamative',
-    category: 'forme',
-    summary: 'Elle sert à nuancer le procès d\'une phrase de façon exclamative. Ce n\'est PAS un type de phrase !',
-    pitfalls: 'Règle clé de la terminologie moderne : l\'exclamation n\'est pas un 4e type ! Elle s\'ajoute comme une FORME à l\'un des 3 types (déclaratif, interrogatif ou impératif).',
-    items: [
-      { title: 'Une forme, jamais un type', desc: 'Nuance émotionnelle ajoutée à un des 3 types', words: 'Point d\'exclamation (!) et/ou mot exclamatif (quel, comme, que)', example: 'Il mange des haricots !' },
-      { title: 'Compatible avec les 3 types', desc: 'S\'ajoute au déclaratif, à l\'impératif ou à l\'interrogatif', words: 'Déclaratif + exclamatif / Impératif + exclamatif', example: 'Mange les haricots ! (type impératif + forme exclamative)' }
+      { title: 'Forme active', desc: 'Opposée à la forme passive — le sujet accomplit l\'action', words: 'Sujet agent + verbe actif', example: 'Il mange des haricots.' },
+      { title: 'Forme passive', desc: 'Opposée à la forme active — le sujet subit l\'action', words: 'Auxiliaire être + participe passé (+ par / de facultatif)', example: 'Des haricots ont été mangés par lui.' }
     ]
   },
   {
     id: 'forme_neutre_emph',
-    name: 'Formes neutre et emphatique',
+    name: 'Couple 3 : Neutre ↔ Emphatique',
     shortName: 'Neutre / Emphatique',
     category: 'forme',
-    summary: 'La forme neutre présente l\'information objectivement sans insister ; la forme emphatique met en relief un constituant par 3 moyens grammaticaux.',
-    pitfalls: 'Sache reconnaître et nommer les 3 procédés de mise en relief : l\'extraction (« C\'est... qui/que »), le détachement (virgule + pronom de reprise) et la combinaison des deux.',
+    summary: 'Soit l\'une, soit l\'autre (jamais les deux) : présentation objective ou mise en relief d\'un constituant par 3 moyens.',
+    pitfalls: 'Attention à « C\'est un bon film. » (sans qui/que) qui reste NEUTRE. L\'extraction emphatique exige « C\'est... qui / que » !',
     items: [
-      { title: 'Forme neutre', desc: 'Information objective, sans insistance particulière', words: 'S\'oppose à la forme emphatique', example: 'Il mange des haricots.' },
-      { title: 'Emphatique par extraction', desc: 'Encadrement par un présentatif (C\'est... qui / que)', words: 'C\'est ... qui / Ce sont ... qui / C\'est ... que', example: 'C\'est toi qui dois parler le premier.' },
-      { title: 'Emphatique par détachement', desc: 'Constituant déplacé, isolé par une virgule et repris par un pronom', words: 'Groupe déplacé + virgule + pronom de reprise', example: 'Tes amis, je suis certain qu\'ils comprendront ta décision.' },
+      { title: 'Forme neutre', desc: 'Opposée à la forme emphatique — information objective sans insistance', words: 'Aucun procédé de mise en relief', example: 'Il mange des haricots.' },
+      { title: 'Emphatique par extraction', desc: 'Mise en relief par un présentatif encadrant', words: 'C\'est ... qui / Ce sont ... qui / C\'est ... que', example: 'C\'est toi qui dois parler le premier.' },
+      { title: 'Emphatique par détachement', desc: 'Constituant isolé par une virgule et repris par un pronom', words: 'Groupe déplacé + virgule + pronom de reprise', example: 'Tes amis, je suis certain qu\'ils comprendront ta décision.' },
       { title: 'Emphatique par combinaison', desc: 'Associe le détachement ET l\'extraction', words: 'Détachement (virgule) + extraction (c\'est... qui/que)', example: 'Ton travail, c\'est ce qui doit être ta priorité.' }
     ]
   },
   {
     id: 'forme_pers_impers',
-    name: 'Formes personnelle et impersonnelle',
+    name: 'Couple 4 : Personnelle ↔ Impersonnelle',
     shortName: 'Personnelle / Impersonnelle',
     category: 'forme',
-    summary: 'La forme personnelle a un sujet exprimé qui s\'accorde avec le verbe ; la forme impersonnelle utilise un « il » impersonnel ET équivaut à une phrase non impersonnelle.',
-    pitfalls: 'Vérifie les DEUX conditions pour la forme impersonnelle : 1) « il » impersonnel (ne renvoie à aucune personne/chose) ET 2) équivalence possible avec une phrase non impersonnelle (« Il soufflait un vent de panique » = « Un vent de panique soufflait »).',
+    summary: 'Soit l\'une, soit l\'autre (jamais les deux) : sujet réel exprimé ou tournure impersonnelle équivalente.',
+    pitfalls: 'Vérifie les DEUX conditions pour la forme impersonnelle : 1) « il » impersonnel (ne renvoie à personne) ET 2) équivalence avec une phrase non impersonnelle (« Il soufflait un vent de panique » = « Un vent de panique soufflait »).',
     items: [
-      { title: 'Forme personnelle', desc: 'Verbe conjugué qui s\'accorde avec un sujet exprimé', words: '« Il » renvoie à une personne ou une chose précise', example: 'Il mange des haricots.' },
-      { title: 'Forme impersonnelle', desc: '« Il » impersonnel sur le verbe principal + équivalence non impersonnelle', words: 'Verbe à la voix impersonnelle ET reformulable avec le sujet réel', example: 'Il soufflait un vent de panique. (= Un vent de panique soufflait.)' }
+      { title: 'Forme personnelle', desc: 'Opposée à la forme impersonnelle — verbe accordé avec un sujet exprimé', words: '« Il » renvoie à une personne ou une chose précise', example: 'Il mange des haricots.' },
+      { title: 'Forme impersonnelle', desc: 'Opposée à la forme personnelle — « il » impersonnel + équivalence', words: 'Verbe principal à la voix impersonnelle ET reformulable avec le sujet réel', example: 'Il soufflait un vent de panique. (= Un vent de panique soufflait.)' }
+    ]
+  },
+  {
+    id: 'forme_exclamative',
+    name: 'Axe 5 : Non exclamative ↔ Exclamative',
+    shortName: 'Exclamative',
+    category: 'forme',
+    summary: 'Soit exclamative, soit non exclamative : l\'exclamation est une nuance de FORME qui s\'ajoute (ou non) à l\'un des 3 types.',
+    pitfalls: 'Règle clé de la terminologie moderne : l\'exclamation n\'est JAMAIS un type de phrase ! Elle s\'ajoute comme une forme à une phrase déclarative, impérative ou interrogative.',
+    items: [
+      { title: 'Non exclamative', desc: 'Aucune marque exclamative (point simple . ou point d\'interrogation ?)', words: 'Énoncé sans nuance exclamative', example: 'Il mange des haricots.' },
+      { title: 'Forme exclamative', desc: 'Nuance émotionnelle ajoutée à l\'un des 3 types', words: 'Point d\'exclamation (!) et/ou mot exclamatif (quel, comme, que)', example: 'Il mange des haricots ! / Mange les haricots !' }
     ]
   },
   {
     id: 'forme_cumul',
-    name: 'Le cumul des formes de phrases',
-    shortName: 'Cumul des formes',
+    name: 'Méthode : 1 choix par couple = toutes les formes',
+    shortName: 'Cumul des couples',
     category: 'forme',
-    summary: 'Une phrase n\'a qu\'UN SEUL type obligatoire, mais elle cumule plusieurs formes compatibles entre elles.',
-    pitfalls: 'On ne peut jamais cumuler deux formes qui s\'opposent (ex : affirmative + négative), mais on cumule les formes d\'axes différents (ex : négative + passive + personnelle + exclamative + emphatique).',
+    summary: 'Dans chaque couple on choisit UNE seule des deux formes, puis on cumule les 5 choix entre eux !',
+    pitfalls: 'On ne peut jamais avoir les deux termes d\'un même couple (ex : jamais neutre + emphatique), mais on obtient toujours 1 forme par axe.',
     items: [
-      { title: 'Les 5 axes de formes', desc: '4 couples d\'opposition + 1 nuance facultative', words: 'Affirmative/Négative · Active/Passive · Neutre/Emphatique · Personnelle/Impersonnelle · (+ Exclamative)', example: 'Il mange des haricots. (affirmative, active, neutre, personnelle)' },
-      { title: 'Exemple complet de la fiche', desc: 'Type déclaratif + 5 formes cumulées', words: 'Négative + Passive + Personnelle + Exclamative + Emphatique', example: 'Ce sont des haricots qui n\'ont pas été mangés par lui !' }
+      { title: 'Phrase de base (toutes les formes « par défaut »)', desc: '1 choix dans chaque couple', words: 'Affirmative · Active · Neutre · Personnelle · Non exclamative', example: 'Il mange des haricots.' },
+      { title: 'Exemple complet de la fiche', desc: 'Type déclaratif + 5 choix cumulés', words: 'Négative · Passive · Emphatique · Personnelle · Exclamative', example: 'Ce sont des haricots qui n\'ont pas été mangés par lui !' }
     ]
   }
 ];
 
 const PHRASES_PITFALLS_MEMO = [
-  { word: 'Exclamative : FORME, jamais TYPE !', caseA: 'Type de phrase = acte de communication obligatoire (3 seuls types : déclaratif, interrogatif, impératif).', caseB: 'Forme exclamative = nuance facultative ajoutée à l\'un des 3 types (Il mange des haricots ! = type déclaratif + forme exclamative).' },
+  { word: 'Soit l\'une, soit l\'autre (jamais les deux !)', caseA: '4 couples d\'opposés stricts : Affirmative ↔ Négative · Active ↔ Passive · Neutre ↔ Emphatique · Personnelle ↔ Impersonnelle.', caseB: '+ Axe exclamatif : Non exclamative ↔ Exclamative. Pour analyser une phrase, on choisit 1 option sur chaque axe.' },
+  { word: 'Exclamative : FORME, jamais TYPE !', caseA: 'Type de phrase = acte de communication obligatoire (3 seuls types : déclaratif, interrogatif, impératif).', caseB: 'Forme exclamative = nuance ajoutée à l\'un des 3 types (Il mange des haricots ! = type déclaratif + forme exclamative).' },
   { word: 'Impératif avec « ! »', caseA: 'Mange les haricots ! → Type IMPÉRATIF (donne un ordre) + Forme EXCLAMATIVE (point d\'exclamation).', caseB: 'Ne pas répondre « type exclamatif » : l\'acte réalisé est un ordre, donc le type est impératif.' },
-  { word: 'Extraction vs Détachement vs Combinaison', caseA: 'Extraction = C\'est... qui/que (C\'est toi qui dois parler le premier). Détachement = élément isolé par virgule + repris par pronom (Tes amis, je suis certain qu\'ils comprendront...).', caseB: 'Combinaison = les deux en même temps (Ton travail, c\'est ce qui doit être ta priorité).' },
-  { word: '« Il » personnel vs « Il » impersonnel', caseA: 'Personnelle : « Il » désigne quelqu\'un/quelque chose (Il mange des haricots → on peut remplacer « Il » par « Jean »).', caseB: 'Impersonnelle : « Il » ne désigne rien ET la phrase équivaut à une phrase non impersonnelle (Il soufflait un vent de panique = Un vent de panique soufflait).' },
-  { word: 'Passif vs Passé composé avec « être »', caseA: 'Forme passive : le sujet subit l\'action (Des haricots ont été mangés par lui).', caseB: 'Forme active au passé composé : le sujet fait l\'action (Il est arrivé tôt → on ne peut pas ajouter « par quelqu\'un »).' },
-  { word: 'Interrogation directe vs indirecte', caseA: 'Type interrogatif : pose directement une question avec « ? » (Mange-t-il des haricots ?).', caseB: 'Type déclaratif : rapporte une question sans « ? » (Je me demande s\'il mange des haricots.).' },
-  { word: '1 seul TYPE, mais PLUSIEURS FORMES', caseA: 'Chaque phrase appartient obligatoirement à 1 seul type (déclaratif, interrogatif ou impératif).', caseB: 'Les formes se cumulent librement sur les 5 axes (ex : Ce sont des haricots qui n\'ont pas été mangés par lui ! cumule 5 formes).' }
+  { word: 'Extraction vs Détachement vs Combinaison', caseA: 'Extraction = C\'est... qui/que (C\'est toi qui dois parler le premier). Détachement = élément isolé par virgule + repris par pronom (Tes amis, je suis certain qu\'ils comprendront...).', caseB: 'Combinaison = les deux en même temps (Ton travail, c\'est ce qui doit être ta priorité). Attention : « C\'est un bon film. » sans qui/que reste NEUTRE !' },
+  { word: '« Il » personnel vs « Il » impersonnel', caseA: 'Personnelle : « Il » désigne quelqu\'un/quelque chose (Il mange des haricots → remplaçable par « Jean »).', caseB: 'Impersonnelle : « Il » ne désigne rien ET équivalence non impersonnelle (Il soufflait un vent de panique = Un vent de panique soufflait).' },
+  { word: 'Passif vs Passé composé avec « être »', caseA: 'Forme passive : le sujet subit l\'action (Des haricots ont été mangés par lui).', caseB: 'Forme active au passé composé : le sujet fait l\'action (Il est arrivé tôt → impossible d\'ajouter « par quelqu\'un »).' },
+  { word: 'Interrogation directe vs indirecte', caseA: 'Type interrogatif : pose directement une question avec « ? » (Mange-t-il des haricots ?).', caseB: 'Type déclaratif : rapporte une question sans « ? » (Je me demande s\'il mange des haricots.).' }
 ];
 
 const PHRASES_STEPS_DATA = [
   {
     id: 1,
-    title: 'Type vs Forme & Les 3 Types',
-    subtitle: 'Intention de communication, 3 types obligatoires et piège de l\'exclamation',
+    title: 'Les 3 Types & le principe des Couples',
+    subtitle: '1 type obligatoire + des couples d\'opposés « soit l\'une, soit l\'autre »',
     cards: [
       {
         type: 'memo',
         tag: 'Mémo — Étape 1',
-        title: 'Type de phrase ≠ Forme de phrase',
-        body: '• UN TYPE DE PHRASE = la fonction ou l\'intention de communication (ce que fait le locuteur). Toute phrase appartient obligatoirement à 1 de ces 3 types :\n  1. Déclaratif (ou assertif) : affirmer quelque chose (« Il mange des haricots. »)\n  2. Interrogatif : poser une question (« Mange-t-il des haricots ? »)\n  3. Impératif (ou injonctif) : donner un ordre (« Mange les haricots ! »)\n\n• UNE FORME DE PHRASE = variation syntaxique qui nuance le message sans changer le type. Les formes se cumulent.\n• ATTENTION : l\'exclamation est une FORME, jamais un type !',
-        tip: 'Pose-toi toujours la question : « Quel acte accomplit celui qui parle ? Affirmer, questionner ou ordonner ? »'
+        title: '1 Type obligatoire + des Couples de Formes opposées',
+        body: '• UN TYPE DE PHRASE = l\'intention de communication. Toute phrase a exactement 1 type parmi 3 :\n  1. Déclaratif (ou assertif) : affirmer (« Il mange des haricots. »)\n  2. Interrogatif : poser une question (« Mange-t-il des haricots ? »)\n  3. Impératif (ou injonctif) : donner un ordre (« Mange les haricots ! »)\n\n• LES FORMES DE PHRASES fonctionnent par COUPLES D\'OPPOSÉS (soit l\'une, soit l\'autre, jamais les deux) :\n  1. Affirmative ↔ Négative\n  2. Active ↔ Passive\n  3. Neutre ↔ Emphatique\n  4. Personnelle ↔ Impersonnelle\n  5. Non exclamative ↔ Exclamative (l\'exclamation est une FORME, jamais un type !)',
+        tip: 'Pour trouver toutes les formes d\'une phrase, il suffit de choisir « l\'une ou l\'autre » sur chacun des 5 couples !'
       },
       {
         type: 'qcm',
         natureId: 'type_declaratif',
-        prompt: 'Qu\'est-ce qui définit un TYPE de phrase ?',
+        prompt: 'Pourquoi dit-on que les formes de phrases fonctionnent par couples d\'opposés ?',
         options: [
-          'La fonction ou l\'intention de communication du locuteur',
-          'Une variation de structure facultative que l\'on peut cumuler',
-          'La présence ou non d\'un point d\'exclamation'
+          'Sur chaque couple (ex : affirmative / négative), une phrase a soit l\'une, soit l\'autre, jamais les deux',
+          'Une phrase ne peut avoir qu\'une seule forme en tout',
+          'Une phrase peut être à la fois affirmative et négative'
         ],
         answer: 0,
-        hint: 'Un type indique ce que FAIT celui qui parle (affirmer, questionner, ordonner).',
-        explanationRight: 'Exact ! Un type de phrase correspond à la fonction ou à l\'intention de communication de l\'énoncé.',
-        explanationWrong: 'Les variations de structure cumulables sont les FORMES de phrases, pas les types.',
-        testTip: 'Type = intention de communication (obligatoire, 1 seul par phrase).'
+        hint: 'Peut-on manger des haricots et ne pas en manger dans la même proposition simple ?',
+        explanationRight: 'Exact ! Chaque couple oppose deux formes qui s\'excluent (soit l\'une, soit l\'autre). En revanche, on cumule les choix des 5 couples entre eux.',
+        explanationWrong: 'Dans un même couple, c\'est toujours soit l\'une, soit l\'autre (jamais les deux), et on additionne les choix d\'un couple à l\'autre.',
+        testTip: 'Dans un couple = choix exclusif (l\'une OU l\'autre). Entre couples différents = cumul !'
       },
       {
         type: 'qcm',
         natureId: 'type_declaratif',
         sentence: 'Il mange des haricots.',
-        prompt: 'Quel est le type de cette phrase ?',
-        options: ['Type déclaratif (ou assertif)', 'Type interrogatif', 'Type impératif (ou injonctif)'],
+        prompt: 'Quel est le TYPE de cette phrase ?',
+        options: ['Déclaratif (ou assertif)', 'Interrogatif', 'Impératif (ou injonctif)'],
         answer: 0,
         hint: 'Le locuteur présente un fait comme vrai.',
-        explanationRight: 'Exact ! Elle affirme quelque chose et le présente comme vrai : type déclaratif (ou assertif).',
-        explanationWrong: 'La phrase ne pose pas de question et ne donne pas d\'ordre : elle affirme un fait → type déclaratif (assertif).',
-        testTip: 'Affirmer / constater = Type déclaratif (ou assertif).'
+        explanationRight: 'Exact ! Elle affirme un fait présenté comme vrai : type déclaratif (ou assertif).',
+        explanationWrong: 'Ni question ni ordre : elle affirme quelque chose → type déclaratif (assertif).',
+        testTip: 'Affirmer / constater = Type déclaratif (assertif).'
       },
       {
         type: 'qcm',
         natureId: 'type_interrogatif',
         sentence: 'Mange-t-il des haricots ?',
-        prompt: 'Quel est le type de cette phrase ?',
-        options: ['Type déclaratif', 'Type interrogatif', 'Type impératif'],
+        prompt: 'Quel est le TYPE de cette phrase ?',
+        options: ['Déclaratif (ou assertif)', 'Interrogatif', 'Impératif (ou injonctif)'],
         answer: 1,
         hint: 'Le locuteur demande une information.',
-        explanationRight: 'Parfait ! Elle sert à poser une question et demander une information : type interrogatif.',
-        explanationWrong: 'Avec l\'inversion sujet-verbe et le point d\'interrogation (?), le locuteur pose une question → type interrogatif.',
+        explanationRight: 'Parfait ! Elle pose une question directe : type interrogatif.',
+        explanationWrong: 'L\'inversion sujet-verbe et le « ? » marquent le type interrogatif.',
         testTip: 'Poser une question (?) = Type interrogatif.'
       },
       {
@@ -1524,21 +1526,21 @@ const PHRASES_STEPS_DATA = [
         prompt: 'Quel est le TYPE de cette phrase ?',
         options: ['Type exclamatif', 'Type impératif (ou injonctif)', 'Type déclaratif'],
         answer: 1,
-        hint: 'Attention au piège du « ! » : quel est l\'acte réalisé par le locuteur ?',
-        explanationRight: 'Bravo ! Le locuteur donne un ordre : le type est impératif (ou injonctif). Le « ! » marque seulement la forme exclamative.',
-        explanationWrong: 'Piège classique ! L\'exclamation n\'est PAS un type de phrase. Ici, on donne un ordre → type impératif (ou injonctif).',
-        testTip: 'L\'exclamation est une FORME. Ordre = Type impératif (ou injonctif).'
+        hint: 'Piège classique : le « ! » indique la FORME exclamative, pas le type !',
+        explanationRight: 'Bravo ! Le locuteur donne un ordre : type impératif (ou injonctif). Le « ! » relève de la forme exclamative.',
+        explanationWrong: 'L\'exclamation n\'est jamais un type de phrase. Ici, l\'acte accompli est un ordre → type impératif (injonctif).',
+        testTip: 'Ordre = Type impératif (injonctif) · « ! » = Forme exclamative.'
       },
       {
         type: 'qcm',
         natureId: 'forme_exclamative',
         sentence: 'Il mange des haricots !',
-        prompt: 'Dans la terminologie moderne, quel est le TYPE de cette phrase ?',
+        prompt: 'Quel est le TYPE de cette phrase ?',
         options: ['Type exclamatif', 'Type déclaratif (assertif)', 'Type impératif (injonctif)'],
         answer: 1,
-        hint: 'Enlève le point d\'exclamation pour voir l\'acte fondamental : il affirme un fait.',
-        explanationRight: 'Exact ! Cette phrase reste de type déclaratif (elle affirme un fait), nuancé par la forme exclamative.',
-        explanationWrong: 'Il n\'existe que 3 types (déclaratif, interrogatif, impératif). « Il mange des haricots ! » affirme quelque chose → type déclaratif + forme exclamative.',
+        hint: 'Enlève mentalement le « ! » : quel est l\'acte de parole ?',
+        explanationRight: 'Exact ! Elle affirme un fait : son type reste déclaratif (assertif), accompagné de la forme exclamative.',
+        explanationWrong: 'Il n\'y a que 3 types (déclaratif, interrogatif, impératif). Ici on affirme un fait → type déclaratif.',
         testTip: '3 seuls types possibles : déclaratif, interrogatif, impératif.'
       },
       {
@@ -1550,178 +1552,155 @@ const PHRASES_STEPS_DATA = [
         prompt: 'Quelle phrase est de type IMPÉRATIF (injonctif) ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 1,
-        hint: 'Dans quelle phrase le verbe « demander » donne-t-il un ordre sans sujet exprimé ?',
-        explanationRight: 'Exact ! En B, « Demande-lui » est à l\'impératif et donne un ordre. En A, « Je me demande... » est une phrase déclarative (interrogation indirecte).',
-        explanationWrong: 'La phrase A constate ce que « je » me demande (type déclaratif). C\'est en B qu\'un ordre est donné (type impératif).',
-        testTip: 'Pas de sujet exprimé + ordre = Type impératif.'
-      },
-      {
-        type: 'qcm',
-        natureId: 'type_declaratif',
-        prompt: 'Quel est l\'autre nom (synonyme) du type déclaratif donné dans ta fiche ?',
-        options: ['Assertif', 'Injonctif', 'Emphatique'],
-        answer: 0,
-        hint: '« Assertion » signifie affirmer quelque chose comme vrai.',
-        explanationRight: 'Parfait ! Déclaratif = Assertif (et Impératif = Injonctif).',
-        explanationWrong: '« Injonctif » est le synonyme d\'impératif, et « emphatique » est une forme de phrase. Déclaratif = Assertif.',
-        testTip: 'Déclaratif = Assertif · Impératif = Injonctif.'
+        hint: 'Dans quelle phrase donne-t-on un ordre sans sujet exprimé ?',
+        explanationRight: 'Exact ! En B, « Demande-lui » donne un ordre (type impératif). En A, « Je me demande... » est une phrase déclarative (interrogation indirecte).',
+        explanationWrong: 'La phrase A constate un fait (type déclaratif). L\'ordre est donné en B (type impératif).',
+        testTip: 'Verbe à l\'impératif = Type impératif.'
       },
       {
         type: 'ardoise',
         natureId: 'type_declaratif',
-        title: 'Exercice sur ardoise — Les 3 types',
-        prompt: 'Écris sur ton ardoise les 3 types de phrases (avec leurs synonymes) et explique pourquoi l\'exclamation n\'en fait pas partie.',
+        title: 'Exercice sur ardoise — Les 3 types + les couples',
+        prompt: 'Écris sur ton ardoise les 3 types de phrases (avec leurs synonymes) et note la différence entre un type et une forme.',
         checklist: [
           '1. Déclaratif (ou assertif)',
           '2. Interrogatif',
           '3. Impératif (ou injonctif)',
-          'L\'exclamation est une nuance qui s\'ajoute à un des 3 types → c\'est une FORME'
-        ]
+          'L\'exclamation est une FORME, jamais un type'
+        ],
+        tip: 'Déclaratif = Assertif · Impératif = Injonctif.'
       }
     ]
   },
   {
     id: 2,
-    title: 'Affirmative, Négative & Exclamative',
-    subtitle: 'Nuancer le procès par la négation et l\'exclamation',
+    title: 'Couple 1 : Affirmative ↔ Négative',
+    subtitle: 'Soit l\'une, soit l\'autre — maîtriser le 1er couple d\'opposés',
     cards: [
       {
         type: 'memo',
-        tag: 'Mémo — Étape 2',
-        title: 'Les 3 premières formes de phrases',
-        body: '• FORME AFFIRMATIVE : exprime une affirmation, une action ou un fait (« Il mange des haricots. »).\n• FORME NÉGATIVE : s\'oppose à l\'affirmative et nuance le procès négativement (« Il ne mange pas des haricots. », « Il ne vient jamais. », « Personne ne répond. »).\n• FORME EXCLAMATIVE : nuance le procès de façon exclamative (« Il mange des haricots ! »). Elle s\'ajoute à n\'importe lequel des 3 types.',
-        tip: 'Une phrase ne peut pas être à la fois affirmative ET négative, mais elle peut être négative ET exclamative !'
+        tag: 'Couple 1 / 5',
+        title: 'Affirmative ↔ Négative (soit l\'une, soit l\'autre)',
+        body: '• FORME AFFIRMATIVE : affirme un fait ou une action, sans marque de négation (« Il mange des haricots. »).\n• FORME NÉGATIVE (son opposé) : nie le procès à l\'aide d\'une négation autour du verbe (« Il ne mange pas des haricots. »).\n\n• ATTENTION aux négations sans « pas » : ne... plus, ne... jamais, ne... rien, ne... personne, ne... aucun, ne... guère.',
+        tip: 'Ce couple est strictement binaire : dès qu\'il y a une négation → Négative ; sinon → Affirmative.'
+      },
+      {
+        type: 'qcm',
+        natureId: 'forme_aff_neg',
+        prompt: 'Quel est l\'opposé exact de la forme AFFIRMATIVE ?',
+        options: ['La forme négative', 'La forme passive', 'La forme neutre'],
+        answer: 0,
+        hint: 'Affirmer un fait ↔ le nier.',
+        explanationRight: 'Exact ! Affirmative et Négative forment le premier couple d\'opposés : soit l\'une, soit l\'autre.',
+        explanationWrong: 'Passive est l\'opposé d\'active, et neutre est l\'opposé d\'emphatique. L\'opposé d\'affirmative est négative.',
+        testTip: 'Couple 1 : Affirmative ↔ Négative.'
+      },
+      {
+        type: 'qcm',
+        natureId: 'forme_aff_neg',
+        sentence: 'Il mange des haricots.',
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme affirmative', 'Forme négative'],
+        answer: 0,
+        hint: 'Y a-t-il une locution négative autour du verbe ?',
+        explanationRight: 'Exact ! Aucune négation : c\'est la forme affirmative.',
+        explanationWrong: 'Il n\'y a pas de « ne... pas / plus / jamais / rien » : c\'est donc la forme affirmative.',
+        testTip: 'Pas de négation = Forme affirmative.'
       },
       {
         type: 'qcm',
         natureId: 'forme_aff_neg',
         sentence: 'Il ne mange pas des haricots.',
-        prompt: 'Quelle forme de phrase est mise en évidence ici ?',
-        options: ['Forme affirmative', 'Forme négative', 'Forme passive'],
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme affirmative', 'Forme négative'],
         answer: 1,
-        hint: 'Repère la locution « ne ... pas » autour du verbe.',
-        explanationRight: 'Exact ! « ne ... pas » nuance le procès de façon négative : forme négative (opposée à la forme affirmative).',
-        explanationWrong: 'La présence de « ne ... pas » autour du verbe « mange » indique la forme négative.',
-        testTip: 'ne... pas / plus / jamais / rien / personne = Forme négative.'
-      },
-      {
-        type: 'clickword',
-        natureId: 'forme_aff_neg',
-        prompt: 'Clique sur le mot qui marque la négation (2e élément) dans cette phrase :',
-        tokens: ['Il', 'ne', 'mange', 'jamais', 'de', 'haricots.'],
-        correctIndex: 3,
-        hint: 'Quel adverbe complète « ne » pour nier le fait dans le temps ?',
-        explanationRight: 'Bien vu ! « ne ... jamais » est une négation : la phrase est à la forme négative.',
-        explanationWrong: 'La négation est formée par « ne » associé à « jamais » (ici le 2e élément est « jamais »).',
-        testTip: 'La forme négative n\'utilise pas seulement « pas » : aussi jamais, plus, rien, personne, aucun...'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_exclamative',
-        sentence: 'Il mange des haricots !',
-        prompt: 'Quelles formes retrouve-t-on dans cette phrase (entre autres) ?',
-        options: [
-          'Forme affirmative et forme exclamative',
-          'Forme négative et forme exclamative',
-          'Forme passive et forme exclamative'
-        ],
-        answer: 0,
-        hint: 'Y a-t-il une négation ? Non. Y a-t-il un point d\'exclamation ? Oui.',
-        explanationRight: 'Parfait ! Elle affirme un fait sans négation (forme affirmative) et exprime une nuance exclamative (forme exclamative).',
-        explanationWrong: 'Il n\'y a ni négation ni auxiliaire passif : elle cumule la forme affirmative et la forme exclamative.',
-        testTip: 'Pas de « ne... pas » = affirmative · « ! » = exclamative.'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_aff_neg',
-        sentence: 'Ne touche pas à ce plat !',
-        prompt: 'Quelle analyse associe correctement le TYPE et les FORMES de cette phrase ?',
-        options: [
-          'Type impératif + formes négative et exclamative',
-          'Type exclamatif + forme négative',
-          'Type déclaratif + formes négative et exclamative'
-        ],
-        answer: 0,
-        hint: 'Quel acte est accompli ? Une interdiction (un ordre négatif).',
-        explanationRight: 'Bravo ! C\'est un ordre négatif (type impératif/injonctif) qui cumule la forme négative (« Ne... pas ») et la forme exclamative (« ! »).',
-        explanationWrong: 'Rappel : le « type exclamatif » n\'existe pas ! Le verbe « touche » à l\'impératif donne un ordre → type impératif + formes négative et exclamative.',
-        testTip: 'Ordre interdit avec « ! » = Type impératif + formes négative et exclamative.'
-      },
-      {
-        type: 'duel',
-        natureId: 'forme_exclamative',
-        word: 'haricots',
-        sentenceA: 'Quelle bonne odeur de haricots !',
-        sentenceB: 'Aimes-tu les haricots ?',
-        prompt: 'Quelle phrase est à la FORME EXCLAMATIVE ?',
-        options: ['Phrase A', 'Phrase B'],
-        answer: 0,
-        hint: 'Repère le déterminant exclamatif « Quelle » et le point d\'exclamation.',
-        explanationRight: 'Exact ! En A, « Quelle ... ! » marque la forme exclamative (sur une phrase de type déclaratif).',
-        explanationWrong: 'La phrase B pose une question (type interrogatif, forme non exclamative). La forme exclamative est en A.',
-        testTip: 'Point d\'exclamation (!) et/ou mot exclamatif (quel, comme, que) = Forme exclamative.'
+        hint: 'Repère « ne ... pas » autour du verbe « mange ».',
+        explanationRight: 'Parfait ! « ne ... pas » nie l\'action : c\'est la forme négative.',
+        explanationWrong: 'La locution « ne ... pas » encadre le verbe → forme négative.',
+        testTip: 'ne... pas = Forme négative.'
       },
       {
         type: 'qcm',
         natureId: 'forme_aff_neg',
         sentence: 'Personne n\'a goûté ce plat.',
-        prompt: 'Cette phrase est à la forme...',
-        options: ['Affirmative', 'Négative', 'Impersonnelle'],
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme affirmative', 'Forme négative'],
         answer: 1,
-        hint: 'Regarde le pronom « Personne » combiné avec « n\' ».',
-        explanationRight: 'Exact ! « Personne n\'... » exprime une négation totale : c\'est bien une phrase de forme négative.',
-        explanationWrong: 'Même sans le mot « pas », « Personne n\'... » nie l\'action : c\'est la forme négative.',
-        testTip: 'Personne ne... / Rien ne... = Forme négative.'
+        hint: 'Même sans « pas », regarde « Personne n\'... ».',
+        explanationRight: 'Bien vu ! « Personne ne... » exprime une négation totale : forme négative.',
+        explanationWrong: 'Attention : la négation n\'utilise pas toujours « pas » ! « Personne n\'... » met la phrase à la forme négative.',
+        testTip: 'Personne ne / Rien ne / Ne... jamais / Ne... plus = Forme négative.'
+      },
+      {
+        type: 'clickword',
+        natureId: 'forme_aff_neg',
+        prompt: 'Clique sur le 2e élément qui marque la négation dans cette phrase :',
+        tokens: ['Il', 'ne', 'mange', 'jamais', 'de', 'haricots.'],
+        correctIndex: 3,
+        hint: 'Quel mot complète « ne » pour nier l\'action dans le temps ?',
+        explanationRight: 'Exact ! « ne ... jamais » fait basculer la phrase du côté négatif.',
+        explanationWrong: 'La négation est formée par « ne » et « jamais » (ici le 2e élément est « jamais »).',
+        testTip: 'Repère toujours les deux morceaux de la négation (ne + pas/jamais/plus/rien/aucun).'
+      },
+      {
+        type: 'qcm',
+        natureId: 'forme_aff_neg',
+        sentence: 'Il a toujours aimé les légumes verts.',
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme affirmative', 'Forme négative'],
+        answer: 0,
+        hint: 'Y a-t-il un « ne » ou un mot négatif ?',
+        explanationRight: 'Exact ! « toujours » affirme la constance du fait, sans aucune négation : forme affirmative.',
+        explanationWrong: 'Aucune marque négative ici (« toujours » est le contraire de « jamais ») : c\'est la forme affirmative.',
+        testTip: 'Absence de négation = Forme affirmative.'
       },
       {
         type: 'ardoise',
-        natureId: 'forme_exclamative',
-        title: 'Exercice sur ardoise — Cumul simple',
-        prompt: 'Écris sur ton ardoise une phrase de TYPE IMPÉRATIF qui cumule les formes NÉGATIVE et EXCLAMATIVE.',
+        natureId: 'forme_aff_neg',
+        title: 'Exercice sur ardoise — Couple 1 (Aff ↔ Nég)',
+        prompt: 'Transforme « Il mange des haricots. » en son opposé (forme négative), puis invente une autre phrase négative SANS utiliser le mot « pas ».',
         checklist: [
-          'Verbe à l\'impératif (sans sujet exprimé)',
-          'Négation (ex : Ne... pas / Ne... jamais)',
-          'Point d\'exclamation final (!)',
-          'Ex : « Ne mange pas ces haricots ! »'
-        ]
+          'Opposé de la phrase : « Il ne mange pas de / des haricots. »',
+          '2e négation sans « pas » (ex : ne... jamais, ne... plus, ne... rien, personne ne...)'
+        ],
+        tip: 'Retiens le Couple 1 : Affirmative ↔ Négative (jamais les deux ensemble).'
       }
     ]
   },
   {
     id: 3,
-    title: 'Forme Active & Forme Passive',
-    subtitle: 'Qui fait l\'action ? Qui la subit ? Éviter le piège du passé composé',
+    title: 'Couple 2 : Active ↔ Passive',
+    subtitle: 'Soit le sujet fait l\'action, soit il la subit (+ cumul avec Couple 1)',
     cards: [
       {
         type: 'memo',
-        tag: 'Mémo — Étape 3',
-        title: 'Voix Active vs Voix Passive',
-        body: '• FORME ACTIVE : met en avant le sujet qui accomplit l\'action (« Il mange des haricots. »).\n• FORME PASSIVE : s\'oppose à la forme active ; le sujet subit l\'action. Le verbe se construit avec l\'auxiliaire ÊTRE + participe passé (« Des haricots ont été mangés par lui. »).\n\n• PIÈGE CLASSIQUE : « Il est parti. » a l\'auxiliaire être, mais c\'est la FORME ACTIVE (au passé composé) car le sujet « Il » fait l\'action de partir !',
-        tip: 'Test infaillible du passif : le sujet SUBIT l\'action et on peut presque toujours ajouter ou retrouver « par quelqu\'un ».'
+        tag: 'Couple 2 / 5',
+        title: 'Active ↔ Passive (soit l\'une, soit l\'autre)',
+        body: '• FORME ACTIVE : le sujet accomplit l\'action (« Il mange des haricots. »).\n• FORME PASSIVE (son opposé) : le sujet subit l\'action. Le verbe se construit avec ÊTRE + participe passé (« Des haricots ont été mangés par lui. »).\n\n• PIÈGE À ÉVITER : « Il est parti tôt. » a l\'auxiliaire être mais reste ACTIVE (passé composé), car le sujet « Il » fait l\'action de partir !',
+        tip: 'Test du passif : le sujet SUBIT l\'action et on peut presque toujours ajouter « par quelqu\'un ».'
+      },
+      {
+        type: 'qcm',
+        natureId: 'forme_act_pass',
+        prompt: 'Quel est l\'opposé exact de la forme PASSIVE ?',
+        options: ['La forme active', 'La forme affirmative', 'La forme personnelle'],
+        answer: 0,
+        hint: 'Subir l\'action ↔ accomplir l\'action.',
+        explanationRight: 'Exact ! Active et Passive forment le 2e couple d\'opposés : soit l\'une, soit l\'autre.',
+        explanationWrong: 'Affirmative s\'oppose à négative, personnelle à impersonnelle. L\'opposé de passive est active.',
+        testTip: 'Couple 2 : Active ↔ Passive.'
       },
       {
         type: 'qcm',
         natureId: 'forme_act_pass',
         sentence: 'Des haricots ont été mangés par lui.',
-        prompt: 'Quelle est la voix / forme de cette phrase ?',
-        options: ['Forme active', 'Forme passive', 'Forme impersonnelle'],
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme active', 'Forme passive'],
         answer: 1,
-        hint: 'Est-ce que « Des haricots » font l\'action de manger ou la subissent-ils ?',
-        explanationRight: 'Exact ! Le sujet « Des haricots » subit l\'action (« ont été mangés par lui ») : c\'est la forme passive.',
-        explanationWrong: 'Les haricots ne mangent rien, ils sont mangés ! Le sujet subit l\'action → forme passive.',
-        testTip: 'Sujet qui subit l\'action + être + participe passé (+ par...) = Forme passive.'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_act_pass',
-        sentence: 'Il mange des haricots.',
-        prompt: 'Quelle forme s\'oppose directement à la forme passive dans cette phrase ?',
-        options: ['Forme active', 'Forme neutre', 'Forme affirmative'],
-        answer: 0,
-        hint: 'Ici le sujet « Il » accomplit l\'action.',
-        explanationRight: 'Parfait ! Le sujet « Il » accomplit l\'action : c\'est la forme active, qui s\'oppose à la forme passive.',
-        explanationWrong: '« Neutre » s\'oppose à « emphatique », « affirmative » s\'oppose à « négative ». L\'opposé de la forme passive est la forme active.',
-        testTip: 'Active ↔ Passive (couple d\'opposition).'
+        hint: 'Est-ce que « Des haricots » font l\'action ou la subissent-ils ?',
+        explanationRight: 'Exact ! Le sujet « Des haricots » subit l\'action (« ont été mangés par lui ») : forme passive.',
+        explanationWrong: 'Les haricots subissent l\'action au lieu de l\'accomplir → forme passive.',
+        testTip: 'Sujet qui subit + être + PP (+ par) = Forme passive.'
       },
       {
         type: 'duel',
@@ -1729,155 +1708,124 @@ const PHRASES_STEPS_DATA = [
         word: 'est',
         sentenceA: 'Le gâteau est préparé par la cheffe.',
         sentenceB: 'La cheffe est arrivée très tôt.',
-        prompt: 'Quelle phrase est réellement à la FORME PASSIVE ?',
+        prompt: 'Quelle phrase est à la FORME PASSIVE (et non active au passé composé) ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 0,
         hint: 'Dans quelle phrase le sujet SUBIT-il l\'action ?',
-        explanationRight: 'Bravo ! En A, « Le gâteau » subit l\'action de préparer (passif). En B, « La cheffe » fait l\'action d\'arriver (actif au passé composé).',
-        explanationWrong: 'Attention au piège ! En B, « est arrivée » est du passé composé à la forme active (la cheffe fait l\'action). Le vrai passif est en A.',
-        testTip: 'Passé composé avec être ≠ Passif ! Demande-toi toujours si le sujet FAIT ou SUBIT l\'action.'
+        explanationRight: 'Bravo ! En A, « Le gâteau » subit l\'action (passive). En B, « La cheffe » fait l\'action d\'arriver (active au passé composé).',
+        explanationWrong: 'Attention au piège ! En B, « est arrivée » est du passé composé actif. Le vrai passif est en A.',
+        testTip: 'Auxiliaire « être » ≠ forcément passif : vérifie si le sujet FAIT ou SUBIT l\'action.'
       },
       {
         type: 'qcm',
         natureId: 'forme_act_pass',
         sentence: 'La porte a été fermée ce matin.',
-        prompt: 'Même sans « par quelqu\'un » écrit, cette phrase est-elle passive ?',
-        options: [
-          'Oui, c\'est une forme passive (le complément d\'agent est sous-entendu)',
-          'Non, sans « par », c\'est une forme active',
-          'Non, c\'est une forme impersonnelle'
-        ],
-        answer: 0,
-        hint: 'La porte ferme-t-elle quelque chose toute seule, ou subit-elle l\'action d\'être fermée ?',
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme active', 'Forme passive'],
+        answer: 1,
+        hint: 'Même sans « par quelqu\'un » écrit, la porte fait-elle l\'action ou la subit-elle ?',
         explanationRight: 'Exact ! On peut sous-entendre « par quelqu\'un » : le sujet « La porte » subit l\'action → forme passive.',
-        explanationWrong: 'Le complément d\'agent (« par... ») est facultatif ! Comme « La porte » subit l\'action (« a été fermée »), la phrase est bien à la forme passive.',
-        testTip: 'Test : si tu peux ajouter « par quelqu\'un » naturellement, c\'est du passif !'
+        explanationWrong: 'Le complément d\'agent (« par... ») est facultatif ! Comme la porte subit l\'action, c\'est bien la forme passive.',
+        testTip: 'Test : si tu peux ajouter « par quelqu\'un », c\'est la forme passive.'
       },
       {
         type: 'clickword',
         natureId: 'forme_act_pass',
-        prompt: 'Clique sur la préposition qui introduit le complément d\'agent dans cette phrase passive :',
+        prompt: 'Clique sur la préposition qui introduit le complément d\'agent :',
         tokens: ['Des', 'haricots', 'ont', 'été', 'mangés', 'par', 'lui.'],
         correctIndex: 5,
-        hint: 'Quel mot introduit celui qui accomplit réellement l\'action (« lui ») ?',
-        explanationRight: 'Exact ! « par » (parfois « de ») introduit le complément d\'agent dans une phrase de forme passive.',
-        explanationWrong: 'Le complément d\'agent « par lui » est introduit par la préposition « par ».',
-        testTip: 'Complément d\'agent = introduit par « par » ou « de ».'
+        hint: 'Quel mot introduit « lui » (celui qui accomplit réellement l\'action) ?',
+        explanationRight: 'Exact ! « par » (parfois « de ») introduit le complément d\'agent à la forme passive.',
+        explanationWrong: 'Le complément d\'agent « par lui » est introduit par « par ».',
+        testTip: 'par / de + agent = indice de forme passive.'
       },
       {
-        type: 'qcm',
+        type: 'axes',
         natureId: 'forme_act_pass',
         sentence: 'Des haricots n\'ont pas été mangés par lui.',
-        prompt: 'Quelles formes sont cumulées dans cette phrase ?',
-        options: [
-          'Formes négative et passive (entre autres)',
-          'Formes affirmative et passive',
-          'Formes négative et active'
+        prompt: 'Choisis l\'une ou l\'autre sur chacun des 2 premiers couples :',
+        axes: [
+          { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+          { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 }
         ],
-        answer: 0,
-        hint: 'Repère à la fois « n\'... pas » et « ont été mangés par lui ».',
-        explanationRight: 'Parfait ! Elle cumule la forme négative (« n\'... pas ») et la forme passive (« ont été mangés par lui »).',
-        explanationWrong: 'Il y a une négation (« n\'... pas ») ET une voix passive (« ont été mangés par lui ») : formes négative et passive.',
-        testTip: 'Les formes de couples différents se cumulent !'
+        hint: 'Regarde d\'abord s\'il y a « n\'... pas », puis demande-toi si « Des haricots » font ou subissent l\'action.',
+        explanationRight: 'Parfait ! « n\'... pas » donne la forme Négative (Couple 1) et « ont été mangés par lui » donne la forme Passive (Couple 2).',
+        explanationWrong: 'Vérifie chaque couple séparément : « n\'... pas » → Négative ; « ont été mangés par lui » (sujet qui subit) → Passive.',
+        testTip: 'On choisit 1 option par couple, puis on les cumule !'
       },
       {
         type: 'ardoise',
         natureId: 'forme_act_pass',
-        title: 'Exercice sur ardoise — Passage au passif',
-        prompt: 'Transforme à la forme passive sur ton ardoise : « Le professeur corrige les copies. » (garde le même temps : présent !).',
+        title: 'Exercice sur ardoise — Couple 2 (Act ↔ Pass)',
+        prompt: 'Transforme cette phrase active en son opposé (forme passive) sur ton ardoise : « Le professeur corrige les copies. »',
         checklist: [
           'Sujet passif : « Les copies »',
-          'Auxiliaire être au présent + participe passé accordé : « sont corrigées »',
+          'Verbe au présent passif : « sont corrigées »',
           'Complément d\'agent : « par le professeur »',
-          'Phrase complète : « Les copies sont corrigées par le professeur. »'
-        ]
+          'Résultat : « Les copies sont corrigées par le professeur. »'
+        ],
+        tip: 'Retiens le Couple 2 : Active ↔ Passive.'
       }
     ]
   },
   {
     id: 4,
-    title: 'Forme Neutre & Forme Emphatique',
-    subtitle: 'Les 3 moyens de mise en relief : extraction, détachement et combinaison',
+    title: 'Couple 3 : Neutre ↔ Emphatique',
+    subtitle: 'Soit objective, soit mise en relief (extraction, détachement, combinaison)',
     cards: [
       {
         type: 'memo',
-        tag: 'Mémo — Étape 4',
-        title: 'Neutre vs Emphatique (les 3 moyens)',
-        body: '• FORME NEUTRE : présente une information de manière objective, sans insister sur le sujet ou l\'action (« Il mange des haricots. »).\n\n• FORME EMPHATIQUE : s\'oppose à la forme neutre et insiste sur un constituant par l\'un des 3 moyens grammaticaux suivants :\n  1. L\'EXTRACTION : encadrement par « C\'est... qui / que » (« C\'est toi qui dois parler le premier. »)\n  2. LE DÉTACHEMENT : groupe déplacé + virgule + reprise par un pronom (« Tes amis, je suis certain qu\'ils comprendront ta décision. »)\n  3. LA COMBINAISON DES DEUX : détachement + extraction (« Ton travail, c\'est ce qui doit être ta priorité. »)',
-        tip: 'Moyen mnémotechnique : Extraction = « C\'est... qui/que » · Détachement = virgule + pronom · Combinaison = virgule + « c\'est... qui/que » !'
+        tag: 'Couple 3 / 5',
+        title: 'Neutre ↔ Emphatique (soit l\'une, soit l\'autre)',
+        body: '• FORME NEUTRE : présente l\'information objectivement, sans insister (« Il mange des haricots. »).\n• FORME EMPHATIQUE (son opposé) : met en relief un constituant grâce à 1 des 3 moyens :\n  1. EXTRACTION : « C\'est... qui / que » (« C\'est toi qui dois parler le premier. »)\n  2. DÉTACHEMENT : groupe déplacé + virgule + pronom de reprise (« Tes amis, je suis certain qu\'ils comprendront ta décision. »)\n  3. COMBINAISON : détachement + extraction (« Ton travail, c\'est ce qui doit être ta priorité. »)',
+        tip: 'Soit aucun procédé de relief → Neutre ; soit extraction / détachement / combinaison → Emphatique !'
       },
       {
         type: 'qcm',
         natureId: 'forme_neutre_emph',
-        sentence: 'Il mange des haricots.',
-        prompt: 'Sur l\'axe « neutre / emphatique », cette phrase est de forme...',
-        options: ['Neutre', 'Emphatique', 'Impersonnelle'],
+        prompt: 'Quel est l\'opposé exact de la forme NEUTRE ?',
+        options: ['La forme emphatique', 'La forme négative', 'La forme impersonnelle'],
         answer: 0,
-        hint: 'Aucun constituant n\'est mis en relief par « c\'est... qui » ou par un détachement.',
-        explanationRight: 'Exact ! Elle présente l\'information objectivement, sans insister sur un élément particulier : forme neutre.',
-        explanationWrong: 'Il n\'y a aucun procédé de mise en relief (ni extraction, ni détachement) : c\'est la forme neutre.',
-        testTip: 'Aucun procédé de mise en relief = Forme neutre.'
+        hint: 'Présenter objectivement ↔ insister / mettre en relief un constituant.',
+        explanationRight: 'Exact ! Neutre et Emphatique forment le 3e couple d\'opposés : soit l\'une, soit l\'autre.',
+        explanationWrong: 'Négative s\'oppose à affirmative, impersonnelle à personnelle. L\'opposé de neutre est emphatique.',
+        testTip: 'Couple 3 : Neutre ↔ Emphatique.'
       },
       {
         type: 'qcm',
         natureId: 'forme_neutre_emph',
         sentence: 'C\'est toi qui dois parler le premier.',
-        prompt: 'Cette phrase est à la forme emphatique. Quel moyen grammatical est utilisé ?',
+        prompt: 'Cette phrase est EMPHATIQUE (opposé de neutre). Par quel moyen ?',
         options: ['L\'extraction', 'Le détachement', 'La combinaison des deux'],
         answer: 0,
-        hint: 'Repère le présentatif « C\'est ... qui » qui encadre « toi ».',
-        explanationRight: 'Parfait ! « C\'est ... qui » encadre le constituant « toi » pour le mettre en relief : c\'est l\'extraction.',
-        explanationWrong: 'Il n\'y a pas de groupe détaché par une virgule ici : le procédé « C\'est... qui » est l\'extraction.',
-        testTip: 'C\'est / Ce sont + élément + qui / que = Extraction.'
+        hint: 'Repère l\'encadrement « C\'est ... qui ».',
+        explanationRight: 'Parfait ! « C\'est ... qui » encadre « toi » : c\'est l\'extraction.',
+        explanationWrong: 'Pas de groupe isolé par une virgule ici : « C\'est... qui » est une extraction.',
+        testTip: 'C\'est / Ce sont ... qui / que = Extraction.'
       },
       {
         type: 'qcm',
         natureId: 'forme_neutre_emph',
         sentence: 'Tes amis, je suis certain qu\'ils comprendront ta décision.',
-        prompt: 'Quel moyen grammatical crée ici la forme emphatique ?',
+        prompt: 'Cette phrase est EMPHATIQUE. Par quel moyen ?',
         options: ['L\'extraction', 'Le détachement', 'La combinaison des deux'],
         answer: 1,
-        hint: '« Tes amis » est isolé en tête par une virgule et repris plus loin par « ils ».',
-        explanationRight: 'Bravo ! Le groupe « Tes amis » est détaché en tête de phrase par une virgule et repris par le pronom « ils » : c\'est le détachement.',
-        explanationWrong: 'Il n\'y a pas de « C\'est... qui/que » ici (donc pas d\'extraction). Le groupe isolé par une virgule + repris par un pronom est un détachement.',
-        testTip: 'Groupe déplacé + virgule + pronom de reprise = Détachement.'
+        hint: '« Tes amis » est isolé par une virgule et repris par le pronom « ils ».',
+        explanationRight: 'Bravo ! Groupe déplacé + virgule + pronom de reprise (« ils ») = détachement.',
+        explanationWrong: 'Pas de « C\'est... qui/que » ici : un groupe détaché par virgule et repris par un pronom est un détachement.',
+        testTip: 'Virgule + pronom de reprise = Détachement.'
       },
       {
         type: 'qcm',
         natureId: 'forme_neutre_emph',
         sentence: 'Ton travail, c\'est ce qui doit être ta priorité.',
-        prompt: 'Quel moyen grammatical est utilisé dans cette phrase emphatique ?',
+        prompt: 'Cette phrase est EMPHATIQUE. Par quel moyen ?',
         options: ['L\'extraction seule', 'Le détachement seul', 'La combinaison du détachement et de l\'extraction'],
         answer: 2,
-        hint: 'Observe à la fois « Ton travail, » (virgule) ET « c\'est ce qui » !',
-        explanationRight: 'Exact ! « Ton travail, » est détaché en tête, puis repris par l\'extraction « c\'est ce qui » : c\'est la combinaison des deux moyens.',
-        explanationWrong: 'On trouve les DEUX procédés réunis : le détachement (« Ton travail, ») ET l\'extraction (« c\'est ce qui ») → combinaison.',
-        testTip: 'Groupe détaché (virgule) + « c\'est... qui/que » = Combinaison des deux.'
-      },
-      {
-        type: 'duel',
-        natureId: 'forme_neutre_emph',
-        word: 'haricots',
-        sentenceA: 'Les haricots, il les adore.',
-        sentenceB: 'Il adore les haricots.',
-        prompt: 'Quelle phrase est à la FORME EMPHATIQUE (par détachement) ?',
-        options: ['Phrase A', 'Phrase B'],
-        answer: 0,
-        hint: 'Repère la virgule et le pronom de reprise « les ».',
-        explanationRight: 'Exact ! En A, « Les haricots » est détaché en tête et repris par « les » (forme emphatique). En B, la phrase est neutre.',
-        explanationWrong: 'La phrase B présente le fait objectivement (forme neutre). La mise en relief par détachement est en A.',
-        testTip: 'Détachement en tête + pronom de reprise (« les ») = Forme emphatique.'
-      },
-      {
-        type: 'clickword',
-        natureId: 'forme_neutre_emph',
-        prompt: 'Clique sur le pronom qui reprend l\'élément détaché « Tes amis » :',
-        tokens: ['Tes', 'amis,', 'je', 'suis', 'certain', 'qu\'ils', 'comprendront.'],
-        correctIndex: 5,
-        hint: 'Quel mot dans la subordonnée renvoie directement à « Tes amis » ?',
-        explanationRight: 'Bien joué ! Dans « qu\'ils », le pronom personnel « ils » reprend le groupe détaché « Tes amis ».',
-        explanationWrong: 'Cherche le pronom qui reprend « Tes amis » plus loin dans la phrase : c\'est « qu\'ils ».',
-        testTip: 'Dans le détachement, le constituant isolé est toujours repris par un pronom.'
+        hint: 'Observe « Ton travail, » (virgule) ET « c\'est ce qui ».',
+        explanationRight: 'Exact ! Détachement en tête + extraction « c\'est ce qui » = combinaison des deux moyens.',
+        explanationWrong: 'Les deux procédés sont réunis dans la phrase : combinaison du détachement et de l\'extraction.',
+        testTip: 'Virgule + c\'est... qui/que = Combinaison.'
       },
       {
         type: 'duel',
@@ -1885,61 +1833,76 @@ const PHRASES_STEPS_DATA = [
         word: 'C\'est',
         sentenceA: 'C\'est une belle maison.',
         sentenceB: 'C\'est cette maison que nous voulons acheter.',
-        prompt: 'Dans quelle phrase « C\'est » réalise-t-il une EXTRACTION (forme emphatique) ?',
+        prompt: 'Dans quelle phrase « C\'est » fait-il basculer la phrase en FORME EMPHATIQUE (et non neutre) ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 1,
-        hint: 'Pour qu\'il y ait extraction, « C\'est » doit encadrer un constituant suivi de « qui » ou « que ».',
-        explanationRight: 'Exact ! En B, « C\'est ... que » extrait le COD « cette maison » (forme emphatique). En A, « C\'est » sert juste à présenter un objet (forme neutre).',
-        explanationWrong: 'Piège subtil ! « C\'est une belle maison » n\'a pas de « qui/que » : c\'est neutre. L\'extraction emphatique est en B (« C\'est cette maison que... »).',
-        testTip: 'Extraction = « C\'est ... qui / que » (reconstructible en phrase neutre : « Nous voulons acheter cette maison »).'
+        hint: 'Pour qu\'il y ait extraction emphatique, il faut « C\'est + constituant + qui/que ».',
+        explanationRight: 'Exact ! En B, « C\'est ... que » extrait « cette maison » (emphatique). En A, « C\'est » est un simple présentatif (neutre).',
+        explanationWrong: 'Piège classique ! Sans « qui/que », « C\'est une belle maison » reste neutre. L\'extraction emphatique est en B.',
+        testTip: 'C\'est + GN seul = Neutre · C\'est + GN + qui/que = Emphatique.'
+      },
+      {
+        type: 'axes',
+        natureId: 'forme_neutre_emph',
+        sentence: 'Ce livre, il n\'a pas été lu par la classe.',
+        prompt: 'Choisis l\'une ou l\'autre sur chacun des 3 premiers couples :',
+        axes: [
+          { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+          { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 },
+          { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 }
+        ],
+        hint: 'Vérifie un axe à la fois : « n\'... pas », « a été lu par », et « Ce livre, il... ».',
+        explanationRight: 'Super ! Négative (« n\'... pas »), Passive (« a été lu par la classe ») et Emphatique (détachement « Ce livre, ... il »).',
+        explanationWrong: 'Découpe par couple : n\'... pas → Négative · a été lu par → Passive · Ce livre, il... → Emphatique (détachement).',
+        testTip: 'Un couple = un choix clair !'
       },
       {
         type: 'ardoise',
         natureId: 'forme_neutre_emph',
-        title: 'Exercice sur ardoise — Les 3 moyens emphatiques',
-        prompt: 'Mets en relief « ce livre » dans « J\'aime ce livre. » sur ton ardoise de 2 façons : 1) par extraction, 2) par détachement.',
+        title: 'Exercice sur ardoise — Couple 3 (Neutre ↔ Emphatique)',
+        prompt: 'Transforme la phrase neutre « J\'aime ce livre. » en forme emphatique sur ton ardoise de 2 façons : 1) extraction, 2) détachement.',
         checklist: [
           'Extraction : « C\'est ce livre que j\'aime. »',
           'Détachement : « Ce livre, je l\'aime. »'
-        ]
+        ],
+        tip: 'Retiens le Couple 3 : Neutre ↔ Emphatique.'
       }
     ]
   },
   {
     id: 5,
-    title: 'Forme Personnelle & Forme Impersonnelle',
-    subtitle: 'Distinguer le « il » personnel du « il » impersonnel + test d\'équivalence',
+    title: 'Couple 4 : Personnelle ↔ Impersonnelle (+ Exclamative)',
+    subtitle: 'Compléter tous les couples : le 4e couple + l\'axe exclamatif',
     cards: [
       {
         type: 'memo',
-        tag: 'Mémo — Étape 5',
-        title: 'Personnelle vs Impersonnelle (les 2 conditions)',
-        body: '• FORME PERSONNELLE : contient un verbe conjugué qui s\'accorde avec un sujet exprimé (« Il mange des haricots. » → « Il » désigne une personne).\n\n• FORME IMPERSONNELLE : s\'oppose à la forme personnelle. D\'après ta fiche, elle consiste à :\n  1. Avoir le verbe de la proposition principale à la voix impersonnelle (« il » impersonnel ne représentant personne).\n  ET\n  2. Considérer la phrase comme équivalente à une phrase non impersonnelle :\n     Ex : « Il soufflait un vent de panique. »  ⇔  « Un vent de panique soufflait. »',
-        tip: 'Test infaillible : remplace « Il » par un prénom (« Jean »). Si c\'est impossible ET qu\'on peut reformuler sans « il » (« Un vent de panique soufflait »), c\'est impersonnel !'
+        tag: 'Couples 4 & 5 / 5',
+        title: 'Personnelle ↔ Impersonnelle & Non exclamative ↔ Exclamative',
+        body: '• COUPLE 4 — PERSONNELLE ↔ IMPERSONNELLE :\n  - Personnelle : verbe accordé avec un sujet exprimé (« Il mange des haricots. » → « Il » désigne quelqu\'un).\n  - Impersonnelle (son opposé) : 2 conditions réunies → 1) « il » impersonnel ET 2) équivalence avec une phrase non impersonnelle (« Il soufflait un vent de panique. » = « Un vent de panique soufflait. »).\n\n• AXE 5 — NON EXCLAMATIVE ↔ EXCLAMATIVE :\n  - Non exclamative : pas de marque exclamative.\n  - Exclamative : nuance émotionnelle (! et/ou quel, comme, que) qui s\'ajoute à n\'importe lequel des 3 types.',
+        tip: 'Pour le Couple 4, remplace « Il » par un prénom (« Paul ») : si c\'est impossible ET qu\'on peut déplacer le sujet réel en tête → Impersonnelle !'
+      },
+      {
+        type: 'qcm',
+        natureId: 'forme_pers_impers',
+        prompt: 'Quel est l\'opposé exact de la forme PERSONNELLE ?',
+        options: ['La forme impersonnelle', 'La forme passive', 'La forme emphatique'],
+        answer: 0,
+        hint: 'Sujet personnel exprimé ↔ « il » impersonnel.',
+        explanationRight: 'Exact ! Personnelle et Impersonnelle forment le 4e couple d\'opposés : soit l\'une, soit l\'autre.',
+        explanationWrong: 'Passive s\'oppose à active et emphatique à neutre. L\'opposé de personnelle est impersonnelle.',
+        testTip: 'Couple 4 : Personnelle ↔ Impersonnelle.'
       },
       {
         type: 'qcm',
         natureId: 'forme_pers_impers',
         sentence: 'Il soufflait un vent de panique.',
-        prompt: 'Quelle est la forme de cette phrase sur l\'axe personnelle / impersonnelle ?',
-        options: ['Forme personnelle', 'Forme impersonnelle', 'Forme passive'],
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme personnelle', 'Forme impersonnelle'],
         answer: 1,
-        hint: '« Il » représente-t-il quelqu\'un ? Peux-tu reformuler en « Un vent de panique soufflait » ?',
-        explanationRight: 'Exact ! « Il » est impersonnel ET la phrase équivaut à « Un vent de panique soufflait » : forme impersonnelle.',
-        explanationWrong: 'On ne peut pas remplacer « Il » par « Jean » (« Jean soufflait un vent de panique » change le sens). Ici « il » est impersonnel → forme impersonnelle.',
-        testTip: '« Il » impersonnel + équivalence (« Un vent de panique soufflait ») = Forme impersonnelle.'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_pers_impers',
-        sentence: 'Il mange des haricots.',
-        prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...',
-        options: ['Personnelle', 'Impersonnelle', 'Passive'],
-        answer: 0,
-        hint: 'Peux-tu remplacer « Il » par « Jean » ou « Le garçon » ?',
-        explanationRight: 'Exact ! « Il » renvoie à une personne précise et s\'accorde avec le verbe « mange » : forme personnelle.',
-        explanationWrong: 'Même si la phrase commence par « Il », ce pronom désigne une vraie personne (« Jean mange des haricots ») : forme personnelle.',
-        testTip: 'Si « Il » peut être remplacé par un nom/prénom = Forme personnelle.'
+        hint: '« Il » ne désigne personne ET on peut dire « Un vent de panique soufflait ».',
+        explanationRight: 'Exact ! « Il » est impersonnel et équivaut à « Un vent de panique soufflait » → forme impersonnelle.',
+        explanationWrong: 'Impossible de remplacer « Il » par « Paul » ici : c\'est la forme impersonnelle.',
+        testTip: '« Il » impersonnel + équivalence = Forme impersonnelle.'
       },
       {
         type: 'duel',
@@ -1947,268 +1910,373 @@ const PHRASES_STEPS_DATA = [
         word: 'Il',
         sentenceA: 'Il souffle sur ses bougies d\'anniversaire.',
         sentenceB: 'Il soufflait un vent de panique.',
-        prompt: 'Dans quelle phrase « Il » marque-t-il la FORME IMPERSONNELLE ?',
+        prompt: 'Quelle phrase est à la FORME IMPERSONNELLE (et non personnelle) ?',
         options: ['Phrase A', 'Phrase B'],
         answer: 1,
-        hint: 'Dans quelle phrase « Il » ne désigne-t-il personne ?',
-        explanationRight: 'Bravo ! En B, « Il » est impersonnel (= « Un vent de panique soufflait »). En A, « Il » désigne la personne qui fête son anniversaire (forme personnelle).',
-        explanationWrong: 'En A, « Il » représente une personne réelle (on peut dire « Léo souffle sur ses bougies »). L\'impersonnel est en B.',
-        testTip: 'Même verbe (« souffler »), mais en B « il » ne désigne personne = Forme impersonnelle.'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_pers_impers',
-        sentence: 'Il arrive parfois des accidents imprévus.',
-        prompt: 'Quelle phrase non impersonnelle prouve l\'équivalence de cette phrase impersonnelle ?',
-        options: [
-          'Des accidents imprévus arrivent parfois.',
-          'Parfois il est arrivé des accidents.',
-          'Des accidents imprévus sont arrivés par lui.'
-        ],
-        answer: 0,
-        hint: 'Place le sujet réel (« Des accidents imprévus ») en tête de phrase et accorde le verbe !',
-        explanationRight: 'Parfait ! « Il arrive parfois des accidents imprévus. » équivaut bien à « Des accidents imprévus arrivent parfois. » : les 2 conditions de la forme impersonnelle sont réunies.',
-        explanationWrong: 'Pour vérifier l\'équivalence non impersonnelle, on retire « il » et on met le sujet réel (« Des accidents imprévus ») devant le verbe conjugué.',
-        testTip: 'Test d\'équivalence : Sujet réel + verbe accordé (« Des accidents imprévus arrivent parfois »).'
+        hint: 'Dans quelle phrase « Il » ne désigne-t-il aucune personne ?',
+        explanationRight: 'Bravo ! En B, « Il » est impersonnel (= Un vent de panique soufflait). En A, « Il » désigne la personne qui fête son anniversaire (personnelle).',
+        explanationWrong: 'En A, « Il » peut se remplacer par « Léo » (personnelle). L\'impersonnelle est en B.',
+        testTip: 'Remplaçable par un prénom = Personnelle · Impossible + équivalence = Impersonnelle.'
       },
       {
         type: 'qcm',
         natureId: 'forme_pers_impers',
         sentence: 'Un vent de panique soufflait.',
-        prompt: 'Cette phrase est de forme...',
-        options: ['Personnelle', 'Impersonnelle', 'Passive'],
+        prompt: 'Choisis entre les deux opposés de ce couple :',
+        options: ['Forme personnelle', 'Forme impersonnelle'],
         answer: 0,
-        hint: 'Le verbe « soufflait » a-t-il un sujet exprimé qui s\'accorde avec lui ?',
-        explanationRight: 'Exact ! Ici le sujet « Un vent de panique » est exprimé et accorde le verbe : c\'est la forme personnelle (l\'équivalent non impersonnel).',
-        explanationWrong: 'Il n\'y a pas de « il » impersonnel ici ! Le sujet réel « Un vent de panique » est en position sujet : forme personnelle.',
-        testTip: 'Pas de « il » impersonnel + sujet exprimé = Forme personnelle.'
+        hint: 'Y a-t-il un « il » impersonnel ici ? Non, le sujet « Un vent de panique » est exprimé.',
+        explanationRight: 'Exact ! Le sujet « Un vent de panique » est exprimé et accorde le verbe : c\'est la forme personnelle (l\'opposé de la tournure impersonnelle).',
+        explanationWrong: 'Sans « il » impersonnel, avec un sujet réel devant le verbe, la phrase est personnelle.',
+        testTip: 'Sujet exprimé devant le verbe = Forme personnelle.'
       },
       {
-        type: 'duel',
+        type: 'qcm',
+        natureId: 'forme_exclamative',
+        sentence: 'Il mange des haricots !',
+        prompt: 'Sur l\'axe exclamatif, choisis la bonne option :',
+        options: ['Non exclamative', 'Forme exclamative'],
+        answer: 1,
+        hint: 'Regarde la ponctuation finale.',
+        explanationRight: 'Exact ! Le point d\'exclamation nuance la phrase déclarative : forme exclamative.',
+        explanationWrong: 'La présence du « ! » fait basculer l\'axe 5 vers la forme exclamative.',
+        testTip: 'Point d\'exclamation (!) = Forme exclamative.'
+      },
+      {
+        type: 'axes',
         natureId: 'forme_pers_impers',
-        word: 'Il',
-        sentenceA: 'Il manque deux pièces à ce puzzle.',
-        sentenceB: 'Il manque toujours son bus le lundi.',
-        prompt: 'Quelle phrase est à la FORME IMPERSONNELLE ?',
-        options: ['Phrase A', 'Phrase B'],
-        answer: 0,
-        hint: 'Essaie de reformuler en mettant le groupe après le verbe en position sujet.',
-        explanationRight: 'Exact ! En A, « Il manque deux pièces » équivaut à « Deux pièces manquent à ce puzzle » : forme impersonnelle. En B, « Il » est une personne.',
-        explanationWrong: 'En B, « Il » désigne un élève/quelqu\'un qui rate son bus (personnel). En A, « Deux pièces manquent » = impersonnel.',
-        testTip: '« Il manque deux pièces » = « Deux pièces manquent » → Forme impersonnelle.'
+        sentence: 'Il manque encore deux réponses !',
+        prompt: 'Choisis sur les Couples 4 et 5 :',
+        axes: [
+          { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 1 },
+          { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+        ],
+        hint: '« Il manque deux réponses » = « Deux réponses manquent » + regarde la ponctuation finale.',
+        explanationRight: 'Parfait ! Impersonnelle (= Deux réponses manquent encore) + Exclamative (!).',
+        explanationWrong: '« Il » ne désigne personne (= Deux réponses manquent) → Impersonnelle ; « ! » → Exclamative.',
+        testTip: 'Vérifie l\'équivalence pour le Couple 4 et le « ! » pour l\'Axe 5.'
       },
       {
         type: 'ardoise',
         natureId: 'forme_pers_impers',
-        title: 'Exercice sur ardoise — Test d\'équivalence',
-        prompt: 'Transforme à la forme impersonnelle sur ton ardoise : « Une pluie fine tombait sur la ville. »',
+        title: 'Exercice sur ardoise — Couple 4 (Pers ↔ Impers)',
+        prompt: 'Transforme cette phrase personnelle en son opposé (forme impersonnelle) sur ton ardoise : « Une pluie fine tombait sur la ville. »',
         checklist: [
           'Pronom impersonnel « Il » + verbe au singulier : « Il tombait »',
           'Sujet réel déplacé après le verbe : « une pluie fine sur la ville »',
           'Résultat : « Il tombait une pluie fine sur la ville. »'
-        ]
+        ],
+        tip: 'Retiens le Couple 4 : Personnelle ↔ Impersonnelle.'
       }
     ]
   },
   {
     id: 6,
-    title: 'Cumul des Formes & Pièges Avancés',
-    subtitle: 'Analyser une phrase complète : 1 type + jusqu\'à 5 formes cumulées',
+    title: 'Tous les Opposés & Choisir sur les 5 Axes',
+    subtitle: 'Connaître chaque opposé par cœur, puis analyser une phrase couple par couple',
     cards: [
       {
         type: 'memo',
-        tag: 'Mémo — Étape 6',
-        title: 'La méthode en 2 temps (1 Type + 5 Axes de Formes)',
-        body: 'Pour ne JAMAIS rien oublier devant une phrase complexe :\n\n1. Trouve d\'abord son UNIQUE TYPE : Déclaratif (assertif), Interrogatif ou Impératif (injonctif).\n2. Passe ensuite en revue les 5 AXES de formes (qui se cumulent) :\n   • Affirmative ou Négative ?\n   • Active ou Passive ?\n   • Neutre ou Emphatique (extraction / détachement / combinaison) ?\n   • Personnelle ou Impersonnelle ?\n   • Exclamative (oui ou non) ?\n\nExemple phare de la fiche :\n« Ce sont des haricots qui n\'ont pas été mangés par lui ! »\n→ Type déclaratif + formes négative, passive, personnelle, exclamative et emphatique !',
-        tip: 'Astuce contrôle : vérifie les 5 axes dans ta tête un par un (A/N, Act/Pass, Neu/Emph, Pers/Imp, Excl) !'
+        tag: 'Récapitulatif — Étape 6',
+        title: 'Les 5 couples « soit l\'une, soit l\'autre »',
+        body: 'Pour analyser N\'IMPORTE QUELLE phrase sans jamais rien oublier :\n\n• 1 seul TYPE obligatoire : Déclaratif · Interrogatif · Impératif\n• 5 COUPLES DE FORMES (tu choisis 1 option sur chaque ligne) :\n  1. Affirmative  ↔  Négative\n  2. Active  ↔  Passive\n  3. Neutre  ↔  Emphatique\n  4. Personnelle  ↔  Impersonnelle\n  5. Non exclamative  ↔  Exclamative',
+        tip: 'D\'abord on vérifie que tu connais tous les opposés par cœur, puis tu vas choisir entre l\'un et l\'autre sur de vraies phrases complètes !'
       },
       {
         type: 'qcm',
+        natureId: 'forme_cumul',
+        prompt: 'Associe le bon opposé : quelle forme s\'oppose à la forme EMPHATIQUE ?',
+        options: ['Forme neutre', 'Forme active', 'Forme affirmative'],
+        answer: 0,
+        hint: 'Mettre en relief ↔ présenter objectivement sans insister.',
+        explanationRight: 'Exact ! Couple 3 : Neutre ↔ Emphatique.',
+        explanationWrong: 'Active s\'oppose à passive, affirmative à négative. L\'opposé d\'emphatique est neutre.',
+        testTip: 'Neutre ↔ Emphatique.'
+      },
+      {
+        type: 'qcm',
+        natureId: 'forme_cumul',
+        prompt: 'Parmi ces combinaisons, laquelle est IMPOSSIBLE car les deux formes sont opposées ?',
+        options: [
+          'Négative + Passive + Emphatique',
+          'Neutre + Emphatique',
+          'Négative + Impersonnelle + Exclamative'
+        ],
+        answer: 1,
+        hint: 'Cherche deux formes qui appartiennent au MÊME couple.',
+        explanationRight: 'Exact ! Neutre et Emphatique sont les deux opposés du Couple 3 : c\'est soit l\'une, soit l\'autre, jamais les deux.',
+        explanationWrong: 'On cumule librement des axes différents, mais jamais les deux opposés d\'un même couple (Neutre ↔ Emphatique).',
+        testTip: 'Jamais les deux membres d\'un même couple ensemble !'
+      },
+      {
+        type: 'axes',
+        natureId: 'forme_cumul',
+        sentence: 'Il mange des haricots.',
+        prompt: 'Choisis l\'une ou l\'autre sur chaque couple pour analyser la phrase de base :',
+        axes: [
+          { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 0 },
+          { label: 'Couple 2', options: ['Active', 'Passive'], answer: 0 },
+          { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 0 },
+          { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+          { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 0 }
+        ],
+        hint: 'C\'est la phrase de référence de ta fiche : elle est du côté « simple / par défaut » sur les 5 axes.',
+        explanationRight: 'Parfait ! « Il mange des haricots. » cumule les 5 formes de base : Affirmative, Active, Neutre, Personnelle et Non exclamative.',
+        explanationWrong: 'Regarde bien : aucune négation (Affirmative), le sujet fait l\'action (Active), aucune mise en relief (Neutre), « Il » est une personne (Personnelle), pas de « ! » (Non exclamative).',
+        testTip: 'Cette phrase sert de repère pour les 5 formes de base !'
+      },
+      {
+        type: 'axes',
         natureId: 'forme_cumul',
         sentence: 'Ce sont des haricots qui n\'ont pas été mangés par lui !',
-        prompt: 'Quel est le TYPE de cette phrase célèbre de ta fiche ?',
-        options: ['Type déclaratif (assertif)', 'Type exclamatif', 'Type impératif'],
-        answer: 0,
-        hint: 'Même avec 5 formes cumulées et un « ! », elle constate un fait.',
-        explanationRight: 'Exact ! Elle présente un fait comme vrai → type déclaratif (assertif). Le « ! » est sa forme exclamative.',
-        explanationWrong: 'Rappel : l\'exclamation est une forme, jamais un type. Cette phrase constate un fait → type déclaratif.',
-        testTip: 'Ne te laisse pas distraire par le « ! » ou la longueur : demande-toi si on affirme, questionne ou ordonne.'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_cumul',
-        sentence: 'Ce sont des haricots qui n\'ont pas été mangés par lui !',
-        prompt: 'Quelles sont les 5 FORMES cumulées dans cette phrase ?',
-        options: [
-          'Négative, passive, personnelle, exclamative et emphatique',
-          'Négative, active, personnelle, exclamative et neutre',
-          'Affirmative, passive, impersonnelle, exclamative et emphatique'
+        prompt: 'Choisis le type puis l\'une ou l\'autre sur chacun des 5 couples :',
+        axes: [
+          { label: 'Type', options: ['Déclaratif', 'Interrogatif', 'Impératif'], answer: 0 },
+          { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+          { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 },
+          { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 },
+          { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+          { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
         ],
-        answer: 0,
-        hint: 'Vérifie chaque indice : « n\'... pas », « ont été mangés par lui », « ! », « Ce sont... qui ».',
-        explanationRight: 'Parfait ! Négative (n\'... pas), passive (ont été mangés par lui), personnelle, exclamative (!) et emphatique (extraction « Ce sont... qui »).',
-        explanationWrong: 'Repère bien chaque marqueur : n\'... pas (négative) + ont été mangés par lui (passive) + Ce sont... qui (emphatique) + ! (exclamative) + personnelle.',
-        testTip: 'Les 5 formes se repèrent chacune par un indice précis !'
+        hint: 'C\'est l\'exemple final de ta fiche ! Vérifie : « n\'... pas », « ont été mangés par lui », « Ce sont... qui », « ! ».',
+        explanationRight: 'Bravo ! Type Déclaratif + Négative (n\'... pas) + Passive (ont été mangés par lui) + Emphatique (extraction Ce sont... qui) + Personnelle + Exclamative (!).',
+        explanationWrong: 'Repère chaque indice un par un : constat = Déclaratif · n\'... pas = Négative · ont été mangés par lui = Passive · Ce sont... qui = Emphatique · pas de « il » impersonnel = Personnelle · ! = Exclamative.',
+        testTip: 'Avec les 5 couples côte à côte, impossible d\'oublier une forme !'
       },
       {
-        type: 'qcm',
+        type: 'axes',
         natureId: 'forme_cumul',
-        sentence: 'Il ne soufflait aucun vent de panique.',
-        prompt: 'Quelles formes retrouve-t-on dans cette phrase ?',
-        options: [
-          'Négative et impersonnelle (entre autres)',
-          'Affirmative et impersonnelle',
-          'Négative et passive'
+        sentence: 'Il ne soufflait aucun vent de panique !',
+        prompt: 'Choisis le type puis l\'une ou l\'autre sur chacun des 5 couples :',
+        axes: [
+          { label: 'Type', options: ['Déclaratif', 'Interrogatif', 'Impératif'], answer: 0 },
+          { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+          { label: 'Couple 2', options: ['Active', 'Passive'], answer: 0 },
+          { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 0 },
+          { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 1 },
+          { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
         ],
-        answer: 0,
-        hint: 'Observe « ne... aucun » et « Il soufflait » (= Aucun vent de panique ne soufflait).',
-        explanationRight: 'Bravo ! « ne... aucun » marque la forme négative, et « Il soufflait » (= Aucun vent ne soufflait) marque la forme impersonnelle.',
-        explanationWrong: 'Il y a une négation (« ne... aucun ») et le tour impersonnel « Il soufflait » → formes négative et impersonnelle.',
-        testTip: 'La forme impersonnelle peut très bien se cumuler avec la forme négative !'
+        hint: 'Observe « ne... aucun », l\'absence d\'auxiliaire être, « Il soufflait » (= Aucun vent ne soufflait) et le « ! ».',
+        explanationRight: 'Excellent ! Déclaratif + Négative (ne... aucun) + Active + Neutre + Impersonnelle (= Aucun vent de panique ne soufflait) + Exclamative (!).',
+        explanationWrong: 'Vérifie chaque axe : constat (Déclaratif) · ne... aucun (Négative) · pas de passif (Active) · pas de mise en relief (Neutre) · « il » impersonnel + équivalence (Impersonnelle) · ! (Exclamative).',
+        testTip: 'Vérifie chaque couple indépendamment des autres.'
       },
       {
-        type: 'qcm',
+        type: 'axes',
         natureId: 'forme_cumul',
         sentence: 'Tes amis, n\'ont-ils pas été prévenus par Marie ?',
-        prompt: 'Quel est le TYPE et quelles formes majeures cumule cette phrase ?',
-        options: [
-          'Type interrogatif + formes négative, passive et emphatique (détachement)',
-          'Type déclaratif + formes négative, active et emphatique',
-          'Type interrogatif + formes affirmative, passive et neutre'
+        prompt: 'Choisis le type puis l\'une ou l\'autre sur chacun des 5 couples :',
+        axes: [
+          { label: 'Type', options: ['Déclaratif', 'Interrogatif', 'Impératif'], answer: 1 },
+          { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+          { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 },
+          { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 },
+          { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+          { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 0 }
         ],
-        answer: 0,
-        hint: 'Repère « ? », « n\'... pas », « ont été prévenus par Marie » et « Tes amis, ... ils ».',
-        explanationRight: 'Excellent ! Type interrogatif (?) + négative (n\'... pas) + passive (ont été prévenus par Marie) + emphatique par détachement (Tes amis, ... ils) + personnelle.',
-        explanationWrong: 'Décompose étape par étape : « ? » = interrogatif · « n\'... pas » = négative · « ont été prévenus par » = passive · « Tes amis, ... ils » = emphatique.',
-        testTip: 'Une phrase interrogative peut cumuler négation, passif et emphase !'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_cumul',
-        prompt: 'Parmi ces combinaisons de formes, laquelle est IMPOSSIBLE dans une même phrase simple ?',
-        options: [
-          'Forme négative + forme passive + forme emphatique',
-          'Forme neutre + forme emphatique',
-          'Forme négative + forme impersonnelle + forme exclamative'
-        ],
-        answer: 1,
-        hint: 'Cherche deux formes qui appartiennent au MÊME couple d\'opposition.',
-        explanationRight: 'Exact ! La forme neutre et la forme emphatique s\'opposent directement : une phrase est soit neutre, soit emphatique, jamais les deux.',
-        explanationWrong: 'On peut cumuler des formes d\'axes différents, mais jamais deux contraires (comme neutre et emphatique, ou affirmative et négative).',
-        testTip: 'Oppositions exclusives : Aff/Nég · Act/Pass · Neutre/Emph · Pers/Impers.'
-      },
-      {
-        type: 'duel',
-        natureId: 'forme_neutre_emph',
-        word: 'priorité',
-        sentenceA: 'C\'est ton travail qui doit être ta priorité !',
-        sentenceB: 'Ton travail, c\'est ce qui doit être ta priorité !',
-        prompt: 'Quelle phrase cumule forme exclamative ET emphatique par COMBINAISON (détachement + extraction) ?',
-        options: ['Phrase A', 'Phrase B'],
-        answer: 1,
-        hint: 'Cherche la phrase qui a à la fois une virgule de détachement ET « c\'est... qui ».',
-        explanationRight: 'Bravo ! En B, « Ton travail, » (détachement) + « c\'est ce qui » (extraction) = combinaison, plus le « ! » (exclamative). En A, c\'est une extraction seule.',
-        explanationWrong: 'En A, il n\'y a que l\'extraction (« C\'est... qui »). C\'est en B qu\'on combine détachement + extraction.',
-        testTip: 'Détachement (virgule) + Extraction (c\'est... qui) = Combinaison.'
-      },
-      {
-        type: 'qcm',
-        natureId: 'forme_cumul',
-        sentence: 'Ne sois pas surpris par cette nouvelle !',
-        prompt: 'Quelle analyse est exacte ?',
-        options: [
-          'Type impératif + formes négative, passive et exclamative',
-          'Type exclamatif + formes négative et active',
-          'Type déclaratif + formes négative et passive'
-        ],
-        answer: 0,
-        hint: '« Ne sois pas surpris par... » : ordre à l\'impératif, négation, passif (« surpris par ») et « ! ».',
-        explanationRight: 'Magnifique ! Type impératif (« sois »), forme négative (« Ne... pas »), forme passive (« être surpris par »), forme personnelle et forme exclamative (« ! »).',
-        explanationWrong: 'Le verbe « sois » est à l\'impératif (type impératif), encadré par « Ne... pas » (négative), suivi de « surpris par » (passive) et d\'un « ! » (exclamative).',
-        testTip: 'Même une phrase impérative peut être passive, négative et exclamative !'
+        hint: 'Repère : « ? », « n\'... pas », « ont été prévenus par Marie » et le détachement « Tes amis, ... ils ».',
+        explanationRight: 'Magnifique ! Type Interrogatif (?) + Négative (n\'... pas) + Passive (ont été prévenus par Marie) + Emphatique (détachement Tes amis, ... ils) + Personnelle + Non exclamative.',
+        explanationWrong: 'Découpe proprement : ? → Interrogatif · n\'... pas → Négative · ont été prévenus par → Passive · Tes amis, ... ils → Emphatique · vrai sujet → Personnelle · pas de ! → Non exclamative.',
+        testTip: 'Même une question peut cumuler négative, passive et emphatique !'
       },
       {
         type: 'ardoise',
         natureId: 'forme_cumul',
-        title: 'Exercice sur ardoise — Les 9 formes en couples',
-        prompt: 'Avant le défi final, écris de mémoire sur ton ardoise les 9 formes de phrases en regroupant les 4 couples d\'opposition + la forme à part.',
+        title: 'Exercice sur ardoise — Les 5 couples de mémoire',
+        prompt: 'Trace 2 colonnes sur ton ardoise et écris de mémoire les 5 couples de formes opposées (chaque forme en face de son opposé).',
         checklist: [
-          'Affirmative ↔ Négative',
-          'Active ↔ Passive',
-          'Neutre ↔ Emphatique',
-          'Personnelle ↔ Impersonnelle',
-          '+ Forme exclamative (qui s\'ajoute à l\'un des 3 types)'
+          '1. Affirmative ↔ Négative',
+          '2. Active ↔ Passive',
+          '3. Neutre ↔ Emphatique (extraction / détachement / combinaison)',
+          '4. Personnelle ↔ Impersonnelle',
+          '5. Non exclamative ↔ Exclamative'
         ],
-        tip: '4 couples (8 formes) + exclamative = 9 formes de phrases !'
-      },
-      {
-        type: 'ardoise',
-        natureId: 'forme_cumul',
-        title: 'Exercice sur ardoise — Le Boss Final',
-        prompt: 'Écris sur ton ardoise une phrase de type DÉCLARATIF qui cumule au moins 3 formes parmi : négative, passive, exclamative, emphatique.',
-        checklist: [
-          'Type déclaratif (ni question, ni ordre)',
-          'Au moins 3 formes clairement identifiées et écrites sous ta phrase',
-          'Ex de la fiche : « Ce sont des haricots qui n\'ont pas été mangés par lui ! » (5 formes)'
-        ]
+        tip: 'Quand tu connais les 5 couples par cœur, analyser une phrase devient un jeu de 5 choix binaires !'
       }
     ]
   }
 ];
 
 const PHRASES_EXAM_BANK_L2 = [
-  { natureId: 'forme_neutre_emph', sentence: 'C\'est toi qui dois parler le premier.', prompt: 'Quel procédé précis crée ici la forme emphatique ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'La forme neutre'], answer: 0, hint: 'Repère l\'encadrement « C\'est ... qui ».', expRight: 'L\'encadrement par « C\'est ... qui » met en relief « toi » : c\'est l\'extraction.', expWrong: 'Il n\'y a pas de groupe isolé par une virgule : « C\'est... qui » est une extraction.', testTip: 'C\'est ... qui / que = Extraction.' },
+  { natureId: 'forme_neutre_emph', sentence: 'C\'est toi qui dois parler le premier.', prompt: 'Quel procédé précis crée ici la forme emphatique (opposée à neutre) ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 0, hint: 'Repère l\'encadrement « C\'est ... qui ».', expRight: 'L\'encadrement par « C\'est ... qui » met en relief « toi » : c\'est l\'extraction.', expWrong: 'Il n\'y a pas de groupe isolé par une virgule : « C\'est... qui » est une extraction.', testTip: 'C\'est ... qui / que = Extraction.' },
   { natureId: 'forme_neutre_emph', sentence: 'Tes amis, je suis certain qu\'ils comprendront ta décision.', prompt: 'Quel procédé précis crée ici la forme emphatique ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'La voix passive'], answer: 1, hint: 'Un groupe est isolé par une virgule et repris par un pronom (« ils »).', expRight: 'Le groupe « Tes amis » est détaché en tête par une virgule et repris par « ils » : c\'est le détachement.', expWrong: 'Il n\'y a pas de présentatif « c\'est... qui/que » ici : c\'est uniquement un détachement.', testTip: 'Virgule + reprise pronominale = Détachement.' },
   { natureId: 'forme_neutre_emph', sentence: 'Ton travail, c\'est ce qui doit être ta priorité.', prompt: 'Quel procédé précis crée ici la forme emphatique ?', options: ['L\'extraction seule', 'Le détachement seul', 'La combinaison du détachement et de l\'extraction', 'La forme impersonnelle'], answer: 2, hint: 'Repère la virgule ET « c\'est ce qui ».', expRight: '« Ton travail, » (détachement) + « c\'est ce qui » (extraction) : c\'est la combinaison des deux moyens.', expWrong: 'Les deux procédés sont présents ensemble : détachement en tête + extraction « c\'est ce qui ».', testTip: 'Virgule + c\'est... qui/que = Combinaison.' },
-  { natureId: 'forme_cumul', sentence: 'Ce sont des haricots qui n\'ont pas été mangés par lui !', prompt: 'Quelles sont TOUTES les formes cumulées dans cette phrase de la fiche ?', options: ['Négative, passive, personnelle, exclamative et emphatique', 'Négative, active, personnelle, exclamative et emphatique', 'Négative, passive, impersonnelle, exclamative et emphatique', 'Affirmative, passive, personnelle, exclamative et neutre'], answer: 0, hint: 'Vérifie chacun des 5 axes un par un.', expRight: 'Négative (n\'... pas), passive (ont été mangés par lui), personnelle, exclamative (!) et emphatique (Ce sont... qui).', expWrong: 'Elle est bien passive (« ont été mangés par lui ») et personnelle (pas de « il » impersonnel) : les 5 formes sont négative, passive, personnelle, exclamative et emphatique.', testTip: 'Vérifie toujours les 5 axes : Nég + Pass + Pers + Excl + Emph.' },
-  { natureId: 'forme_act_pass', sentence: 'Elle est rentrée très tard hier soir.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Passive (car il y a « est »)', 'Active (passé composé avec l\'auxiliaire être)', 'Impersonnelle', 'Emphatique'], answer: 1, hint: 'Le sujet « Elle » fait-il l\'action de rentrer ou la subit-il ?', expRight: '« Elle » accomplit l\'action de rentrer : c\'est du passé composé à la forme active.', expWrong: 'Piège classique ! L\'auxiliaire « être » sert aussi au passé composé actif des verbes de mouvement (arriver, partir, rentrer...).', testTip: 'On ne peut pas dire « rentrée par quelqu\'un » → Forme active.' },
-  { natureId: 'forme_act_pass', sentence: 'La fenêtre a été brisée pendant l\'orage.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Active (car il n\'y a pas « par »)', 'Passive (complément d\'agent sous-entendu)', 'Impersonnelle', 'Emphatique'], answer: 1, hint: 'La fenêtre a-t-elle subi l\'action d\'être brisée ?', expRight: 'Le sujet « La fenêtre » subit l\'action (« a été brisée ») : forme passive même sans complément d\'agent.', expWrong: 'Le complément d\'agent (« par... ») n\'est pas obligatoire à la voix passive ! Le sujet subit l\'action → forme passive.', testTip: 'Sujet subissant l\'action + être + PP = Passif même sans « par ».' },
-  { natureId: 'forme_pers_impers', sentence: 'Il soufflait un vent de panique.', prompt: 'Quelle condition vient COMPLÉTER la présence du « il » impersonnel dans la définition de ta fiche ?', options: ['La phrase doit équivaloir à une phrase non impersonnelle', 'La phrase doit contenir un point d\'exclamation', 'La phrase doit être à la voix passive', 'Le verbe doit être au présent'], answer: 0, hint: 'Pense à l\'équivalence : « Un vent de panique soufflait ».', expRight: 'La fiche précise : « il » impersonnel ET équivalence à une phrase non impersonnelle (« Un vent de panique soufflait »).', expWrong: 'La 2e condition de la fiche est de pouvoir considérer la phrase comme équivalente à une phrase non impersonnelle.', testTip: 'Forme impersonnelle = « il » impersonnel + équivalence non impersonnelle.' },
-  { natureId: 'forme_pers_impers', sentence: 'Il souffle si fort sur les braises qu\'elles s\'enflamment.', prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...', options: ['Impersonnelle', 'Personnelle', 'Passive', 'Négative'], answer: 1, hint: '« Il » désigne-t-il une personne qui souffle ?', expRight: 'Ici « Il » désigne une personne réelle (sujet exprimé) : forme personnelle.', expWrong: 'Ne te fie pas au seul verbe « souffler » : ici « Il » désigne quelqu\'un (« Paul souffle sur les braises ») → forme personnelle.', testTip: 'Remplaçable par un prénom (« Paul ») = Forme personnelle.' },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Ce sont des haricots qui n\'ont pas été mangés par lui !',
+    prompt: 'Choisis l\'une ou l\'autre sur chacun des 5 couples de formes :',
+    axes: [
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+    ],
+    hint: 'Vérifie chacun des 5 couples un par un : n\'... pas / ont été mangés par lui / Ce sont... qui / sujet réel / !',
+    expRight: 'Négative (n\'... pas), Passive (ont été mangés par lui), Emphatique (Ce sont... qui), Personnelle et Exclamative (!).',
+    expWrong: 'Relis chaque marqueur : n\'... pas → Négative · ont été mangés par lui → Passive · Ce sont... qui → Emphatique · pas de « il » impersonnel → Personnelle · ! → Exclamative.',
+    testTip: 'Vérifie toujours les 5 couples un par un.'
+  },
+  { natureId: 'forme_act_pass', sentence: 'Elle est rentrée très tard hier soir.', prompt: 'Sur le couple Active ↔ Passive, cette phrase est de forme...', options: ['Passive (car il y a « est »)', 'Active (passé composé avec l\'auxiliaire être)', 'Impersonnelle', 'Emphatique'], answer: 1, hint: 'Le sujet « Elle » fait-il l\'action de rentrer ou la subit-il ?', expRight: '« Elle » accomplit l\'action de rentrer : c\'est du passé composé à la forme active.', expWrong: 'Piège classique ! L\'auxiliaire « être » sert aussi au passé composé actif des verbes de mouvement (arriver, partir, rentrer...).', testTip: 'On ne peut pas dire « rentrée par quelqu\'un » → Forme active.' },
+  { natureId: 'forme_act_pass', sentence: 'La fenêtre a été brisée pendant l\'orage.', prompt: 'Sur le couple Active ↔ Passive, cette phrase est de forme...', options: ['Active (car il n\'y a pas « par »)', 'Passive (complément d\'agent sous-entendu)', 'Impersonnelle', 'Emphatique'], answer: 1, hint: 'La fenêtre a-t-elle subi l\'action d\'être brisée ?', expRight: 'Le sujet « La fenêtre » subit l\'action (« a été brisée ») : forme passive même sans complément d\'agent.', expWrong: 'Le complément d\'agent (« par... ») n\'est pas obligatoire à la voix passive ! Le sujet subit l\'action → forme passive.', testTip: 'Sujet subissant l\'action + être + PP = Passif même sans « par ».' },
+  { natureId: 'forme_pers_impers', sentence: 'Il soufflait un vent de panique.', prompt: 'Quelle condition vient COMPLÉTER la présence du « il » impersonnel dans la définition de la fiche ?', options: ['La phrase doit équivaloir à une phrase non impersonnelle', 'La phrase doit contenir un point d\'exclamation', 'La phrase doit être à la voix passive', 'Le verbe doit être au présent'], answer: 0, hint: 'Pense à l\'équivalence : « Un vent de panique soufflait ».', expRight: 'La fiche précise : « il » impersonnel ET équivalence à une phrase non impersonnelle (« Un vent de panique soufflait »).', expWrong: 'La 2e condition de la fiche est de pouvoir considérer la phrase comme équivalente à une phrase non impersonnelle.', testTip: 'Forme impersonnelle = « il » impersonnel + équivalence non impersonnelle.' },
+  { natureId: 'forme_pers_impers', sentence: 'Il souffle si fort sur les braises qu\'elles s\'enflamment.', prompt: 'Sur le couple Personnelle ↔ Impersonnelle, cette phrase est de forme...', options: ['Impersonnelle', 'Personnelle', 'Passive', 'Négative'], answer: 1, hint: '« Il » désigne-t-il une personne qui souffle ?', expRight: 'Ici « Il » désigne une personne réelle (sujet exprimé) : forme personnelle.', expWrong: 'Ne te fie pas au seul verbe « souffler » : ici « Il » désigne quelqu\'un (« Paul souffle sur les braises ») → forme personnelle.', testTip: 'Remplaçable par un prénom (« Paul ») = Forme personnelle.' },
   { natureId: 'type_declaratif', sentence: 'Je me demande si elle a réussi son examen.', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type interrogatif', 'Type déclaratif (assertif)', 'Type impératif', 'Type exclamatif'], answer: 1, hint: 'Y a-t-il un point d\'interrogation ? Est-ce une question directe ou rapportée ?', expRight: 'C\'est une interrogation indirecte intégrée dans une phrase qui affirme un constat : type déclaratif.', expWrong: 'Piège classique ! Une interrogation indirecte (« Je me demande si... ») se termine par un point et reste une phrase de type déclaratif.', testTip: 'Je me demande si... (.) = Type déclaratif.' },
-  { natureId: 'forme_neutre_emph', sentence: 'C\'est un très bon film.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Emphatique par extraction', 'Neutre (simple présentatif sans extraction)', 'Emphatique par détachement', 'Impersonnelle'], answer: 1, hint: 'Y a-t-il un « qui » ou un « que » pour extraire un constituant d\'une phrase plus large ?', expRight: 'Sans « qui/que », « C\'est » joue ici un simple rôle de présentatif : la phrase est de forme neutre.', expWrong: 'Pour qu\'il y ait extraction emphatique, il faut « C\'est + constituant + qui/que » (ex : « C\'est ce film que j\'adore »). Ici, c\'est neutre.', testTip: 'C\'est + GN seul = Neutre · C\'est + GN + qui/que = Extraction emphatique.' },
-  { natureId: 'forme_cumul', sentence: 'Ne lui mens jamais !', prompt: 'Quelle analyse complète est exacte ?', options: ['Type impératif + formes négative, active, neutre, personnelle et exclamative', 'Type exclamatif + formes négative et active', 'Type déclaratif + formes négative et exclamative', 'Type impératif + formes affirmative et exclamative'], answer: 0, hint: 'Ordre négatif (« Ne... jamais ») avec un « ! » et sans mise en relief.', expRight: 'Type impératif (ordre) + négative (ne... jamais) + active + neutre + personnelle + exclamative (!).', expWrong: 'L\'acte est un ordre négatif → type impératif, qui cumule négative, active, neutre, personnelle et exclamative.', testTip: 'Vérifie toujours le type d\'abord, puis chaque forme.' },
-  { natureId: 'forme_cumul', sentence: 'Ce roman, c\'est par un auteur célèbre qu\'il a été écrit !', prompt: 'Quelles formes sont présentes dans cette phrase ?', options: ['Affirmative, passive, personnelle, exclamative et emphatique (combinaison)', 'Négative, passive, personnelle, exclamative et neutre', 'Affirmative, active, personnelle, exclamative et emphatique (détachement seul)', 'Affirmative, passive, impersonnelle, exclamative et emphatique'], answer: 0, hint: 'Observe « Ce roman, » + « c\'est ... qu\' » + « a été écrit par » + « ! ».', expRight: 'Affirmative + passive (a été écrit par) + personnelle + exclamative (!) + emphatique par combinaison (détachement « Ce roman, » + extraction « c\'est... qu\' »).', expWrong: 'Décompose : pas de négation (affirmative), « a été écrit par » (passive), « Ce roman, c\'est... qu\' » (emphatique par combinaison) et « ! » (exclamative).', testTip: 'Combinaison = Détachement + Extraction dans la même phrase.' },
-  { natureId: 'forme_cumul', sentence: 'Il ne manque plus que deux réponses !', prompt: 'Quelles formes retrouve-t-on dans cette phrase ?', options: ['Négative (restrictive), active, neutre, impersonnelle et exclamative', 'Affirmative, passive, personnelle et exclamative', 'Négative, passive, impersonnelle et neutre', 'Affirmative, active, personnelle et exclamative'], answer: 0, hint: '« ne... plus que » + « Il manque » (= Deux réponses manquent) + « ! ».', expRight: 'Elle cumule les formes négative/restrictive (ne... plus que), active, neutre, impersonnelle (= Deux réponses manquent encore) et exclamative (!).', expWrong: '« Il » est impersonnel (= Deux réponses manquent), le « ! » marque l\'exclamative, et « ne... plus » marque la négation.', testTip: 'Impersonnelle + Exclamative + Négative peuvent se cumuler !' },
-  { natureId: 'forme_neutre_emph', sentence: 'Je ne l\'ai jamais vue, cette maison.', prompt: 'Quel procédé emphatique est utilisé ici (même en fin de phrase) ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 1, hint: '« cette maison » est isolée par une virgule à droite et annoncée par le pronom « l\' ».', expRight: 'Le détachement peut aussi se faire à droite (en fin de phrase), avec reprise/annonce par le pronom « l\' » : forme emphatique par détachement.', expWrong: 'Un groupe isolé par une virgule et doublé d\'un pronom (« l\' » ... « cette maison ») est toujours un détachement, qu\'il soit au début ou à la fin.', testTip: 'Détachement à gauche OU à droite + pronom = Forme emphatique par détachement.' },
-  { natureId: 'forme_cumul', sentence: 'N\'est-ce pas toi qui as cassé ce vase ?', prompt: 'Quel est le TYPE et quelles formes majeures cumule cette phrase ?', options: ['Type interrogatif + formes négative, active, personnelle et emphatique (extraction)', 'Type déclaratif + formes négative, passive et emphatique', 'Type interrogatif + formes affirmative, active et neutre', 'Type impératif + formes négative et emphatique'], answer: 0, hint: 'Repère « ? », « N\'... pas » et « est-ce ... qui ».', expRight: 'Type interrogatif (?) + négative (N\'... pas) + active (as cassé) + personnelle + emphatique par extraction (est-ce toi qui).', expWrong: '« est-ce toi qui » est l\'extraction à la forme interrogative, associée à la négation « N\'... pas ».', testTip: 'Est-ce ... qui ? = Extraction dans une phrase interrogative.' },
-  { natureId: 'forme_cumul', sentence: 'Parmi ces affirmations, laquelle est VRAIE ?', prompt: 'Choisis la seule affirmation grammaticalement exacte :', options: ['Une phrase peut cumuler les formes négative, passive, exclamative et emphatique', 'Une phrase peut cumuler les types déclaratif et exclamatif', 'Une phrase peut cumuler les formes active et passive sur le même verbe', 'Une phrase peut n\'appartenir à aucun des 3 types'], answer: 0, hint: 'Relis la règle sur les 3 types obligatoires et le cumul des formes.', expRight: 'Les formes d\'axes différents se cumulent librement (exactement comme l\'exemple final de la fiche !).', expWrong: 'Toute phrase a exactement 1 type parmi 3 (l\'exclamatif est une forme), et on ne cumule jamais deux formes opposées (actif + passif).', testTip: '1 seul type obligatoire · Cumul de formes d\'axes différents.' },
-  { natureId: 'forme_pers_impers', sentence: 'Il se prépare un violent orage.', prompt: 'Quelle phrase non impersonnelle est équivalente à cette phrase impersonnelle ?', options: ['Un violent orage se prépare.', 'Un violent orage est préparé par lui.', 'Il prépare un violent orage.', 'Ce n\'est pas un violent orage qui se prépare.'], answer: 0, hint: 'Supprime « Il » et place le sujet réel en tête.', expRight: '« Il se prépare un violent orage. » équivaut bien à « Un violent orage se prépare. » : c\'est la forme impersonnelle.', expWrong: 'Pour tester l\'équivalence non impersonnelle, on place le sujet réel (« Un violent orage ») devant le verbe (« se prépare »).', testTip: 'Il + verbe + sujet réel ⇔ Sujet réel + verbe.' },
-  { natureId: 'type_imperatif', sentence: 'Que personne ne bouge !', prompt: 'Quel est le TYPE de cette phrase qui donne un ordre au subjonctif ?', options: ['Type impératif (ou injonctif)', 'Type exclamatif', 'Type interrogatif', 'Type neutre'], answer: 0, hint: 'Quelle est l\'intention de communication du locuteur ?', expRight: 'Le locuteur donne un ordre / une injonction (même au subjonctif) : type impératif (ou injonctif) + formes négative et exclamative.', expWrong: 'Le type dépend de l\'intention de communication : ici on donne un ordre (injonction) → type impératif (injonctif).', testTip: 'Ordre / injonction (impératif, subjonctif ou infinitif) = Type impératif (injonctif).' },
+  { natureId: 'forme_neutre_emph', sentence: 'C\'est un très bon film.', prompt: 'Sur le couple Neutre ↔ Emphatique, cette phrase est de forme...', options: ['Emphatique par extraction', 'Neutre (simple présentatif sans extraction)', 'Emphatique par détachement', 'Impersonnelle'], answer: 1, hint: 'Y a-t-il un « qui » ou un « que » pour extraire un constituant ?', expRight: 'Sans « qui/que », « C\'est » joue ici un simple rôle de présentatif : la phrase est de forme neutre.', expWrong: 'Pour qu\'il y ait extraction emphatique, il faut « C\'est + constituant + qui/que » (ex : « C\'est ce film que j\'adore »). Ici, c\'est neutre.', testTip: 'C\'est + GN seul = Neutre · C\'est + GN + qui/que = Extraction emphatique.' },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Ne lui mens jamais !',
+    prompt: 'Choisis le type puis l\'une ou l\'autre sur chaque couple :',
+    axes: [
+      { label: 'Type', options: ['Déclaratif', 'Interrogatif', 'Impératif'], answer: 2 },
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 0 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 0 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+    ],
+    hint: 'Ordre négatif (« Ne... jamais ») avec un « ! », sans passif ni mise en relief.',
+    expRight: 'Type Impératif + Négative (ne... jamais) + Active + Neutre + Personnelle + Exclamative (!).',
+    expWrong: 'L\'acte est un ordre → Impératif ; ne... jamais → Négative ; pas de passif → Active ; pas de relief → Neutre ; Personnelle ; ! → Exclamative.',
+    testTip: 'Impératif avec « ! » = Type impératif + forme exclamative.'
+  },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Ce roman, c\'est par un auteur célèbre qu\'il a été écrit !',
+    prompt: 'Choisis l\'une ou l\'autre sur chacun des 5 couples de formes :',
+    axes: [
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 0 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+    ],
+    hint: 'Pas de négation · « a été écrit par » · « Ce roman, c\'est... qu\' » · « ! ».',
+    expRight: 'Affirmative + Passive (a été écrit par) + Emphatique (combinaison détachement + extraction) + Personnelle + Exclamative (!).',
+    expWrong: 'Vérifie chaque couple : aucune négation (Affirmative), voix passive (Passive), combinaison emphatique (Emphatique), vrai sujet (Personnelle), ! (Exclamative).',
+    testTip: 'Combinaison = Détachement + Extraction dans la même phrase.'
+  },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Il ne manque plus que deux réponses !',
+    prompt: 'Choisis l\'une ou l\'autre sur chacun des 5 couples de formes :',
+    axes: [
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 0 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 0 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 1 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+    ],
+    hint: '« ne... plus que » · « Il manque » (= Deux réponses manquent) · « ! ».',
+    expRight: 'Négative (ne... plus que) + Active + Neutre + Impersonnelle (= Deux réponses manquent) + Exclamative (!).',
+    expWrong: '« Il » est impersonnel (= Deux réponses manquent), « ne... plus » marque la négation, et « ! » marque l\'exclamative.',
+    testTip: 'Impersonnelle + Négative + Exclamative se cumulent.'
+  },
+  { natureId: 'forme_neutre_emph', sentence: 'Je ne l\'ai jamais vue, cette maison.', prompt: 'Quel procédé emphatique est utilisé ici (même en fin de phrase) ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 1, hint: '« cette maison » est isolée par une virgule à droite et annoncée par le pronom « l\' ».', expRight: 'Le détachement peut aussi se faire à droite, avec annonce par le pronom « l\' » : forme emphatique par détachement.', expWrong: 'Un groupe isolé par une virgule et doublé d\'un pronom (« l\' » ... « cette maison ») est toujours un détachement.', testTip: 'Détachement à gauche OU à droite + pronom = Détachement.' },
+  { natureId: 'forme_cumul', sentence: 'Quelle paire de formes est un COUPLE D\'OPPOSÉS (soit l\'une, soit l\'autre, jamais les deux) ?', options: ['Forme neutre ↔ Forme emphatique', 'Forme négative ↔ Forme passive', 'Forme exclamative ↔ Forme emphatique', 'Forme active ↔ Forme personnelle'], answer: 0, hint: 'Cherche deux formes qui s\'excluent mutuellement sur le même axe.', expRight: 'Neutre et Emphatique sont les deux opposés du Couple 3 : impossible de les cumuler.', expWrong: 'Négative + passive, exclamative + emphatique et active + personnelle sont toutes compatibles. Seul « Neutre ↔ Emphatique » est un couple d\'opposés.', testTip: '4 couples stricts : Aff/Nég · Act/Pass · Neutre/Emph · Pers/Impers.' },
+  { natureId: 'forme_cumul', sentence: 'Parmi ces affirmations, laquelle est VRAIE ?', options: ['Sur chaque couple de formes, on choisit soit l\'une soit l\'autre, puis on cumule les 5 choix', 'Une phrase peut cumuler les types déclaratif et exclamatif', 'Une phrase peut cumuler les formes active et passive sur le même verbe', 'Une phrase peut être à la fois neutre et emphatique'], answer: 0, hint: 'Relis la règle sur les 3 types obligatoires et les couples d\'opposés.', expRight: 'Exact ! Chaque couple impose un choix exclusif, et les choix des 5 axes se cumulent librement.', expWrong: 'Toute phrase a exactement 1 type parmi 3 (l\'exclamatif est une forme), et on ne cumule jamais deux opposés d\'un même couple.', testTip: '1 seul type obligatoire · 1 choix par couple de formes.' },
+  { natureId: 'forme_pers_impers', sentence: 'Il se prépare un violent orage.', prompt: 'Quelle phrase personnelle est équivalente à cette phrase impersonnelle ?', options: ['Un violent orage se prépare.', 'Un violent orage est préparé par lui.', 'Il prépare un violent orage.', 'Ce n\'est pas un violent orage qui se prépare.'], answer: 0, hint: 'Supprime « Il » et place le sujet réel en tête.', expRight: '« Il se prépare un violent orage. » équivaut bien à « Un violent orage se prépare. » : c\'est la forme impersonnelle.', expWrong: 'Pour tester l\'équivalence personnelle, on place le sujet réel (« Un violent orage ») devant le verbe (« se prépare »).', testTip: 'Il + verbe + sujet réel ⇔ Sujet réel + verbe.' },
+  { natureId: 'type_imperatif', sentence: 'Que personne ne bouge !', prompt: 'Quel est le TYPE de cette phrase qui donne un ordre au subjonctif ?', options: ['Type impératif (ou injonctif)', 'Type exclamatif', 'Type interrogatif', 'Type neutre'], answer: 0, hint: 'Quelle est l\'intention de communication du locuteur ?', expRight: 'Le locuteur donne un ordre / une injonction (même au subjonctif) : type impératif (injonctif) + formes négative et exclamative.', expWrong: 'Le type dépend de l\'intention de communication : ici on donne un ordre (injonction) → type impératif (injonctif).', testTip: 'Ordre / injonction (impératif, subjonctif ou infinitif) = Type impératif (injonctif).' },
   { natureId: 'forme_neutre_emph', sentence: 'Ces haricots, c\'est lui qui les a cuisinés.', prompt: 'Quel procédé emphatique est utilisé ici ?', options: ['L\'extraction seule', 'Le détachement seul', 'La combinaison du détachement et de l\'extraction', 'La forme neutre'], answer: 2, hint: 'Regarde « Ces haricots, ... les » ET « c\'est lui qui ».', expRight: 'On cumule le détachement (« Ces haricots, ... les ») ET l\'extraction (« c\'est lui qui ») : combinaison des deux moyens.', expWrong: 'Les deux procédés sont réunis dans la même phrase : détachement + extraction = combinaison.', testTip: 'Détachement + Extraction = Combinaison.' },
-  { natureId: 'forme_act_pass', sentence: 'Des haricots sont mangés chaque jour à la cantine.', prompt: 'Sur l\'axe actif / passif, quelle est la forme de cette phrase ?', options: ['Forme active', 'Forme passive', 'Forme impersonnelle', 'Forme emphatique'], answer: 1, hint: 'Les haricots mangent-ils ou sont-ils mangés ?', expRight: 'Le sujet « Des haricots » subit l\'action (auxiliaire être au présent + participe passé « mangés ») : forme passive.', expWrong: 'Même sans complément d\'agent (« par les élèves »), le sujet subit l\'action → forme passive.', testTip: 'être + participe passé (action subie) = Forme passive.' },
-  { natureId: 'forme_cumul', sentence: 'La leçon n\'a pas été comprise par tout le monde.', prompt: 'Quelles formes cette phrase déclarative cumule-t-elle ?', options: ['Négative, passive, neutre et personnelle', 'Négative, active, neutre et personnelle', 'Affirmative, passive, emphatique et personnelle', 'Négative, passive, neutre et impersonnelle'], answer: 0, hint: 'Vérifie : « n\'... pas », « a été comprise par », aucune mise en relief, sujet réel « La leçon ».', expRight: 'Négative (n\'... pas), passive (a été comprise par), neutre (pas de mise en relief) et personnelle (sujet « La leçon »).', expWrong: 'Elle comporte une négation (« n\'... pas »), un passif (« a été comprise par »), aucun relief (neutre) et un vrai sujet (personnelle).', testTip: 'Analyse les 4 couples : Négative + Passive + Neutre + Personnelle.' },
-  { natureId: 'forme_exclamative', sentence: 'Tu n\'as pas encore fini tes devoirs ?!', prompt: 'Peut-on cumuler le type interrogatif avec la forme exclamative ?', options: ['Oui, l\'exclamation est une forme qui peut s\'ajouter aux 3 types', 'Non, l\'interrogation et l\'exclamation sont deux types incompatibles', 'Non, la forme exclamative ne va qu\'avec le type déclaratif', 'Oui, mais uniquement à la forme affirmative'], answer: 0, hint: 'Relis la remarque de la fiche sur l\'exclamation.', expRight: 'Exact ! L\'exclamation est une nuance (une forme) susceptible de s\'ajouter à l\'un des 3 types (déclaratif, interrogatif ou impératif).', expWrong: 'Comme l\'exclamation est une FORME et non un type, elle peut s\'ajouter au déclaratif, à l\'impératif ET à l\'interrogatif.', testTip: 'Forme exclamative compatible avec les 3 types !' },
-  { natureId: 'forme_pers_impers', sentence: 'Il a neigé toute la nuit sur les sommets.', prompt: 'Pourquoi le « Il » de « Il a neigé » est-il différent du « Il » de « Il mange des haricots » ?', options: ['Il est impersonnel (ne renvoie à aucune personne ni chose)', 'Il est au pluriel', 'Il est à la voix passive', 'Il marque une extraction emphatique'], answer: 0, hint: 'Peux-tu remplacer « Il » par un prénom devant « a neigé » ?', expRight: 'Le « il » météorologique ne renvoie à aucune personne ni chose : c\'est un « il » impersonnel.', expWrong: 'Dans « Il a neigé », « Il » ne désigne personne (impossible de dire « Paul a neigé ») : il est impersonnel.', testTip: 'Verbes impersonnels : « il » ne renvoie à rien.' },
-  { natureId: 'forme_cumul', sentence: 'Mange-t-il vraiment tous ses haricots !', prompt: 'Quels sont le TYPE et les FORMES de cette phrase ?', options: ['Type interrogatif + formes affirmative, active, neutre, personnelle et exclamative', 'Type exclamatif + formes interrogative et active', 'Type déclaratif + formes affirmative et exclamative', 'Type impératif + formes affirmative et exclamative'], answer: 0, hint: 'L\'inversion « Mange-t-il » marque le type interrogatif, et le « ! » ajoute la forme exclamative.', expRight: 'L\'inversion sujet-verbe (« Mange-t-il ») indique le type interrogatif ; le « ! » ajoute la forme exclamative (avec affirmative, active, neutre, personnelle).', expWrong: 'Il n\'y a pas de « type exclamatif » : l\'inversion marque le type interrogatif, nuancé par la forme exclamative.', testTip: 'Inversion sujet-verbe = Interrogatif · « ! » = Forme exclamative.' }
+  { natureId: 'forme_exclamative', sentence: 'Tu n\'as pas encore fini tes devoirs ?!', prompt: 'Peut-on cumuler le type interrogatif avec la forme exclamative ?', options: ['Oui, l\'exclamation est une forme qui peut s\'ajouter aux 3 types', 'Non, l\'interrogation et l\'exclamation sont deux types incompatibles', 'Non, la forme exclamative ne va qu\'avec le type déclaratif', 'Oui, mais uniquement à la forme affirmative'], answer: 0, hint: 'Relis la remarque de la fiche sur l\'exclamation.', expRight: 'Exact ! L\'exclamation est une nuance (une forme) susceptible de s\'ajouter à l\'un des 3 types (déclaratif, interrogatif ou impératif).', expWrong: 'Comme l\'exclamation est une FORME et non un type, elle peut s\'ajouter au déclaratif, à l\'impératif ET à l\'interrogatif.', testTip: 'Forme exclamative compatible avec les 3 types !' }
 ];
 
 const PHRASES_EXAM_BANK_L2_S2 = [
   { natureId: 'forme_neutre_emph', sentence: 'C\'est demain que commencent les examens.', prompt: 'Quel procédé emphatique précis est employé ici ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 0, hint: 'Repère « C\'est ... que » encadrant « demain ».', expRight: 'L\'encadrement « C\'est ... que » extrait le complément circonstanciel « demain » : extraction.', expWrong: 'Il n\'y a pas de virgule ni de reprise pronominale : « C\'est... que » est une extraction.', testTip: 'C\'est ... qui/que = Extraction.' },
   { natureId: 'forme_neutre_emph', sentence: 'Cette règle, je la connais par cœur maintenant.', prompt: 'Quel procédé emphatique précis est employé ici ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 1, hint: '« Cette règle » est isolée par une virgule et reprise par « la ».', expRight: 'Groupe détaché en tête par une virgule et repris par « la » : détachement.', expWrong: 'Sans « c\'est... qui/que », un groupe isolé + repris par pronom est un détachement.', testTip: 'Virgule + reprise pronominale = Détachement.' },
   { natureId: 'forme_neutre_emph', sentence: 'Ta persévérance, c\'est elle qui fera la différence.', prompt: 'Quel procédé emphatique précis est employé ici ?', options: ['L\'extraction seule', 'Le détachement seul', 'La combinaison du détachement et de l\'extraction', 'La forme passive'], answer: 2, hint: 'Repère à la fois « Ta persévérance, » ET « c\'est elle qui ».', expRight: 'Détachement en tête (« Ta persévérance, ») + extraction (« c\'est elle qui ») : combinaison des deux.', expWrong: 'Les deux procédés sont réunis dans cette phrase : combinaison.', testTip: 'Virgule + c\'est... qui/que = Combinaison.' },
-  { natureId: 'forme_act_pass', sentence: 'Les coureurs sont partis sous les applaudissements.', prompt: 'Sur l\'axe actif / passif, quelle est la forme de cette phrase ?', options: ['Forme passive', 'Forme active (passé composé avec être)', 'Forme impersonnelle', 'Forme emphatique'], answer: 1, hint: 'Les coureurs font-ils ou subissent-ils l\'action de partir ?', expRight: 'Les coureurs accomplissent l\'action de partir : passé composé à la forme active.', expWrong: 'Attention au piège de l\'auxiliaire « être » ! « partir » se conjugue avec être à la voix active.', testTip: 'Sujet qui FAIT l\'action = Forme active (même avec « être »).' },
-  { natureId: 'forme_act_pass', sentence: 'Le musée est visité chaque année par des milliers de touristes.', prompt: 'Sur l\'axe actif / passif, quelle est la forme de cette phrase ?', options: ['Forme active', 'Forme passive', 'Forme impersonnelle', 'Forme neutre'], answer: 1, hint: 'Le sujet « Le musée » subit l\'action (« est visité par... »).', expRight: 'Le sujet « Le musée » subit l\'action au présent passif : forme passive.', expWrong: '« est visité par » est la voix passive au présent : forme passive.', testTip: 'être + PP + par = Forme passive.' },
-  { natureId: 'forme_pers_impers', sentence: 'Il manquait deux pages dans ce manuel.', prompt: 'Quelle phrase non impersonnelle démontre la 2e condition de la forme impersonnelle ?', options: ['Deux pages manquaient dans ce manuel.', 'Ce manuel manquait de deux pages.', 'Il a manqué deux pages.', 'Deux pages ont été manquées.'], answer: 0, hint: 'Place le sujet réel « Deux pages » devant le verbe accordé.', expRight: '« Il manquait deux pages » ⇔ « Deux pages manquaient dans ce manuel » : forme impersonnelle.', expWrong: 'La reformulation non impersonnelle garde le même verbe accordé avec le sujet réel (« Deux pages manquaient »).', testTip: 'Il + verbe + sujet réel ⇔ Sujet réel + verbe.' },
-  { natureId: 'forme_pers_impers', sentence: 'Il reste silencieux pendant tout le film.', prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...', options: ['Impersonnelle', 'Personnelle', 'Passive', 'Négative'], answer: 1, hint: 'Peux-tu remplacer « Il » par « Valentin » ou « Mon ami » ?', expRight: '« Il » désigne une personne réelle (sujet exprimé) : forme personnelle.', expWrong: 'Ici « Il » n\'est pas impersonnel : il renvoie à quelqu\'un (« Mon ami reste silencieux ») → forme personnelle.', testTip: 'Remplaçable par un prénom = Forme personnelle.' },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Ce sont ces fautes qui n\'ont pas été corrigées !',
+    prompt: 'Choisis l\'une ou l\'autre sur chacun des 5 couples de formes :',
+    axes: [
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+    ],
+    hint: 'Vérifie : « n\'... pas », « ont été corrigées », « Ce sont... qui », « ! ».',
+    expRight: 'Négative + Passive + Emphatique (extraction) + Personnelle + Exclamative (!).',
+    expWrong: 'Découpe par couple : n\'... pas → Négative · ont été corrigées → Passive · Ce sont... qui → Emphatique · pas de « il » impersonnel → Personnelle · ! → Exclamative.',
+    testTip: 'Passe les 5 couples un par un.'
+  },
+  { natureId: 'forme_act_pass', sentence: 'Les coureurs sont partis sous les applaudissements.', prompt: 'Sur le couple Active ↔ Passive, quelle est la forme de cette phrase ?', options: ['Forme passive', 'Forme active (passé composé avec être)', 'Forme impersonnelle', 'Forme emphatique'], answer: 1, hint: 'Les coureurs font-ils ou subissent-ils l\'action de partir ?', expRight: 'Les coureurs accomplissent l\'action de partir : passé composé à la forme active.', expWrong: 'Attention au piège de l\'auxiliaire « être » ! « partir » se conjugue avec être à la voix active.', testTip: 'Sujet qui FAIT l\'action = Forme active (même avec « être »).' },
+  { natureId: 'forme_act_pass', sentence: 'Le musée est visité chaque année par des milliers de touristes.', prompt: 'Sur le couple Active ↔ Passive, quelle est la forme de cette phrase ?', options: ['Forme active', 'Forme passive', 'Forme impersonnelle', 'Forme neutre'], answer: 1, hint: 'Le sujet « Le musée » subit l\'action (« est visité par... »).', expRight: 'Le sujet « Le musée » subit l\'action au présent passif : forme passive.', expWrong: '« est visité par » est la voix passive au présent : forme passive.', testTip: 'être + PP + par = Forme passive.' },
+  { natureId: 'forme_pers_impers', sentence: 'Il manquait deux pages dans ce manuel.', prompt: 'Quelle phrase personnelle démontre la 2e condition de la forme impersonnelle ?', options: ['Deux pages manquaient dans ce manuel.', 'Ce manuel manquait de deux pages.', 'Il a manqué deux pages.', 'Deux pages ont été manquées.'], answer: 0, hint: 'Place le sujet réel « Deux pages » devant le verbe accordé.', expRight: '« Il manquait deux pages » ⇔ « Deux pages manquaient dans ce manuel » : forme impersonnelle.', expWrong: 'La reformulation personnelle garde le même verbe accordé avec le sujet réel (« Deux pages manquaient »).', testTip: 'Il + verbe + sujet réel ⇔ Sujet réel + verbe.' },
+  { natureId: 'forme_pers_impers', sentence: 'Il reste silencieux pendant tout le film.', prompt: 'Sur le couple Personnelle ↔ Impersonnelle, cette phrase est de forme...', options: ['Impersonnelle', 'Personnelle', 'Passive', 'Négative'], answer: 1, hint: 'Peux-tu remplacer « Il » par un prénom (« Mon ami ») ?', expRight: '« Il » désigne une personne réelle (sujet exprimé) : forme personnelle.', expWrong: 'Ici « Il » n\'est pas impersonnel : il renvoie à quelqu\'un (« Mon ami reste silencieux ») → forme personnelle.', testTip: 'Remplaçable par un prénom = Forme personnelle.' },
   { natureId: 'type_declaratif', sentence: 'J\'ignore quand le colis arrivera.', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type interrogatif', 'Type déclaratif (assertif)', 'Type impératif', 'Type exclamatif'], answer: 1, hint: 'C\'est une interrogation indirecte terminée par un point.', expRight: 'Elle affirme un fait (« J\'ignore... ») avec une interrogation indirecte : type déclaratif.', expWrong: 'Une interrogation indirecte n\'a pas de « ? » et reste une phrase de type déclaratif.', testTip: 'J\'ignore / Je me demande + (.) = Type déclaratif.' },
-  { natureId: 'forme_neutre_emph', sentence: 'C\'est une excellente idée.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Emphatique par extraction', 'Neutre (simple présentatif)', 'Emphatique par détachement', 'Impersonnelle'], answer: 1, hint: 'Y a-t-il un pronom relatif « qui » ou « que » après le nom ?', expRight: 'Sans « qui/que », « C\'est » est un simple présentatif : forme neutre.', expWrong: 'Pour qu\'il y ait extraction emphatique, il faut encadrer un constituant avec « C\'est ... qui/que ».', testTip: 'C\'est + GN seul = Forme neutre.' },
-  { natureId: 'forme_cumul', sentence: 'Ce sont ces fautes qui n\'ont pas été corrigées !', prompt: 'Quelles formes cette phrase déclarative cumule-t-elle ?', options: ['Négative, passive, personnelle, exclamative et emphatique', 'Affirmative, passive, personnelle, exclamative et emphatique', 'Négative, active, personnelle, exclamative et emphatique', 'Négative, passive, impersonnelle, exclamative et neutre'], answer: 0, hint: 'Vérifie : « n\'... pas », « ont été corrigées », « ! », « Ce sont... qui ».', expRight: 'Négative + passive + personnelle + exclamative + emphatique (extraction).', expWrong: 'Les 5 marqueurs sont réunis : négative, passive, personnelle, exclamative et emphatique.', testTip: 'Passe les 5 axes un par un.' },
-  { natureId: 'forme_cumul', sentence: 'Ne te laisse jamais décourager par un premier échec !', prompt: 'Quelle analyse associe correctement le TYPE et les FORMES ?', options: ['Type impératif + formes négative et exclamative (entre autres)', 'Type exclamatif + forme négative', 'Type déclaratif + formes négative et exclamative', 'Type impératif + formes affirmative et exclamative'], answer: 0, hint: 'Conseil/ordre à l\'impératif, « Ne... jamais » et « ! ».', expRight: 'Type impératif (injonctif) + formes négative (« Ne... jamais ») et exclamative (« ! »).', expWrong: 'L\'exclamation est une forme, jamais un type ; « Ne te laisse... » est un ordre → type impératif.', testTip: 'Impératif + ne... jamais + ! = Type impératif + négative + exclamative.' },
-  { natureId: 'forme_cumul', sentence: 'Il ne survient jamais aucun problème ici !', prompt: 'Quelles formes cette phrase cumule-t-elle ?', options: ['Négative, active, neutre, impersonnelle et exclamative', 'Négative, passive, neutre, impersonnelle et exclamative', 'Affirmative, active, neutre, impersonnelle et exclamative', 'Négative, active, emphatique, personnelle et exclamative'], answer: 0, hint: '« ne... jamais aucun », « Il survient » (= Aucun problème ne survient), « ! ».', expRight: 'Négative + active + neutre + impersonnelle (= Aucun problème ne survient) + exclamative.', expWrong: 'Le verbe « survient » est actif et impersonnel, avec négation et point d\'exclamation.', testTip: 'Impersonnelle + Négative + Exclamative se cumulent très bien.' },
-  { natureId: 'forme_neutre_emph', sentence: 'Je les adore, ces romans policiers.', prompt: 'Quel procédé emphatique précis est utilisé ici ?', options: ['L\'extraction', 'Le détachement (à droite)', 'La combinaison des deux', 'La forme neutre'], answer: 1, hint: '« ces romans policiers » est isolé par une virgule à droite et annoncé par « les ».', expRight: 'Le groupe est détaché en fin de phrase et annoncé par « les » : détachement.', expWrong: 'Un détachement peut se trouver au début OU à la fin de la phrase, toujours avec virgule + pronom.', testTip: 'Virgule à gauche ou à droite + pronom = Détachement.' },
-  { natureId: 'forme_cumul', sentence: 'Ce devoir, n\'a-t-il pas été relu par ton camarade ?', prompt: 'Quel est le TYPE et quelles formes majeures cumule cette phrase ?', options: ['Type interrogatif + formes négative, passive et emphatique (détachement)', 'Type déclaratif + formes négative, passive et emphatique', 'Type interrogatif + formes affirmative, passive et neutre', 'Type interrogatif + formes négative, active et emphatique'], answer: 0, hint: 'Repère « ? », « n\'... pas », « a été relu par » et « Ce devoir, ... il ».', expRight: 'Type interrogatif + négative + passive + personnelle + emphatique par détachement.', expWrong: 'Vérifie chaque indice : ? (interrogatif), n\'... pas (négative), été relu par (passive), Ce devoir, ... il (détachement).', testTip: 'Une phrase interrogative peut cumuler négation, passif et détachement.' },
-  { natureId: 'forme_cumul', sentence: 'Parmi ces combinaisons, laquelle est IMPOSSIBLE dans une phrase simple ?', options: ['Forme affirmative + forme passive + forme exclamative', 'Forme personnelle + forme impersonnelle', 'Forme négative + forme emphatique + forme interrogative (type)', 'Forme active + forme neutre + forme exclamative'], answer: 1, hint: 'Cherche deux formes appartenant au même couple d\'opposition.', expRight: 'Personnelle et impersonnelle s\'opposent directement : une phrase ne peut pas avoir les deux.', expWrong: 'Seules deux formes contraires du même axe (comme personnelle et impersonnelle) s\'excluent.', testTip: 'Personnelle ↔ Impersonnelle : opposition exclusive.' },
+  { natureId: 'forme_neutre_emph', sentence: 'C\'est une excellente idée.', prompt: 'Sur le couple Neutre ↔ Emphatique, cette phrase est de forme...', options: ['Emphatique par extraction', 'Neutre (simple présentatif)', 'Emphatique par détachement', 'Impersonnelle'], answer: 1, hint: 'Y a-t-il un pronom relatif « qui » ou « que » après le nom ?', expRight: 'Sans « qui/que », « C\'est » est un simple présentatif : forme neutre.', expWrong: 'Pour qu\'il y ait extraction emphatique, il faut encadrer un constituant avec « C\'est ... qui/que ».', testTip: 'C\'est + GN seul = Forme neutre.' },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Il ne survient jamais aucun problème ici !',
+    prompt: 'Choisis l\'une ou l\'autre sur chacun des 5 couples de formes :',
+    axes: [
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 0 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 0 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 1 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+    ],
+    hint: '« ne... jamais aucun » · « Il survient » (= Aucun problème ne survient) · « ! ».',
+    expRight: 'Négative + Active + Neutre + Impersonnelle (= Aucun problème ne survient) + Exclamative (!).',
+    expWrong: 'Le verbe « survient » est actif et impersonnel, avec négation et point d\'exclamation.',
+    testTip: 'Impersonnelle + Négative + Exclamative se cumulent.'
+  },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Ce devoir, n\'a-t-il pas été relu par ton camarade ?',
+    prompt: 'Choisis le type puis l\'une ou l\'autre sur chaque couple :',
+    axes: [
+      { label: 'Type', options: ['Déclaratif', 'Interrogatif', 'Impératif'], answer: 1 },
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 1 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 1 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 0 }
+    ],
+    hint: 'Repère « ? », « n\'... pas », « a été relu par » et « Ce devoir, ... il ».',
+    expRight: 'Type Interrogatif + Négative + Passive + Emphatique (détachement) + Personnelle + Non exclamative.',
+    expWrong: 'Vérifie chaque indice : ? (Interrogatif), n\'... pas (Négative), a été relu par (Passive), Ce devoir, ... il (Emphatique), vrai sujet (Personnelle), pas de ! (Non exclamative).',
+    testTip: 'Une question peut cumuler négation, passif et détachement.'
+  },
+  {
+    type: 'axes',
+    natureId: 'forme_cumul',
+    sentence: 'Cette chanson, c\'est elle qui me donne le sourire !',
+    prompt: 'Choisis l\'une ou l\'autre sur chacun des 5 couples de formes :',
+    axes: [
+      { label: 'Couple 1', options: ['Affirmative', 'Négative'], answer: 0 },
+      { label: 'Couple 2', options: ['Active', 'Passive'], answer: 0 },
+      { label: 'Couple 3', options: ['Neutre', 'Emphatique'], answer: 1 },
+      { label: 'Couple 4', options: ['Personnelle', 'Impersonnelle'], answer: 0 },
+      { label: 'Axe 5', options: ['Non exclamative', 'Exclamative'], answer: 1 }
+    ],
+    hint: 'Aucune négation · verbe actif « donne » · « Cette chanson, c\'est elle qui » · « ! ».',
+    expRight: 'Affirmative + Active + Emphatique (combinaison détachement + extraction) + Personnelle + Exclamative (!).',
+    expWrong: 'Pas de négation (Affirmative), verbe actif (Active), combinaison emphatique (Emphatique), vrai sujet (Personnelle) et ! (Exclamative).',
+    testTip: 'Détachement + Extraction = Combinaison (Emphatique).'
+  },
+  { natureId: 'forme_neutre_emph', sentence: 'Je les adore, ces romans policiers.', prompt: 'Quel procédé emphatique précis est utilisé ici ?', options: ['L\'extraction', 'Le détachement (à droite)', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 1, hint: '« ces romans policiers » est isolé par une virgule à droite et annoncé par « les ».', expRight: 'Le groupe est détaché en fin de phrase et annoncé par « les » : détachement.', expWrong: 'Un détachement peut se trouver au début OU à la fin de la phrase, toujours avec virgule + pronom.', testTip: 'Virgule à gauche ou à droite + pronom = Détachement.' },
+  { natureId: 'forme_cumul', sentence: 'Parmi ces combinaisons, laquelle est IMPOSSIBLE car les deux formes s\'opposent ?', options: ['Forme affirmative + forme passive + forme exclamative', 'Forme personnelle + forme impersonnelle', 'Forme négative + forme emphatique', 'Forme active + forme neutre + forme exclamative'], answer: 1, hint: 'Cherche deux formes appartenant au même couple d\'opposition.', expRight: 'Personnelle et Impersonnelle forment le Couple 4 : soit l\'une, soit l\'autre, jamais les deux.', expWrong: 'Seules deux formes contraires d\'un même couple (Personnelle ↔ Impersonnelle) s\'excluent.', testTip: 'Personnelle ↔ Impersonnelle : opposition exclusive.' },
   { natureId: 'forme_pers_impers', sentence: 'Il court une étrange rumeur dans le quartier.', prompt: 'Cette phrase est à la forme impersonnelle car...', options: ['« Il » est impersonnel ET elle équivaut à « Une étrange rumeur court dans le quartier »', 'Elle contient le verbe « courir » qui est toujours impersonnel', 'Elle est à la voix passive', 'Elle met en relief « le quartier »'], answer: 0, hint: 'Vérifie les 2 conditions de la fiche.', expRight: '« Il » ne désigne personne ET on peut dire « Une étrange rumeur court dans le quartier ».', expWrong: '« courir » peut être personnel (« Paul court »), mais ici les 2 conditions de la forme impersonnelle sont réunies.', testTip: '« Il » impersonnel + équivalence = Forme impersonnelle.' },
-  { natureId: 'forme_neutre_emph', sentence: 'Cette chanson, c\'est elle qui me donne le sourire !', prompt: 'Quelles formes majeures cumule cette phrase déclarative ?', options: ['Affirmative, active, personnelle, exclamative et emphatique (combinaison)', 'Affirmative, passive, personnelle, exclamative et emphatique', 'Affirmative, active, personnelle, exclamative et extraction seule', 'Négative, active, personnelle, exclamative et emphatique'], answer: 0, hint: '« Cette chanson, » (détachement) + « c\'est elle qui » (extraction) + « ! ».', expRight: 'Affirmative + active + personnelle + exclamative + emphatique par combinaison.', expWrong: 'Il n\'y a ni passif ni négation, et les deux moyens emphatiques sont combinés.', testTip: 'Détachement + Extraction = Combinaison.' },
   { natureId: 'type_imperatif', sentence: 'Ne pas marcher sur la pelouse.', prompt: 'Même avec un verbe à l\'infinitif, quel est le TYPE de cette consigne ?', options: ['Type impératif (ou injonctif)', 'Type déclaratif', 'Type interrogatif', 'Type impersonnel'], answer: 0, hint: 'Quelle est l\'intention de communication de ce panneau ?', expRight: 'L\'intention est de donner une interdiction/ordre : type impératif (injonctif) + forme négative.', expWrong: 'Le type correspond à l\'intention de communication : une interdiction relève du type impératif (injonctif).', testTip: 'Injonction / interdiction = Type impératif (injonctif).' },
-  { natureId: 'forme_act_pass', sentence: 'Les lumières de la salle ont été éteintes avant la séance.', prompt: 'Sur l\'axe actif / passif, quelle est la forme de cette phrase ?', options: ['Forme active', 'Forme passive (complément d\'agent sous-entendu)', 'Forme impersonnelle', 'Forme emphatique'], answer: 1, hint: 'Les lumières subissent l\'action d\'être éteintes.', expRight: 'Le sujet « Les lumières » subit l\'action (« ont été éteintes ») : forme passive.', expWrong: 'Même sans « par le technicien », le sujet subit l\'action : forme passive.', testTip: 'Action subie = Forme passive même sans « par ».' },
-  { natureId: 'forme_cumul', sentence: 'Est-ce vraiment toi qui n\'as pas signé la feuille ?!', prompt: 'Quel est le TYPE et quelles formes retrouve-t-on ici ?', options: ['Type interrogatif + formes négative, active, personnelle, exclamative et emphatique (extraction)', 'Type exclamatif + formes négative et emphatique', 'Type déclaratif + formes négative, exclamative et emphatique', 'Type interrogatif + formes affirmative, active, exclamative et neutre'], answer: 0, hint: 'Repère « Est-ce ... qui », « n\'... pas » et « ?! ».', expRight: 'Type interrogatif + négative + active + personnelle + exclamative + emphatique par extraction.', expWrong: 'Elle pose une question (type interrogatif) et cumule négation, exclamation et extraction.', testTip: 'Est-ce ... qui + ne... pas + ?! = Interrogatif + Nég + Excl + Emph.' }
+  { natureId: 'forme_act_pass', sentence: 'Les lumières de la salle ont été éteintes avant la séance.', prompt: 'Sur le couple Active ↔ Passive, quelle est la forme de cette phrase ?', options: ['Forme active', 'Forme passive (complément d\'agent sous-entendu)', 'Forme impersonnelle', 'Forme emphatique'], answer: 1, hint: 'Les lumières subissent l\'action d\'être éteintes.', expRight: 'Le sujet « Les lumières » subit l\'action (« ont été éteintes ») : forme passive.', expWrong: 'Même sans « par le technicien », le sujet subit l\'action : forme passive.', testTip: 'Action subie = Forme passive même sans « par ».' },
+  { natureId: 'forme_aff_neg', sentence: 'Quel est l\'opposé exact de la forme NÉGATIVE ?', options: ['La forme affirmative', 'La forme active', 'La forme neutre', 'La forme personnelle'], answer: 0, hint: 'Couple 1 : nier un fait ↔ affirmer un fait.', expRight: 'La forme affirmative est l\'opposé exact de la forme négative (Couple 1).', expWrong: 'Active s\'oppose à passive, neutre à emphatique, personnelle à impersonnelle. L\'opposé de négative est affirmative.', testTip: 'Couple 1 : Affirmative ↔ Négative.' },
+  { natureId: 'forme_cumul', sentence: 'Est-ce vraiment toi qui n\'as pas signé la feuille ?!', prompt: 'Quel est le TYPE et quelles formes retrouve-t-on ici ?', options: ['Type interrogatif + Négative, Active, Emphatique (extraction), Personnelle et Exclamative', 'Type exclamatif + Négative et Emphatique', 'Type déclaratif + Négative, Exclamative et Emphatique', 'Type interrogatif + Affirmative, Active, Exclamative et Neutre'], answer: 0, hint: 'Repère « Est-ce ... qui », « n\'... pas » et « ?! ».', expRight: 'Type interrogatif + Négative + Active + Emphatique (extraction) + Personnelle + Exclamative.', expWrong: 'Elle pose une question (type interrogatif) et cumule négation, extraction et exclamation.', testTip: 'Est-ce ... qui + ne... pas + ?! = Interrogatif + Nég + Emph + Excl.' }
 ];
 
 const ALL_SHEETS = [...NATURES_SHEETS, ...PHRASES_SHEETS];
 const NATURES_SHEET_IDS = new Set(NATURES_SHEETS.map((s) => s.id));
 const PHRASES_SHEET_IDS = new Set(PHRASES_SHEETS.map((s) => s.id));
+
 
 // ============================================================================
 // 5. UTILITAIRES, MARKDOWN PROPRE, PARSEUR [[QCM]] & GEMINI API
@@ -2781,6 +2849,7 @@ async function callGeminiWithBackoff(systemInstruction, messages, apiKey) {
 }
 
 
+
 async function generateAdaptiveExam({ mode, allProgress, evalMeta, apiKey, signal }) {
   const cleanKey = (apiKey || '').trim();
   if (!cleanKey) {
@@ -2851,21 +2920,28 @@ async function generateAdaptiveExam({ mode, allProgress, evalMeta, apiKey, signa
 - Sous-natures précises attendues : Article défini / indéfini / défini contracté / partitif ; Déterminant possessif / démonstratif / indéfini / numéral cardinal / numéral ordinal / interrogatif / exclamatif ; Pronom personnel / possessif / démonstratif / relatif / interrogatif / indéfini / numéral cardinal / numéral ordinal ; Verbe d'état / d'action / Auxiliaire ; Groupes syntaxiques (GN, GAdj, GV, GP) ; Conjonction de coordination / Adverbe / Préposition / Interjection / Conjonction de subordination ; pièges d'homonymes (le/la/les, leur, du/des, ce, plusieurs, deux, que, qui, en, être/avoir).
 - Pour ces questions, "target" doit apparaître EXACTEMENT tel quel dans "sentence", et "prompt" doit demander la nature précise (ou le groupe).`;
 
-  const phrasesSpec = `LES TYPES ET LES FORMES DE PHRASES (Terminologie moderne obligatoire — niveau évaluation complète) :
+  const phrasesSpec = `LES TYPES ET LES FORMES DE PHRASES (Terminologie moderne obligatoire — logique par couples d'opposés) :
 - 3 SEULS TYPES obligatoires : Déclaratif (ou assertif), Interrogatif, Impératif (ou injonctif).
 - RÈGLE CAPITALE : L'exclamation n'est JAMAIS un type de phrase ! C'est toujours une FORME de phrase.
-- 9 FORMES : affirmative ↔ négative, active ↔ passive, exclamative, neutre ↔ emphatique (3 moyens : extraction « C'est... qui/que », détachement virgule + pronom de reprise, combinaison des deux), personnelle ↔ impersonnelle (« il » impersonnel + équivalence avec une phrase non impersonnelle).
-- Pièges attendus : interrogation indirecte = type déclaratif ; passé composé avec être = forme active ; « il » personnel vs impersonnel ; « C'est » sans qui/que = neutre ; cumul de 3 à 5 formes.
-- Pour ces questions, mets "target": "" (chaîne vide) et une consigne précise dans "prompt".`;
+- 5 COUPLES D'OPPOSÉS (« soit l'une, soit l'autre, jamais les deux ») :
+  1. Affirmative ↔ Négative
+  2. Active ↔ Passive
+  3. Neutre ↔ Emphatique (3 moyens : extraction « C'est... qui/que », détachement virgule + pronom de reprise, combinaison des deux ; attention « C'est + GN » sans qui/que = neutre)
+  4. Personnelle ↔ Impersonnelle (« il » impersonnel + équivalence non impersonnelle)
+  5. Non exclamative ↔ Exclamative
+- Teste aussi les opposés exacts, les pièges (interrogation indirecte = déclaratif, passé composé avec être = actif, « il » personnel vs impersonnel) et le cumul sur les 5 couples.
+- Pour les questions de phrases, tu peux créer majoritairement des QCM (4 choix) ET 3 à 4 questions interactives de type "axes" où l'élève choisit l'une ou l'autre sur chacun des 5 couples !
+- Format d'une question "axes" : "type": "axes", "axes": [{"label":"Couple 1","options":["Affirmative","Négative"],"answer":0}, {"label":"Couple 2","options":["Active","Passive"],"answer":0}, {"label":"Couple 3","options":["Neutre","Emphatique"],"answer":0}, {"label":"Couple 4","options":["Personnelle","Impersonnelle"],"answer":0}, {"label":"Axe 5","options":["Non exclamative","Exclamative"],"answer":0}] (avec answer = 0 ou 1 vérifié 2 fois !).
+- Pour les questions de phrases, mets "target": "" (chaîne vide).`;
 
   const modeRules =
     mode === 'natures'
-      ? `SUJET DEMANDÉ : 20 questions exclusivement sur LES 10 NATURES DE MOTS.\n${naturesSpec}`
+      ? `SUJET DEMANDÉ : 20 questions QCM exclusivement sur LES 10 NATURES DE MOTS.\n${naturesSpec}`
       : mode === 'phrases'
-      ? `SUJET DEMANDÉ : 20 questions exclusivement sur LES TYPES ET LES FORMES DE PHRASES.\n${phrasesSpec}`
-      : `SUJET DEMANDÉ : ÉVALUATION GÉNÉRALE MÉLANGÉE — EXACTEMENT 10 questions sur les 10 natures de mots + EXACTEMENT 10 questions sur les types et formes de phrases (20 questions au total, alternées ou mélangées).\n\n${naturesSpec}\n\n${phrasesSpec}`;
+      ? `SUJET DEMANDÉ : 20 questions exclusivement sur LES TYPES ET LES FORMES DE PHRASES (dont 4 questions de type "axes" sur les 5 couples d'opposés et 16 QCM).\n${phrasesSpec}`
+      : `SUJET DEMANDÉ : ÉVALUATION GÉNÉRALE MÉLANGÉE — EXACTEMENT 10 questions sur les 10 natures de mots + EXACTEMENT 10 questions sur les types et formes de phrases (dont 2 à 3 questions de type "axes" sur les 5 couples).\n\n${naturesSpec}\n\n${phrasesSpec}`;
 
-  const systemInstruction = `Tu es un enseignant de français expert en didactique de la grammaire. Tu crées un sujet d'évaluation inédit de EXACTEMENT 20 questions QCM en français.
+  const systemInstruction = `Tu es un enseignant de français expert en didactique de la grammaire. Tu crées un sujet d'évaluation inédit de EXACTEMENT 20 questions en français.
 
 ${modeRules}
 
@@ -2878,17 +2954,19 @@ ${recentErrorsSummary}
 
 CONTRAINTES ABSOLUES DE FIABILITÉ :
 1. Retourne UNIQUEMENT un tableau JSON valide de 20 objets (aucun texte avant ou après).
-2. Chaque objet doit contenir EXACTEMENT ces clés :
+2. Pour un QCM classique, chaque objet contient :
    - "natureId" : une des valeurs exactes suivantes : ${validNatureIds.join(', ')}
    - "sentence" : phrase française naturelle, inédite et sans faute
-   - "target" : mot ou groupe exact présent dans sentence (pour une question de nature de mot) ou "" (pour une question de type/forme de phrase)
+   - "target" : mot ou groupe exact présent dans sentence (pour nature de mot) ou "" (pour types/formes)
    - "prompt" : consigne claire et courte
    - "options" : tableau de EXACTEMENT 4 choix distincts, sans ambiguïté grammaticale
-   - "answer" : entier 0, 1, 2 ou 3 (vérifie 2 fois que options[answer] est la SEULE réponse rigoureusement exacte !)
-   - "hint" : méthode courte sans donner la réponse
-   - "expRight" : explication claire de pourquoi la bonne réponse est exacte
-   - "expWrong" : explication courte qui lève la confusion classique
-   - "testTip" : astuce/test infaillible en 1 ligne`;
+   - "answer" : entier 0, 1, 2 ou 3
+   - "hint", "expRight", "expWrong", "testTip"
+3. Pour une question "axes" (uniquement sur types/formes), chaque objet contient :
+   - "type": "axes"
+   - "natureId": "forme_cumul"
+   - "sentence", "target": "", "prompt", "axes" (tableau de 5 couples binaires exacts avec "answer": 0 ou 1)
+   - "hint", "expRight", "expWrong", "testTip"`;
 
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(cleanKey)}`;
   const payload = {
@@ -2927,9 +3005,45 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
   for (const item of parsed) {
     if (!item || typeof item !== 'object') continue;
     const sentence = String(item.sentence || '').trim();
+    if (!sentence) continue;
+
+    // Cas question interactive "axes" (couples d'opposés)
+    if (item.type === 'axes' && Array.isArray(item.axes) && item.axes.length >= 2 && mode !== 'natures') {
+      const cleanAxes = [];
+      let allAxesValid = true;
+      for (const ax of item.axes) {
+        const opts = Array.isArray(ax?.options) ? ax.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
+        const ans = Number(ax?.answer);
+        if (opts.length < 2 || opts.length > 3 || !Number.isInteger(ans) || ans < 0 || ans >= opts.length) {
+          allAxesValid = false;
+          break;
+        }
+        cleanAxes.push({
+          label: String(ax.label || `Couple ${cleanAxes.length + 1}`).trim(),
+          options: opts,
+          answer: ans
+        });
+      }
+      if (allAxesValid && cleanAxes.length >= 2) {
+        validated.push({
+          type: 'axes',
+          natureId: 'forme_cumul',
+          sentence,
+          target: '',
+          prompt: String(item.prompt || 'Choisis l\'une ou l\'autre sur chaque couple de formes :').trim(),
+          axes: cleanAxes,
+          hint: String(item.hint || 'Vérifie chaque couple indépendamment.').trim(),
+          expRight: String(item.expRight || cleanAxes.map((a) => a.options[a.answer]).join(' · ')).trim(),
+          expWrong: String(item.expWrong || 'Relis chaque couple d\'opposés un par un.').trim(),
+          testTip: String(item.testTip || 'Sur chaque couple : soit l\'une, soit l\'autre.').trim()
+        });
+      }
+      continue;
+    }
+
     const options = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
     const answer = Number(item.answer);
-    if (!sentence || options.length !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3) continue;
+    if (options.length !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3) continue;
 
     let natureId = validNatureIds.includes(item.natureId) ? item.natureId : '';
     if (!natureId) {
@@ -2980,7 +3094,6 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
 
   return validated.slice(0, 20);
 }
-
 
 
 // ============================================================================
@@ -3401,7 +3514,7 @@ export default function App() {
                     <p className="text-xs sm:text-sm text-stone-500 mt-1">
                       {topic === 'natures'
                         ? '5 mots variables, 5 mots invariables, exercices sur ardoise et pièges classiques.'
-                        : 'Les 3 types obligatoires, les 9 formes de phrases, exercices sur ardoise et cumul.'}
+                        : 'Les 3 types obligatoires et les 5 couples de formes opposées (soit l\'une, soit l\'autre).'}
                     </p>
                   </div>
                   <div className="flex items-center justify-between text-sm text-stone-500">
@@ -3665,8 +3778,9 @@ function FeedbackBlock({ isCorrect, correctLabel, explanationRight, explanationW
   );
 }
 
+
 // ============================================================================
-// 8. LECTEUR D'ÉTAPE (MODE FOCUS + EXERCICES ARDOISE INTÉGRÉS + BOUCLE ERREURS)
+// 8. LECTEUR D'ÉTAPE (MODE FOCUS + COUPLES D'OPPOSÉS + ARDOISE + BOUCLE ERREURS)
 // ============================================================================
 
 function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onContextChange, onNextStep }) {
@@ -3674,6 +3788,8 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
   const [index, setIndex] = useState(0);
   const [finished, setFinished] = useState(false);
   const [selectedOpt, setSelectedOpt] = useState(null);
+  const [axesSelection, setAxesSelection] = useState({});
+  const [axesSubmitted, setAxesSubmitted] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [ardoiseRevealed, setArdoiseRevealed] = useState(false);
   const [ardoiseChecked, setArdoiseChecked] = useState({});
@@ -3687,6 +3803,8 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
     setIndex(0);
     setFinished(false);
     setSelectedOpt(null);
+    setAxesSelection({});
+    setAxesSubmitted(false);
     setShowHint(false);
     setArdoiseRevealed(false);
     setArdoiseChecked({});
@@ -3721,6 +3839,26 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
       });
       return;
     }
+    if (card.type === 'axes') {
+      const expectedStr = card.axes.map((a) => a.options[a.answer]).join(' · ');
+      const userStr = axesSubmitted
+        ? card.axes.map((a, idx) => a.options[axesSelection[idx]] || '—').join(' · ')
+        : null;
+      onContextChange({
+        screen: `Étape ${step.id} : ${step.title}`,
+        exercise: {
+          type: 'axes',
+          sentence: card.sentence || '',
+          target: '',
+          prompt: card.prompt,
+          options: card.axes.map((a) => a.options.join(' / ')),
+          userChoice: userStr,
+          correctAnswer: expectedStr,
+          explanation: card.explanationRight
+        }
+      });
+      return;
+    }
     const correctIdx = card.type === 'clickword' ? card.correctIndex : card.answer;
     const optionsList = card.type === 'clickword' ? card.tokens : card.options;
     onContextChange({
@@ -3736,7 +3874,7 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
         explanation: card.explanationRight
       }
     });
-  }, [step, card, finished, selectedOpt, onContextChange]);
+  }, [step, card, finished, selectedOpt, axesSubmitted, axesSelection, onContextChange]);
 
   const goNext = useCallback(
     (shouldRepeat = false) => {
@@ -3751,6 +3889,8 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
       } else {
         setIndex((i) => i + 1);
         setSelectedOpt(null);
+        setAxesSelection({});
+        setAxesSubmitted(false);
         setShowHint(false);
         setArdoiseRevealed(false);
         setArdoiseChecked({});
@@ -3818,6 +3958,42 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
     [selectedOpt, card, seenIds, onRecordResult]
   );
 
+  const allAxesPicked =
+    card?.type === 'axes' &&
+    Array.isArray(card.axes) &&
+    card.axes.every((_, idx) => axesSelection[idx] !== undefined);
+
+  const axesAllRight =
+    card?.type === 'axes' &&
+    Array.isArray(card.axes) &&
+    card.axes.every((ax, idx) => axesSelection[idx] === ax.answer);
+
+  const handleSubmitAxes = useCallback(() => {
+    if (!card || card.type !== 'axes' || axesSubmitted || !allAxesPicked) return;
+    setAxesSubmitted(true);
+    const isRight = card.axes.every((ax, idx) => axesSelection[idx] === ax.answer);
+
+    const baseId = card._uid.split('_r')[0];
+    if (!seenIds[baseId]) {
+      setSeenIds((prev) => ({ ...prev, [baseId]: true }));
+      if (isRight) setFirstTryCorrect((n) => n + 1);
+    }
+
+    onRecordResult(
+      card.natureId,
+      isRight,
+      !isRight
+        ? {
+            sentence: card.sentence,
+            target: card.prompt,
+            chosen: card.axes.map((ax, idx) => ax.options[axesSelection[idx]]).join(' · '),
+            correct: card.axes.map((ax) => ax.options[ax.answer]).join(' · '),
+            natureId: card.natureId
+          }
+        : null
+    );
+  }, [card, axesSubmitted, allAxesPicked, axesSelection, seenIds, onRecordResult]);
+
   useEffect(() => {
     if (finished || !card) return;
     const onKeyDown = (e) => {
@@ -3825,6 +4001,19 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
       if (card.type === 'memo' && e.key === 'Enter') {
         e.preventDefault();
         goNext(false);
+        return;
+      }
+      if (card.type === 'axes') {
+        if (e.key.toLowerCase() === 'h' && !axesSubmitted && card.hint) {
+          e.preventDefault();
+          setShowHint((h) => !h);
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!axesSubmitted && allAxesPicked) handleSubmitAxes();
+          else if (axesSubmitted) goNext(!axesAllRight);
+        }
         return;
       }
       if (e.key.toLowerCase() === 'h' && selectedOpt === null && card.hint) {
@@ -3843,11 +4032,17 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [finished, card, selectedOpt, goNext, handleAnswer]);
+  }, [finished, card, selectedOpt, axesSubmitted, allAxesPicked, axesAllRight, goNext, handleAnswer, handleSubmitAxes]);
 
   const progressPct = finished ? 100 : Math.round((index / queue.length) * 100);
-  const correctIdx = card && card.type !== 'memo' && card.type !== 'ardoise' ? (card.type === 'clickword' ? card.correctIndex : card.answer) : -1;
-  const optionsList = card && card.type !== 'memo' && card.type !== 'ardoise' ? (card.type === 'clickword' ? card.tokens : card.options) : [];
+  const correctIdx =
+    card && card.type !== 'memo' && card.type !== 'ardoise' && card.type !== 'axes'
+      ? card.type === 'clickword' ? card.correctIndex : card.answer
+      : -1;
+  const optionsList =
+    card && card.type !== 'memo' && card.type !== 'ardoise' && card.type !== 'axes'
+      ? card.type === 'clickword' ? card.tokens : card.options
+      : [];
   const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
   return (
@@ -4008,6 +4203,113 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
                 )}
               </div>
             </div>
+          ) : card.type === 'axes' ? (
+            <div className="space-y-4">
+              {card._isRetry && (
+                <div className="text-center text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 py-1.5 px-3 rounded-full w-fit mx-auto">
+                  On revoit tes erreurs pour bien ancrer
+                </div>
+              )}
+
+              <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-8 space-y-5 shadow-xs">
+                <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-2 leading-relaxed">
+                  {card.sentence}
+                </div>
+
+                <p className="text-sm sm:text-base font-semibold text-stone-600 text-center">{card.prompt}</p>
+
+                <div className="space-y-2.5">
+                  {card.axes.map((ax, axIdx) => {
+                    const picked = axesSelection[axIdx];
+                    const cols = ax.options.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
+                    return (
+                      <div key={axIdx} className="space-y-1">
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 px-1">
+                          {ax.label}
+                        </div>
+                        <div className={`grid ${cols} gap-2`}>
+                          {ax.options.map((opt, optIdx) => {
+                            const isSelected = picked === optIdx;
+                            let cls = isSelected
+                              ? 'bg-indigo-600 border-indigo-600 text-white font-semibold shadow-xs'
+                              : 'bg-[#FAF9F6] border-[#E7E5E0] text-[#1C1917] hover:border-indigo-300 hover:bg-indigo-50/40';
+                            if (axesSubmitted) {
+                              if (optIdx === ax.answer) {
+                                cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                              } else if (isSelected) {
+                                cls = 'bg-amber-50 border-amber-400 text-amber-950 line-through';
+                              } else {
+                                cls = 'bg-[#FAF9F6] border-[#E7E5E0] text-stone-400';
+                              }
+                            }
+                            return (
+                              <button
+                                key={optIdx}
+                                type="button"
+                                disabled={axesSubmitted}
+                                onClick={() => setAxesSelection((prev) => ({ ...prev, [axIdx]: optIdx }))}
+                                className={`px-3 py-3 rounded-2xl border text-xs sm:text-sm transition active:scale-[0.98] text-center ${cls}`}
+                              >
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {!axesSubmitted && (
+                  <div className="space-y-3 pt-1">
+                    <button
+                      type="button"
+                      disabled={!allAxesPicked}
+                      onClick={handleSubmitAxes}
+                      className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-35 text-white font-semibold text-sm transition active:scale-[0.98]"
+                    >
+                      Valider mes choix
+                    </button>
+
+                    {card.hint && (
+                      <div className="text-center">
+                        <button
+                          type="button"
+                          onClick={() => setShowHint((h) => !h)}
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 hover:text-indigo-600 transition"
+                        >
+                          <HelpCircle className="w-3.5 h-3.5" />
+                          {showHint ? (
+                            'Masquer l\'indice'
+                          ) : (
+                            <>
+                              Indice & méthode <span className="hidden sm:inline">(H)</span>
+                            </>
+                          )}
+                        </button>
+                        {showHint && (
+                          <div className="mt-3 p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950 text-left">
+                            <strong>Méthode :</strong> {card.hint}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {axesSubmitted && (
+                <FeedbackBlock
+                  isCorrect={axesAllRight}
+                  correctLabel={card.axes.map((a) => a.options[a.answer]).join(' · ')}
+                  explanationRight={card.explanationRight}
+                  explanationWrong={card.explanationWrong}
+                  testTip={card.testTip}
+                  natureId={card.natureId}
+                  onContinue={() => goNext(!axesAllRight)}
+                />
+              )}
+            </div>
           ) : (
             <div className="space-y-4">
               {card._isRetry && (
@@ -4134,9 +4436,18 @@ function StepPlayer({ step, totalSteps, onClose, onComplete, onRecordResult, onC
   );
 }
 
+
 // ============================================================================
-// 9. ONGLET FICHES (ACCORDÉON + MODE MASQUER + PIÈGES CLASSIQUES)
+// 9. ONGLET FICHES (ACCORDÉON + MODE MASQUER + COUPLES D'OPPOSÉS)
 // ============================================================================
+
+const PHRASES_COUPLES_OVERVIEW = [
+  { id: '1', left: 'Affirmative', right: 'Négative' },
+  { id: '2', left: 'Active', right: 'Passive' },
+  { id: '3', left: 'Neutre', right: 'Emphatique' },
+  { id: '4', left: 'Personnelle', right: 'Impersonnelle' },
+  { id: '5', left: 'Non exclamative', right: 'Exclamative' }
+];
 
 function SheetsView({ topic }) {
   const [openId, setOpenId] = useState(null);
@@ -4251,16 +4562,30 @@ function SheetsView({ topic }) {
         </>
       ) : (
         <>
-          <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
-            <div>
-              <strong className="text-[#1C1917]">Un type de phrase</strong> correspond à la fonction ou à l'intention de communication de l'énoncé (ce que fait le locuteur). Toute phrase appartient nécessairement à <strong>l'un des 3 types</strong>.
+          <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-4">
+            <div className="space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <div>
+                <strong className="text-[#1C1917]">1 Type obligatoire</strong> : intention de communication (Déclaratif, Interrogatif ou Impératif).
+              </div>
+              <div>
+                <strong className="text-[#1C1917]">5 Couples de formes</strong> : sur chaque ligne, c'est <strong>soit l'une, soit l'autre</strong> (jamais les deux), puis les 5 choix se cumulent.
+              </div>
             </div>
-            <div>
-              <strong className="text-[#1C1917]">Les formes de phrases</strong> sont des variations de structure syntaxique applicables pour modifier ou nuancer le message sans changer son type fondamental. <strong>Elles peuvent être cumulées.</strong>
+            <div className="space-y-1.5 pt-1">
+              {PHRASES_COUPLES_OVERVIEW.map((c) => (
+                <div
+                  key={c.id}
+                  className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]/80 text-xs font-medium text-[#1C1917]"
+                >
+                  <span className="text-right">{c.left}</span>
+                  <span className="text-indigo-500 font-bold">↔</span>
+                  <span className="text-left">{c.right}</span>
+                </div>
+              ))}
             </div>
           </div>
           {renderGroup('I. Les 3 Types de phrases', 'text-indigo-600', 'type')}
-          {renderGroup('II. Les 9 Formes de phrases (et leur cumul)', 'text-emerald-600', 'forme')}
+          {renderGroup('II. Les 5 Couples de formes (soit l\'une, soit l\'autre)', 'text-emerald-600', 'forme')}
         </>
       )}
 
@@ -4282,7 +4607,7 @@ function SheetsView({ topic }) {
               <div className="text-xs text-stone-500 mt-0.5">
                 {topic === 'natures'
                   ? 'le/la/les, leur, du, des, ce, plusieurs, deux, que, qui, en, être/avoir'
-                  : 'exclamation = forme, impératif + !, extraction/détachement, il impersonnel, passif vs passé composé...'}
+                  : 'couples exclusifs, exclamation = forme, impératif + !, extraction/détachement, il impersonnel, passif vs passé composé...'}
               </div>
             </div>
             {openId === 'pitfalls' ? <ChevronUp className="w-4 h-4 text-stone-400" /> : <ChevronDown className="w-4 h-4 text-stone-400" />}
@@ -4452,6 +4777,16 @@ function ExamIntroView({ evaluations, onStart }) {
   );
 }
 
+
+function isExamAnswerCorrect(item, ans) {
+  if (!item) return false;
+  if (item.type === 'axes') {
+    if (!ans || typeof ans !== 'object') return false;
+    return item.axes.every((ax, idx) => ans[idx] === ax.answer);
+  }
+  return ans === item.answer;
+}
+
 function ExamPlayer({
   mode,
   examTitle,
@@ -4466,12 +4801,14 @@ function ExamPlayer({
 }) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
+  const [draftAxes, setDraftAxes] = useState({});
   const [finished, setFinished] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
     setIndex(0);
     setAnswers({});
+    setDraftAxes({});
     setFinished(false);
     setShowHint(false);
   }, [initialQuestions]);
@@ -4487,24 +4824,24 @@ function ExamPlayer({
       onContextChange({ screen: `Évaluation « ${examTitle} » terminée`, exercise: null });
       return;
     }
+    const isAxes = q.type === 'axes';
     onContextChange({
       screen: `Évaluation « ${examTitle} » (Question ${index + 1}/${initialQuestions.length})`,
       exercise: {
-        type: 'exam',
+        type: isAxes ? 'axes' : 'exam',
         sentence: q.sentence,
         target: q.target || '',
         prompt: getQuestionPrompt(q),
-        options: q.options,
+        options: isAxes ? q.axes.map((a) => a.options.join(' / ')) : q.options,
         userChoice: null,
-        correctAnswer: q.options[q.answer],
+        correctAnswer: isAxes ? q.axes.map((a) => a.options[a.answer]).join(' · ') : q.options[q.answer],
         explanation: q.expRight
       }
     });
   }, [finished, q, index, initialQuestions.length, examTitle, onContextChange, getQuestionPrompt]);
 
-  const handlePick = useCallback(
-    (optIdx) => {
-      const isRight = optIdx === q.answer;
+  const advanceWithAnswer = useCallback(
+    (recordedAns, isRight, chosenStr, correctStr) => {
       onRecordResult(
         q.natureId,
         isRight,
@@ -4512,17 +4849,21 @@ function ExamPlayer({
           ? {
               sentence: q.sentence,
               target: q.target || getQuestionPrompt(q),
-              chosen: q.options[optIdx],
-              correct: q.options[q.answer],
+              chosen: chosenStr,
+              correct: correctStr,
               natureId: q.natureId
             }
           : null
       );
-      const updated = { ...answers, [index]: optIdx };
+      const updated = { ...answers, [index]: recordedAns };
       setAnswers(updated);
+      setDraftAxes({});
       setShowHint(false);
       if (index + 1 >= initialQuestions.length) {
-        const finalScore = initialQuestions.reduce((acc, item, i) => acc + (updated[i] === item.answer ? 1 : 0), 0);
+        const finalScore = initialQuestions.reduce(
+          (acc, item, i) => acc + (isExamAnswerCorrect(item, updated[i]) ? 1 : 0),
+          0
+        );
         setFinished(true);
         onFinish(finalScore);
       } else {
@@ -4532,6 +4873,27 @@ function ExamPlayer({
     [answers, index, initialQuestions, q, onFinish, onRecordResult, getQuestionPrompt]
   );
 
+  const handlePick = useCallback(
+    (optIdx) => {
+      const isRight = optIdx === q.answer;
+      advanceWithAnswer(optIdx, isRight, q.options[optIdx], q.options[q.answer]);
+    },
+    [q, advanceWithAnswer]
+  );
+
+  const allDraftAxesPicked =
+    q?.type === 'axes' &&
+    Array.isArray(q.axes) &&
+    q.axes.every((_, idx) => draftAxes[idx] !== undefined);
+
+  const handleSubmitDraftAxes = useCallback(() => {
+    if (!q || q.type !== 'axes' || !allDraftAxesPicked) return;
+    const isRight = q.axes.every((ax, idx) => draftAxes[idx] === ax.answer);
+    const chosenStr = q.axes.map((ax, idx) => ax.options[draftAxes[idx]]).join(' · ');
+    const correctStr = q.axes.map((ax) => ax.options[ax.answer]).join(' · ');
+    advanceWithAnswer({ ...draftAxes }, isRight, chosenStr, correctStr);
+  }, [q, allDraftAxesPicked, draftAxes, advanceWithAnswer]);
+
   useEffect(() => {
     if (finished || !q) return;
     const onKeyDown = (e) => {
@@ -4539,17 +4901,26 @@ function ExamPlayer({
       if (e.key.toLowerCase() === 'h' && q.hint) {
         e.preventDefault();
         setShowHint((h) => !h);
-      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        return;
+      }
+      if (q.type === 'axes') {
+        if (e.key === 'Enter' && allDraftAxesPicked) {
+          e.preventDefault();
+          handleSubmitDraftAxes();
+        }
+        return;
+      }
+      if (['1', '2', '3', '4'].includes(e.key)) {
         const idx = Number(e.key) - 1;
         if (idx < q.options.length) handlePick(idx);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [finished, q, handlePick]);
+  }, [finished, q, allDraftAxesPicked, handlePick, handleSubmitDraftAxes]);
 
-  const score = initialQuestions.reduce((acc, item, i) => acc + (answers[i] === item.answer ? 1 : 0), 0);
-  const wrongItems = initialQuestions.filter((item, i) => answers[i] !== item.answer);
+  const score = initialQuestions.reduce((acc, item, i) => acc + (isExamAnswerCorrect(item, answers[i]) ? 1 : 0), 0);
+  const wrongItems = initialQuestions.filter((item, i) => !isExamAnswerCorrect(item, answers[i]));
   const progressPct = finished ? 100 : Math.round(((index + 1) / initialQuestions.length) * 100);
 
   return (
@@ -4603,7 +4974,14 @@ function ExamPlayer({
               <div className="space-y-3">
                 <h3 className="text-sm font-bold text-stone-500 px-1">Correction détaillée</h3>
                 {initialQuestions.map((item, i) => {
-                  const isOk = answers[i] === item.answer;
+                  const isOk = isExamAnswerCorrect(item, answers[i]);
+                  const isAxes = item.type === 'axes';
+                  const userLabel = isAxes
+                    ? item.axes.map((ax, axIdx) => ax.options[answers[i]?.[axIdx]] || '—').join(' · ')
+                    : item.options[answers[i]];
+                  const correctLabel = isAxes
+                    ? item.axes.map((ax) => ax.options[ax.answer]).join(' · ')
+                    : item.options[item.answer];
                   return (
                     <div key={i} className="bg-white rounded-3xl border border-[#E7E5E0] p-5 space-y-2.5 text-sm">
                       <div className="flex items-start justify-between gap-3">
@@ -4611,8 +4989,8 @@ function ExamPlayer({
                         {isOk ? <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" /> : <XCircle className="w-5 h-5 text-amber-600 shrink-0" />}
                       </div>
                       {item.prompt && <div className="text-xs text-stone-500">{item.prompt}</div>}
-                      {!isOk && <div className="text-xs text-amber-800">Ta réponse : {item.options[answers[i]]}</div>}
-                      <div className="text-xs font-semibold text-emerald-700">Bonne réponse : {item.options[item.answer]}</div>
+                      {!isOk && <div className="text-xs text-amber-800">Ta réponse : {userLabel}</div>}
+                      <div className="text-xs font-semibold text-emerald-700">Bonne réponse : {correctLabel}</div>
                       <p className="text-xs text-stone-600">{isOk ? item.expRight : `${item.expWrong} ${item.expRight}`}</p>
                       <div className="text-xs text-stone-500">💡 {item.testTip}</div>
                       <InlineSheetDrawer natureId={item.natureId} />
@@ -4622,7 +5000,7 @@ function ExamPlayer({
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-3xl border border-[#E7E5E0] p-7 sm:p-8 space-y-6 shadow-xs">
+            <div className="bg-white rounded-3xl border border-[#E7E5E0] p-6 sm:p-8 space-y-6 shadow-xs">
               {mode === 'general' && (
                 <div className="text-center">
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-500 text-[11px] font-medium">
@@ -4630,24 +5008,72 @@ function ExamPlayer({
                   </span>
                 </div>
               )}
-              <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-4 leading-relaxed">
+              <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-3 leading-relaxed">
                 {renderHighlighted(q.sentence, q.target)}
               </div>
               <p className="text-sm font-semibold text-stone-500 text-center">
                 {getQuestionPrompt(q)}
               </p>
-              <div className="space-y-2.5">
-                {q.options.map((opt, idx) => (
+
+              {q.type === 'axes' ? (
+                <div className="space-y-4">
+                  <div className="space-y-2.5">
+                    {q.axes.map((ax, axIdx) => {
+                      const picked = draftAxes[axIdx];
+                      const cols = ax.options.length === 3 ? 'grid-cols-3' : 'grid-cols-2';
+                      return (
+                        <div key={axIdx} className="space-y-1">
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 px-1">
+                            {ax.label}
+                          </div>
+                          <div className={`grid ${cols} gap-2`}>
+                            {ax.options.map((opt, optIdx) => {
+                              const isSelected = picked === optIdx;
+                              return (
+                                <button
+                                  key={optIdx}
+                                  type="button"
+                                  onClick={() => setDraftAxes((prev) => ({ ...prev, [axIdx]: optIdx }))}
+                                  className={`px-3 py-3 rounded-2xl border text-xs sm:text-sm transition active:scale-[0.98] text-center ${
+                                    isSelected
+                                      ? 'bg-indigo-600 border-indigo-600 text-white font-semibold shadow-xs'
+                                      : 'bg-[#FAF9F6] border-[#E7E5E0] text-[#1C1917] hover:border-indigo-300 hover:bg-indigo-50/40'
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
                   <button
-                    key={idx}
-                    onClick={() => handlePick(idx)}
-                    className="w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border border-[#E7E5E0] hover:border-indigo-400 hover:bg-indigo-50/40 text-sm sm:text-base text-[#1C1917] transition active:scale-[0.99] flex items-center justify-between gap-2"
+                    type="button"
+                    disabled={!allDraftAxesPicked}
+                    onClick={handleSubmitDraftAxes}
+                    className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 disabled:opacity-35 text-white font-semibold text-sm transition active:scale-[0.98]"
                   >
-                    <span>{opt}</span>
-                    <span className="hidden sm:inline text-xs text-stone-400 font-mono">{idx + 1}</span>
+                    Valider mes choix
                   </button>
-                ))}
-              </div>
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {q.options.map((opt, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handlePick(idx)}
+                      className="w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border border-[#E7E5E0] hover:border-indigo-400 hover:bg-indigo-50/40 text-sm sm:text-base text-[#1C1917] transition active:scale-[0.99] flex items-center justify-between gap-2"
+                    >
+                      <span>{opt}</span>
+                      <span className="hidden sm:inline text-xs text-stone-400 font-mono">{idx + 1}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {q.hint && (
                 <div className="pt-1 text-center">
                   <button onClick={() => setShowHint((h) => !h)} className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 hover:text-indigo-600 transition">
@@ -5042,6 +5468,7 @@ EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
     </div>
   );
 }
+
 
 
 
