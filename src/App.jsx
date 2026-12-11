@@ -1283,37 +1283,10 @@ const STEPS_DATA = [
   }
 ];
 
-// ============================================================================
-// 3. BANQUES D'EXAMEN /20 — 10 NATURES (SÉRIE 1 & SÉRIE 2)
-// ============================================================================
 
-const EXAM_BANK_L1 = [
-  { natureId: 'determinant', sentence: 'Le chien joue.', target: 'Le', options: ['Déterminant', 'Pronom', 'Nom', 'Adjectif'], answer: 0, hint: 'Placé devant le nom « chien ».', expRight: '« Le » précède le nom « chien » : c\'est un déterminant (article défini).', expWrong: 'Un mot placé juste devant un nom pour l\'introduire est un déterminant, pas un pronom.', testTip: 'le + NOM = Déterminant.' },
-  { natureId: 'determinant', sentence: 'Un chien joue.', target: 'Un', options: ['Pronom', 'Déterminant', 'Préposition', 'Adverbe'], answer: 1, hint: 'Il accompagne le nom « chien ».', expRight: '« Un » introduit le nom « chien » : c\'est un déterminant (article indéfini).', expWrong: '« Un » est suivi d\'un nom : c\'est un déterminant.', testTip: 'un/une/des + NOM = Déterminant.' },
-  { natureId: 'determinant', sentence: 'Il parle du contrôle.', target: 'du', options: ['Préposition', 'Déterminant', 'Pronom', 'Conjonction de coordination'], answer: 1, hint: '« du » = de + le devant un nom.', expRight: '« du » est un article défini contracté, qui appartient à la classe des déterminants.', expWrong: 'Même s\'il contient « de », « du » est classé dans les articles (donc déterminant).', testTip: 'du, au, aux + NOM = Déterminant.' },
-  { natureId: 'determinant', sentence: 'Donne-moi du sel.', target: 'du', options: ['Déterminant', 'Adverbe', 'Nom', 'Pronom'], answer: 0, hint: 'Il introduit une quantité indénombrable.', expRight: '« du » est un article partitif, donc un déterminant.', expWrong: '« du » introduit le nom « sel » : c\'est un déterminant.', testTip: 'du (= un peu de) + NOM = Déterminant.' },
-  { natureId: 'determinant', sentence: 'Voici ma sœur.', target: 'ma', options: ['Pronom', 'Adjectif', 'Déterminant', 'Nom'], answer: 2, hint: 'Il précède le nom « sœur ».', expRight: '« ma » précède le nom « sœur » : c\'est un déterminant (possessif).', expWrong: 'Un mot devant un nom qui indique l\'appartenance est un déterminant.', testTip: 'mon/ma/mes + NOM = Déterminant.' },
-  { natureId: 'determinant', sentence: 'Cette voiture m\'appartient.', target: 'Cette', options: ['Pronom', 'Déterminant', 'Adjectif', 'Adverbe'], answer: 1, hint: 'Il accompagne le nom « voiture ».', expRight: '« Cette » précède le nom « voiture » : c\'est un déterminant (démonstratif).', expWrong: 'Suivi du nom « voiture », « Cette » est un déterminant.', testTip: 'ce/cet/cette/ces + NOM = Déterminant.' },
-  { natureId: 'nom', sentence: 'Jean fête Noël.', target: 'Jean', options: ['Pronom', 'Adjectif', 'Nom', 'Déterminant'], answer: 2, hint: 'Désigne une personne unique avec une majuscule.', expRight: '« Jean » est un nom (nom propre).', expWrong: 'Un prénom avec majuscule est un nom propre, donc un nom.', testTip: 'Personne unique + majuscule = Nom.' },
-  { natureId: 'nom', sentence: 'J\'ai acheté une table.', target: 'table', options: ['Adjectif', 'Nom', 'Verbe', 'Adverbe'], answer: 1, hint: 'Précédé de l\'article « une ».', expRight: '« table » est un nom (nom commun).', expWrong: 'Précédé du déterminant « une », « table » désigne un objet : c\'est un nom.', testTip: 'Déterminant + objet = Nom.' },
-  { natureId: 'adjectif', sentence: 'Une voiture rouge.', target: 'rouge', options: ['Nom', 'Adverbe', 'Adjectif', 'Déterminant'], answer: 2, hint: 'Caractérise le nom « voiture ».', expRight: '« rouge » caractérise le nom « voiture » : c\'est un adjectif.', expWrong: 'Un mot qui caractérise un nom et s\'accorde avec lui est un adjectif.', testTip: 'On peut dire « très rouge » = Adjectif.' },
-  { natureId: 'adjectif', sentence: 'J\'ai acheté une nouvelle maison.', target: 'nouvelle', options: ['Adjectif', 'Pronom', 'Déterminant', 'Nom'], answer: 0, hint: 'Caractérise le nom « maison ».', expRight: '« nouvelle » caractérise le nom « maison » et s\'accorde avec lui : c\'est un adjectif.', expWrong: 'Un mot qui précise comment est la maison et s\'accorde au féminin est un adjectif.', testTip: 'Caractérise un nom + s\'accorde = Adjectif.' },
-  { natureId: 'pronom', sentence: 'Je le lui ai déjà répété !', target: 'le', options: ['Déterminant', 'Pronom', 'Préposition', 'Adverbe'], answer: 1, hint: 'Placé devant un verbe, il remplace une chose.', expRight: 'Placé devant un verbe, « le » remplace un nom : c\'est un pronom personnel (COD).', expWrong: 'Un déterminant est devant un nom. Ici « le » est devant le verbe : c\'est un pronom.', testTip: 'le + VERBE = Pronom.' },
-  { natureId: 'pronom', sentence: 'Ce crayon est le mien.', target: 'le mien', options: ['Adjectif', 'Déterminant', 'Pronom', 'Nom'], answer: 2, hint: 'Il remplace « mon crayon ».', expRight: '« le mien » remplace « mon crayon » : c\'est un pronom (possessif).', expWrong: 'Avec l\'article « le », « le mien » remplace un nom : c\'est un pronom.', testTip: 'le mien / la mienne = Pronom.' },
-  { natureId: 'pronom', sentence: 'Je préfère celle-ci.', target: 'celle-ci', options: ['Déterminant', 'Pronom', 'Adjectif', 'Adverbe'], answer: 1, hint: 'Il remplace un objet précis.', expRight: '« celle-ci » remplace un nom en particulier : c\'est un pronom.', expWrong: 'Il n\'y a pas de nom après « celle-ci » : il remplace le nom, c\'est un pronom.', testTip: 'celui-ci / celle-ci = Pronom.' },
-  { natureId: 'pronom', sentence: 'L\'homme qui t\'a parlé est mon frère.', target: 'qui', options: ['Conjonction de subordination', 'Pronom', 'Préposition', 'Déterminant'], answer: 1, hint: 'Il reprend le nom « L\'homme » juste avant.', expRight: '« qui » reprend « L\'homme » : c\'est un pronom (relatif).', expWrong: 'Un mot qui reprend un nom juste avant lui est un pronom relatif.', testTip: 'NOM + qui = Pronom.' },
-  { natureId: 'pronom', sentence: 'Qui veut prendre sa douche ?', target: 'Qui', options: ['Déterminant', 'Pronom', 'Adverbe', 'Interjection'], answer: 1, hint: 'Il remplace la personne recherchée dans la question.', expRight: '« Qui » renvoie à une personne inconnue : c\'est un pronom (interrogatif).', expWrong: '« Qui » est sujet du verbe « veut » et remplace une personne : c\'est un pronom.', testTip: 'Qui + verbe (?) = Pronom.' },
-  { natureId: 'pronom', sentence: 'Chacun est concerné par le cours !', target: 'Chacun', options: ['Pronom', 'Déterminant', 'Nom', 'Adverbe'], answer: 0, hint: 'Employé seul devant le verbe.', expRight: '« Chacun » s\'emploie seul devant le verbe : c\'est un pronom (indéfini).', expWrong: 'Sans nom après lui, « Chacun » est un pronom.', testTip: 'Chacun + verbe = Pronom.' },
-  { natureId: 'verbe', sentence: 'J\'ai l\'air malade.', target: 'ai l\'air', options: ['Adjectif', 'Nom', 'Verbe', 'Adverbe'], answer: 2, hint: 'On peut le conjuguer (j\'avais l\'air).', expRight: '« avoir l\'air » est un verbe (d\'état).', expWrong: 'On peut le conjuguer au passé ou au futur : c\'est un verbe.', testTip: 'Remplaçable par « suis » = Verbe.' },
-  { natureId: 'verbe', sentence: 'Cet enfant joue beaucoup.', target: 'joue', options: ['Nom', 'Verbe', 'Adjectif', 'Adverbe'], answer: 1, hint: 'On peut l\'encadrer par « ne ... pas ».', expRight: '« joue » se conjugue et exprime une action : c\'est un verbe.', expWrong: 'On peut dire « ne joue pas » : c\'est un verbe.', testTip: 'ne ... pas = Verbe.' },
-  { natureId: 'verbe', sentence: 'J\'ai acheté une nouvelle maison.', target: 'ai', options: ['Verbe', 'Pronom', 'Préposition', 'Déterminant'], answer: 0, hint: 'C\'est l\'auxiliaire avoir.', expRight: '« ai » est un auxiliaire, qui appartient à la classe des verbes.', expWrong: 'Les auxiliaires être et avoir appartiennent à la nature « Verbe ».', testTip: 'Auxiliaire = Verbe.' },
-  { natureId: 'conj_coord', sentence: 'Veux-tu du riz ou des pâtes ?', target: 'ou', options: ['Préposition', 'Conjonction de coordination', 'Conjonction de subordination', 'Adverbe'], answer: 1, hint: 'Pense à « Mais où est donc Ornicar ? ».', expRight: '« ou » fait partie des 7 conjonctions de coordination.', expWrong: 'Retiens la liste exacte : mais, ou, et, donc, or, ni, car.', testTip: 'mais, ou, et, donc, or, ni, car = Conj. de coordination.' },
-  { natureId: 'adverbe', sentence: 'Il roule vite pour arriver demain.', target: 'vite', options: ['Adjectif', 'Adverbe', 'Préposition', 'Verbe'], answer: 1, hint: 'Invariable, nuance le verbe « roule ».', expRight: '« vite » est invariable et nuance le verbe : c\'est un adverbe.', expWrong: 'Il ne s\'accorde jamais et modifie un verbe : c\'est un adverbe.', testTip: 'Modifie un verbe + invariable = Adverbe.' },
-  { natureId: 'adverbe', sentence: 'Il roule vite pour arriver demain.', target: 'demain', options: ['Nom', 'Préposition', 'Adverbe', 'Conjonction de coordination'], answer: 2, hint: 'Précise le temps sans déterminant.', expRight: '« demain » précise le temps de manière invariable : c\'est un adverbe.', expWrong: 'Sans déterminant, « demain » nuance le verbe : c\'est un adverbe.', testTip: 'hier, aujourd\'hui, demain = Adverbes.' },
-  { natureId: 'preposition', sentence: 'Une planche à repasser.', target: 'à', options: ['Préposition', 'Conjonction de coordination', 'Adverbe', 'Déterminant'], answer: 0, hint: 'Relie « planche » et « repasser ».', expRight: '« à » relie deux mots : c\'est une préposition.', expWrong: '« à » fait partie de « à, dans, par, pour, en, vers, avec, de, sans, sous... ».', testTip: 'à, dans, par, pour... = Préposition.' },
-  { natureId: 'interjection', sentence: 'Mince ! Tu n\'as pas pris le pain.', target: 'Mince', options: ['Adverbe', 'Adjectif', 'Interjection', 'Nom'], answer: 2, hint: 'Exprime une émotion spontanée (!).', expRight: '« Mince » exprime une émotion spontanée : c\'est une interjection.', expWrong: 'Un mot autonome exprimant une émotion (!) est une interjection.', testTip: 'ah, oh, zut, hélas, chut, mince = Interjection.' },
-  { natureId: 'conj_sub', sentence: 'Je pense que tu ne devrais pas faire cela !', target: 'que', options: ['Pronom', 'Conjonction de subordination', 'Préposition', 'Conjonction de coordination'], answer: 1, hint: 'Placé après le verbe « pense ».', expRight: 'Placé après le verbe « pense », « que » introduit une subordonnée : conjonction de subordination.', expWrong: '« que » ne reprend pas un nom ici, il suit le verbe « pense » : conjonction de subordination.', testTip: 'VERBE + que = Conjonction de subordination.' }
-];
+// ============================================================================
+// 3. BANQUES D'ÉVALUATION /20 — 10 NATURES (SUJET 1 & SUJET 2)
+// ============================================================================
 
 const EXAM_BANK_L2 = [
   { natureId: 'determinant', sentence: 'Il parle du contrôle.', target: 'du', options: ['Article partitif', 'Article défini contracté', 'Article indéfini', 'Préposition'], answer: 1, hint: 'Essaie « parler de + le contrôle ».', expRight: '« du » = de + le : article défini contracté.', expWrong: 'On ne peut pas dire « un peu de contrôle ». C\'est la contraction de « de + le ».', testTip: 'de + le = Article défini contracté.' },
@@ -1342,29 +1315,6 @@ const EXAM_BANK_L2 = [
   { natureId: 'pronom', sentence: 'J\'en ai parlé au professeur.', target: 'en', options: ['Préposition', 'Pronom personnel', 'Adverbe', 'Conjonction de subordination'], answer: 1, hint: 'Placé devant le verbe « ai parlé ».', expRight: 'Placé devant un verbe (= de cela), « en » est un pronom personnel.', expWrong: 'Une préposition introduit un nom (« en France »). Devant un verbe, « en » est un pronom personnel.', testTip: 'en + VERBE = Pronom personnel.' }
 ];
 
-const EXAM_BANK_L1_S2 = [
-  { natureId: 'determinant', sentence: 'Ces cahiers sont bien rangés.', target: 'Ces', options: ['Pronom', 'Déterminant', 'Adjectif', 'Adverbe'], answer: 1, hint: 'Placé juste devant le nom « cahiers ».', expRight: '« Ces » accompagne le nom « cahiers » : c\'est un déterminant (démonstratif).', expWrong: 'Devant un nom, « ces » est un déterminant, pas un pronom.', testTip: 'ces + NOM = Déterminant.' },
-  { natureId: 'determinant', sentence: 'Chaque élève prépare son exposé.', target: 'Chaque', options: ['Déterminant', 'Pronom', 'Adverbe', 'Préposition'], answer: 0, hint: 'Il précède le nom « élève ».', expRight: '« Chaque » précède toujours un nom : c\'est un déterminant (indéfini).', expWrong: '« Chaque » ne s\'emploie jamais seul : devant un nom, c\'est un déterminant.', testTip: 'chaque + NOM = Déterminant.' },
-  { natureId: 'determinant', sentence: 'Nous allons au cinéma ce soir.', target: 'au', options: ['Préposition', 'Déterminant', 'Conjonction de coordination', 'Adverbe'], answer: 1, hint: '« au » = à + le devant le nom « cinéma ».', expRight: '« au » est un article défini contracté, classé parmi les déterminants.', expWrong: '« au » contracte « à + le » devant un nom : c\'est un déterminant.', testTip: 'au / aux / du + NOM = Déterminant.' },
-  { natureId: 'nom', sentence: 'La Bretagne attire de nombreux visiteurs.', target: 'Bretagne', options: ['Adjectif', 'Nom', 'Pronom', 'Verbe'], answer: 1, hint: 'Désigne une région unique avec une majuscule.', expRight: '« Bretagne » est un nom (nom propre).', expWrong: 'Un lieu unique avec majuscule est un nom propre, donc un nom.', testTip: 'Lieu unique + majuscule = Nom.' },
-  { natureId: 'nom', sentence: 'Son courage force le respect.', target: 'courage', options: ['Adjectif', 'Verbe', 'Nom', 'Adverbe'], answer: 2, hint: 'Précédé du déterminant possessif « Son ».', expRight: 'Précédé du déterminant « Son », « courage » désigne une qualité/idée : c\'est un nom.', expWrong: 'Un mot précédé d\'un déterminant (« Son ») est le noyau d\'un GN : c\'est un nom.', testTip: 'Déterminant + idée abstraite = Nom.' },
-  { natureId: 'adjectif', sentence: 'Un vent glacial souffle depuis l\'aube.', target: 'glacial', options: ['Nom', 'Adverbe', 'Adjectif', 'Verbe'], answer: 2, hint: 'Caractérise le nom « vent » et s\'accorde au féminin (« glaciale »).', expRight: '« glacial » caractérise le nom « vent » et varie en genre et en nombre : c\'est un adjectif.', expWrong: 'Il s\'accorde avec le nom « vent » (une brise glaciale) : c\'est un adjectif.', testTip: 'S\'accorde avec un nom = Adjectif.' },
-  { natureId: 'adjectif', sentence: 'Les exercices paraissent simples aujourd\'hui.', target: 'simples', options: ['Adverbe', 'Adjectif', 'Nom', 'Déterminant'], answer: 1, hint: 'S\'accorde au pluriel avec « Les exercices ».', expRight: '« simples » caractérise le sujet « Les exercices » après le verbe d\'état « paraissent » : c\'est un adjectif.', expWrong: 'Un adverbe serait invariable (jamais de -s). « simples » s\'accorde : c\'est un adjectif.', testTip: 'Verbe d\'état + mot accordé = Adjectif.' },
-  { natureId: 'pronom', sentence: 'Elle nous racontera son voyage demain.', target: 'nous', options: ['Déterminant', 'Pronom', 'Préposition', 'Conjonction de coordination'], answer: 1, hint: 'Renvoie à des personnes devant le verbe « racontera ».', expRight: '« nous » désigne des personnes devant le verbe : c\'est un pronom (personnel).', expWrong: 'Placé devant un verbe pour désigner des personnes, « nous » est un pronom.', testTip: 'je, tu, il, nous, vous, ils = Pronoms.' },
-  { natureId: 'pronom', sentence: 'J\'ai oublié mes clés, prête-moi les tiennes.', target: 'les tiennes', options: ['Déterminant', 'Adjectif', 'Pronom', 'Nom'], answer: 2, hint: 'Remplace « tes clés ».', expRight: '« les tiennes » remplace le groupe nominal « tes clés » : c\'est un pronom (possessif).', expWrong: 'Il n\'y a pas de nom derrière « les tiennes » : il remplace un nom, donc c\'est un pronom.', testTip: 'le mien / les tiennes = Pronom.' },
-  { natureId: 'pronom', sentence: 'C\'est le roman dont je t\'ai parlé.', target: 'dont', options: ['Préposition', 'Conjonction de subordination', 'Pronom', 'Adverbe'], answer: 2, hint: 'Reprend le nom « roman » juste avant lui.', expRight: '« dont » reprend l\'antécédent « roman » : c\'est un pronom (relatif).', expWrong: '« qui, que, dont, où » après un nom antécédent sont des pronoms relatifs.', testTip: 'NOM + dont = Pronom.' },
-  { natureId: 'pronom', sentence: 'Personne n\'a encore ouvert cette lettre.', target: 'Personne', options: ['Nom', 'Pronom', 'Adverbe', 'Déterminant'], answer: 1, hint: 'Sans déterminant devant lui, sujet du verbe « a ouvert ».', expRight: 'Sans déterminant, « Personne » renvoie à un être non précisé : c\'est un pronom (indéfini).', expWrong: 'Un nom commun aurait un déterminant (« une personne »). Employé seul, « Personne » est un pronom.', testTip: 'Personne / Rien sans déterminant = Pronom.' },
-  { natureId: 'verbe', sentence: 'Les feuilles deviennent dorées en automne.', target: 'deviennent', options: ['Adjectif', 'Verbe', 'Nom', 'Adverbe'], answer: 1, hint: 'Se conjugue (devenaient, deviendront).', expRight: '« deviennent » se conjugue et exprime un état : c\'est un verbe (d\'état).', expWrong: 'On peut le conjuguer à un autre temps (« devenaient ») : c\'est un verbe.', testTip: 'Se conjugue = Verbe.' },
-  { natureId: 'verbe', sentence: 'Nous sommes partis dès le lever du jour.', target: 'sommes', options: ['Verbe', 'Pronom', 'Déterminant', 'Préposition'], answer: 0, hint: 'C\'est l\'auxiliaire être conjugué.', expRight: '« sommes » est l\'auxiliaire être : il appartient à la nature « Verbe ».', expWrong: 'Les auxiliaires être et avoir font partie de la classe des verbes.', testTip: 'Auxiliaire = Verbe.' },
-  { natureId: 'conj_coord', sentence: 'Il a révisé sérieusement, donc il réussira.', target: 'donc', options: ['Adverbe', 'Conjonction de coordination', 'Conjonction de subordination', 'Préposition'], answer: 1, hint: 'Pense à « Mais où est donc Ornicar ? ».', expRight: '« donc » fait partie des 7 conjonctions de coordination.', expWrong: 'Liste à connaître : mais, ou, et, donc, or, ni, car.', testTip: 'mais, ou, et, donc, or, ni, car = Conj. de coordination.' },
-  { natureId: 'conj_coord', sentence: 'Il voulait sortir, mais la pluie redoublait.', target: 'mais', options: ['Conjonction de subordination', 'Préposition', 'Conjonction de coordination', 'Adverbe'], answer: 2, hint: 'Le tout premier mot de « Mais où est donc Ornicar ? ».', expRight: '« mais » coordonne deux propositions : c\'est une conjonction de coordination.', expWrong: '« mais » appartient aux 7 conjonctions de coordination.', testTip: 'mais = Conj. de coordination.' },
-  { natureId: 'adverbe', sentence: 'Elle répond toujours avec beaucoup de calme.', target: 'toujours', options: ['Adverbe', 'Adjectif', 'Préposition', 'Nom'], answer: 0, hint: 'Invariable, précise la fréquence du verbe « répond ».', expRight: '« toujours » est invariable et nuance le verbe : c\'est un adverbe.', expWrong: 'Il ne s\'accorde jamais et modifie le verbe : c\'est un adverbe.', testTip: 'toujours, jamais, souvent, vite = Adverbes.' },
-  { natureId: 'preposition', sentence: 'Le chat dort sous la table en bois.', target: 'sous', options: ['Adverbe', 'Préposition', 'Conjonction de coordination', 'Déterminant'], answer: 1, hint: 'Introduit le groupe nominal « la table ».', expRight: '« sous » relie le verbe au complément « la table » : c\'est une préposition.', expWrong: '« sous » introduit un complément (liste : à, dans, par, pour, en, vers, avec, de, sans, sous...).', testTip: 'sous + GN = Préposition.' },
-  { natureId: 'preposition', sentence: 'Nous marchons vers la plage malgré le vent.', target: 'vers', options: ['Nom', 'Verbe', 'Préposition', 'Conjonction de subordination'], answer: 2, hint: 'Introduit le lieu « la plage ».', expRight: '« vers » fait partie de la liste des prépositions et introduit « la plage ».', expWrong: '« vers » relie « marchons » à « la plage » : c\'est une préposition.', testTip: 'Adam part pour Anvers (en, vers) = Préposition.' },
-  { natureId: 'interjection', sentence: 'Chut ! Le spectacle va commencer.', target: 'Chut', options: ['Adverbe', 'Interjection', 'Nom', 'Verbe'], answer: 1, hint: 'Ordre bref autonome suivi d\'un point d\'exclamation.', expRight: '« Chut ! » fonctionne de façon autonome pour demander le silence : c\'est une interjection.', expWrong: 'Un mot invariable autonome suivi d\'un (!) exprimant une émotion ou un ordre bref est une interjection.', testTip: 'ah, oh, chut, zut, hélas, mince = Interjection.' },
-  { natureId: 'conj_sub', sentence: 'Puisque tu insistes, je viens avec toi.', target: 'Puisque', options: ['Conjonction de coordination', 'Préposition', 'Conjonction de subordination', 'Adverbe'], answer: 2, hint: 'Introduit la proposition subordonnée de cause « tu insistes ».', expRight: '« Puisque » relie une subordonnée (sujet + verbe) à la principale : conjonction de subordination.', expWrong: 'Il n\'est pas dans « mais, ou, et, donc, or, ni, car » et introduit un sujet + verbe : conjonction de subordination.', testTip: 'que, comme, lorsque, puisque, quand, quoique, si = Conj. de subordination.' }
-];
-
 const EXAM_BANK_L2_S2 = [
   { natureId: 'determinant', sentence: 'Elle a bu de l\'eau fraîche après sa course.', target: 'de l\'', options: ['Article défini contracté', 'Article partitif', 'Article indéfini', 'Préposition'], answer: 1, hint: 'Peut-on compter l\'eau ? Essaie « un peu d\'eau ».', expRight: 'L\'eau est indénombrable (« un peu d\'eau ») : article partitif.', expWrong: 'On ne dit pas « boire de + l\'eau » au sens d\'une contraction : c\'est une quantité non comptable → article partitif.', testTip: 'du / de la / de l\' (= un peu de) = Article partitif.' },
   { natureId: 'determinant', sentence: 'Il revient du stade à vélo.', target: 'du', options: ['Article partitif', 'Article défini contracté', 'Article indéfini', 'Pronom personnel'], answer: 1, hint: 'On dit « revenir de + le stade ».', expRight: '« du » contracte « de + le » devant « stade » : article défini contracté.', expWrong: 'On ne peut pas dire « revenir un peu de stade » : c\'est la contraction de + le = article défini contracté.', testTip: 'de + le = Article défini contracté.' },
@@ -1387,7 +1337,6 @@ const EXAM_BANK_L2_S2 = [
   { natureId: 'verbe', sentence: '... révise attentivement sa leçon...', target: 'révise attentivement sa leçon', options: ['Groupe nominal (GN)', 'Groupe adjectival (GAdj)', 'Groupe verbal (GV)', 'Groupe prépositionnel (GP)'], answer: 2, hint: 'Quel est le mot noyau indispensable ?', expRight: 'Organisé autour du verbe conjugué « révise » : groupe verbal (GV).', expWrong: 'Le mot central de ce groupe est le verbe « révise » : c\'est un groupe verbal.', testTip: 'Noyau = verbe = GV.' },
   { natureId: 'adjectif', sentence: '... fier de sa réussite...', target: 'fier de sa réussite', options: ['Groupe nominal (GN)', 'Groupe adjectival (GAdj)', 'Groupe verbal (GV)', 'Groupe prépositionnel (GP)'], answer: 1, hint: 'Quel est le mot noyau en tête du groupe ?', expRight: 'Organisé autour de l\'adjectif noyau « fier » : groupe adjectival (GAdj).', expWrong: 'Le noyau est l\'adjectif « fier » (complété par « de sa réussite ») : c\'est un groupe adjectival.', testTip: 'Noyau = adjectif = GAdj.' }
 ];
-
 
 // ============================================================================
 // 4. RÉFÉRENTIEL, PARCOURS & EXAMENS : LES TYPES ET FORMES DE PHRASES
@@ -2207,33 +2156,6 @@ const PHRASES_STEPS_DATA = [
   }
 ];
 
-const PHRASES_EXAM_BANK_L1 = [
-  { natureId: 'type_declaratif', sentence: 'Il mange des haricots.', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Déclaratif (ou assertif)', 'Interrogatif', 'Impératif (ou injonctif)', 'Exclamatif'], answer: 0, hint: 'Elle affirme un fait présenté comme vrai.', expRight: 'Elle affirme quelque chose comme vrai : type déclaratif (ou assertif).', expWrong: 'Elle ne pose pas de question et ne donne pas d\'ordre : c\'est le type déclaratif.', testTip: 'Affirmer un fait = Type déclaratif (assertif).' },
-  { natureId: 'type_interrogatif', sentence: 'Mange-t-il des haricots ?', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Déclaratif (ou assertif)', 'Interrogatif', 'Impératif (ou injonctif)', 'Exclamatif'], answer: 1, hint: 'Elle demande une information.', expRight: 'Elle sert à poser une question : type interrogatif.', expWrong: 'Le point d\'interrogation et l\'inversion sujet-verbe indiquent une question : type interrogatif.', testTip: 'Poser une question (?) = Type interrogatif.' },
-  { natureId: 'type_imperatif', sentence: 'Mange les haricots !', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Exclamatif', 'Déclaratif', 'Impératif (ou injonctif)', 'Interrogatif'], answer: 2, hint: 'Elle donne un ordre (le « ! » indique la forme, pas le type).', expRight: 'Elle donne un ordre : type impératif (ou injonctif).', expWrong: 'L\'exclamation est une FORME, pas un type ! L\'acte ici est un ordre → type impératif.', testTip: 'Donner un ordre = Type impératif (injonctif).' },
-  { natureId: 'forme_exclamative', sentence: 'Il mange des haricots !', prompt: 'Dans la terminologie moderne, l\'exclamation dans cette phrase est...', options: ['Un type de phrase', 'Une forme de phrase', 'Un groupe syntaxique', 'Une nature de mot'], answer: 1, hint: 'Il n\'existe que 3 types de phrases.', expRight: 'L\'exclamation est une nuance qui s\'ajoute à un des 3 types : c\'est une forme de phrase.', expWrong: 'L\'exclamation n\'est pas un acte de communication spécifique : elle est classée parmi les formes de phrases.', testTip: 'Exclamative = FORME, jamais TYPE.' },
-  { natureId: 'type_declaratif', sentence: 'Il mange des haricots !', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type exclamatif', 'Type déclaratif (assertif)', 'Type impératif', 'Type interrogatif'], answer: 1, hint: 'Retire mentalement le « ! » pour voir l\'intention fondamentale.', expRight: 'Elle affirme un fait avec une nuance exclamative : son type reste déclaratif (assertif).', expWrong: 'Le « type exclamatif » n\'existe pas dans la fiche : elle affirme un fait → type déclaratif.', testTip: 'Toute phrase appartient à 1 des 3 types : déclaratif, interrogatif ou impératif.' },
-  { natureId: 'forme_aff_neg', sentence: 'Il ne mange pas des haricots.', prompt: 'Quelle forme est mise en évidence ici ?', options: ['Forme affirmative', 'Forme négative', 'Forme passive', 'Forme impersonnelle'], answer: 1, hint: 'Observe la locution « ne ... pas ».', expRight: 'La négation « ne ... pas » nuance le procès négativement : forme négative.', expWrong: 'La présence de « ne ... pas » oppose cette phrase à la forme affirmative → forme négative.', testTip: 'ne... pas = Forme négative.' },
-  { natureId: 'forme_aff_neg', sentence: 'Il mange des haricots.', prompt: 'À quelle forme s\'oppose directement la forme négative ?', options: ['Forme affirmative', 'Forme active', 'Forme neutre', 'Forme personnelle'], answer: 0, hint: 'Affirmer un fait vs le nier.', expRight: 'La forme affirmative s\'oppose directement à la forme négative.', expWrong: 'Active s\'oppose à passive, neutre à emphatique, personnelle à impersonnelle. L\'opposé de négative est affirmative.', testTip: 'Affirmative ↔ Négative.' },
-  { natureId: 'forme_act_pass', sentence: 'Des haricots ont été mangés par lui.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Active', 'Passive', 'Impersonnelle', 'Emphatique'], answer: 1, hint: 'Le sujet « Des haricots » subit l\'action.', expRight: 'Le sujet « Des haricots » subit l\'action (« ont été mangés par lui ») : forme passive.', expWrong: 'Les haricots subissent l\'action au lieu de l\'accomplir : c\'est la forme passive.', testTip: 'Sujet qui subit + être + participe passé (+ par) = Forme passive.' },
-  { natureId: 'forme_act_pass', sentence: 'Le jardinier arrose les fleurs.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Active', 'Passive', 'Emphatique', 'Impersonnelle'], answer: 0, hint: 'Le sujet « Le jardinier » accomplit l\'action.', expRight: 'Le sujet accomplit l\'action d\'arroser : forme active.', expWrong: 'Le sujet fait l\'action (il ne la subit pas) : c\'est la forme active.', testTip: 'Sujet agent = Forme active.' },
-  { natureId: 'forme_neutre_emph', sentence: 'C\'est toi qui dois parler le premier.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Neutre', 'Emphatique', 'Passive', 'Impersonnelle'], answer: 1, hint: 'Le constituant « toi » est mis en relief par « C\'est... qui ».', expRight: '« C\'est toi qui... » met en relief un constituant : forme emphatique (par extraction).', expWrong: 'La phrase insiste volontairement sur « toi » grâce à « C\'est... qui » : c\'est la forme emphatique.', testTip: 'Mise en relief (« C\'est... qui ») = Forme emphatique.' },
-  { natureId: 'forme_neutre_emph', sentence: 'Tes amis, je suis certain qu\'ils comprendront ta décision.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Neutre', 'Emphatique', 'Passive', 'Impersonnelle'], answer: 1, hint: '« Tes amis » est détaché en tête de phrase puis repris par « ils ».', expRight: 'Le groupe « Tes amis » est mis en relief par détachement : forme emphatique.', expWrong: 'Le déplacement en tête avec virgule et reprise par « ils » crée une mise en relief : forme emphatique.', testTip: 'Groupe détaché + pronom de reprise = Forme emphatique.' },
-  { natureId: 'forme_neutre_emph', sentence: 'Ton travail, c\'est ce qui doit être ta priorité.', prompt: 'Cette phrase est à la forme emphatique car elle...', options: ['Met en relief un constituant', 'Contient un verbe à la voix passive', 'Utilise un « il » impersonnel', 'Exprime une négation'], answer: 0, hint: 'Elle insiste sur « Ton travail ».', expRight: 'La forme emphatique permet d\'insister sur un constituant en le mettant en relief (ici par combinaison).', expWrong: 'Il n\'y a ni passif, ni négation, ni tour impersonnel : elle met en relief « Ton travail » → forme emphatique.', testTip: 'Insister sur un constituant = Forme emphatique.' },
-  { natureId: 'forme_neutre_emph', sentence: 'Tu dois parler le premier.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Neutre', 'Emphatique', 'Passive', 'Impersonnelle'], answer: 0, hint: 'Aucun élément n\'est détaché ni extrait.', expRight: 'Elle présente l\'information de manière objective sans mise en relief : forme neutre.', expWrong: 'Contrairement à « C\'est toi qui dois parler le premier », aucun élément n\'est mis en relief ici : forme neutre.', testTip: 'Sans mise en relief = Forme neutre.' },
-  { natureId: 'forme_pers_impers', sentence: 'Il soufflait un vent de panique.', prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...', options: ['Personnelle', 'Impersonnelle', 'Passive', 'Emphatique'], answer: 1, hint: '« Il » ne renvoie à personne et la phrase équivaut à « Un vent de panique soufflait ».', expRight: 'Le verbe principal est à la voix impersonnelle et équivaut à « Un vent de panique soufflait » : forme impersonnelle.', expWrong: '« Il » ne désigne pas une personne ici : c\'est un « il » impersonnel → forme impersonnelle.', testTip: '« Il » impersonnel + équivalence = Forme impersonnelle.' },
-  { natureId: 'forme_pers_impers', sentence: 'Un vent de panique soufflait.', prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...', options: ['Personnelle', 'Impersonnelle', 'Passive', 'Négative'], answer: 0, hint: 'Le verbe s\'accorde avec le sujet exprimé « Un vent de panique ».', expRight: 'Le verbe conjugué s\'accorde avec un sujet exprimé (pas de « il » impersonnel) : forme personnelle.', expWrong: 'Sans « il » impersonnel, avec un sujet réel exprimé en tête, la phrase est de forme personnelle.', testTip: 'Sujet exprimé qui s\'accorde = Forme personnelle.' },
-  { natureId: 'type_declaratif', sentence: 'Les formes de phrases peuvent être cumulées.', prompt: 'Quel est le synonyme du type DÉCLARATIF ?', options: ['Assertif', 'Injonctif', 'Actif', 'Neutre'], answer: 0, hint: 'Mot proche de « assertion ».', expRight: 'Dans la fiche, le type déclaratif est aussi appelé type assertif.', expWrong: '« Injonctif » est le synonyme d\'impératif ; « actif » et « neutre » sont des formes. Déclaratif = Assertif.', testTip: 'Déclaratif = Assertif.' },
-  { natureId: 'type_imperatif', sentence: 'Range tes affaires avant de sortir.', prompt: 'Quel est le synonyme du type IMPÉRATIF ?', options: ['Assertif', 'Injonctif', 'Emphatique', 'Impersonnel'], answer: 1, hint: 'Mot proche de « injonction » (ordre).', expRight: 'Dans la fiche, le type impératif est aussi appelé type injonctif.', expWrong: '« Assertif » correspond à déclaratif. L\'autre nom du type impératif est injonctif.', testTip: 'Impératif = Injonctif.' },
-  { natureId: 'forme_aff_neg', sentence: 'Elle n\'a rien oublié.', prompt: 'Sur l\'axe affirmative / négative, cette phrase est de forme...', options: ['Affirmative', 'Négative', 'Passive', 'Impersonnelle'], answer: 1, hint: 'Repère « n\' ... rien ».', expRight: '« n\' ... rien » exprime une négation : forme négative.', expWrong: 'Même sans « pas », « n\' ... rien » met la phrase à la forme négative.', testTip: 'ne... rien / jamais / plus / personne = Forme négative.' },
-  { natureId: 'forme_exclamative', sentence: 'Comme cette leçon est claire !', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type exclamatif', 'Type déclaratif (assertif)', 'Type impératif', 'Type interrogatif'], answer: 1, hint: 'Elle constate que la leçon est claire, avec une nuance exclamative.', expRight: 'Elle constate un fait (type déclaratif) nuancé par la forme exclamative (« Comme... ! »).', expWrong: 'L\'exclamation est une forme, jamais un type ! Elle constate un fait → type déclaratif.', testTip: 'Comme / Que / Quel + ! = Type déclaratif + forme exclamative.' },
-  { natureId: 'forme_cumul', sentence: 'Toute phrase appartient nécessairement à...', prompt: 'Complète cette règle fondamentale de ta fiche :', options: ['L\'un des 3 types de phrases', 'L\'un des 4 types (avec l\'exclamatif)', 'Une seule forme de phrase maximum', 'Aucune forme si elle est déclarative'], answer: 0, hint: 'Une phrase a toujours 1 type obligatoire, et peut cumuler plusieurs formes.', expRight: 'Toute phrase appartient obligatoirement à 1 des 3 types : déclaratif, interrogatif ou impératif.', expWrong: 'Il n\'y a que 3 types (l\'exclamation est une forme), et une phrase cumule toujours plusieurs formes.', testTip: '1 type obligatoire (parmi 3) + plusieurs formes cumulées.' },
-  { natureId: 'type_interrogatif', sentence: 'Pourquoi n\'es-tu pas venu hier ?', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type déclaratif', 'Type interrogatif', 'Type impératif', 'Type négatif'], answer: 1, hint: '« Négatif » est une forme, pas un type ! Quel est l\'acte de parole ici ?', expRight: 'Elle pose une question : type interrogatif (avec la forme négative « n\'... pas »).', expWrong: '« Négatif » est une forme de phrase. L\'acte réalisé est une question → type interrogatif.', testTip: 'Question (?) = Type interrogatif.' },
-  { natureId: 'type_imperatif', sentence: 'Ne courez pas dans le couloir.', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type déclaratif', 'Type interrogatif', 'Type impératif (injonctif)', 'Type négatif'], answer: 2, hint: 'Même avec un point simple (.), le verbe « courez » donne une consigne/interdiction.', expRight: 'Le verbe est à l\'impératif pour donner une interdiction : type impératif (injonctif) + forme négative.', expWrong: 'Le point simple ne rend pas la phrase déclarative : le verbe « courez » sans sujet donne un ordre → type impératif.', testTip: 'Verbe à l\'impératif = Type impératif (même avec un point simple).' },
-  { natureId: 'forme_act_pass', sentence: 'Les élèves ont été félicités par la directrice.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Active', 'Passive', 'Impersonnelle', 'Négative'], answer: 1, hint: 'Les élèves font-ils ou subissent-ils l\'action de féliciter ?', expRight: 'Le sujet « Les élèves » subit l\'action (« ont été félicités par... ») : forme passive.', expWrong: 'C\'est la directrice qui félicite, les élèves subissent l\'action : forme passive.', testTip: 'être + participe passé + par = Forme passive.' },
-  { natureId: 'forme_pers_impers', sentence: 'Il reste encore trois exercices.', prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...', options: ['Personnelle', 'Impersonnelle', 'Passive', 'Emphatique'], answer: 1, hint: 'Peux-tu dire « Trois exercices restent encore » ?', expRight: '« Il » est impersonnel ET la phrase équivaut à « Trois exercices restent encore » : forme impersonnelle.', expWrong: '« Il » ne renvoie à personne ici et on peut reformuler en « Trois exercices restent encore » : forme impersonnelle.', testTip: 'Test d\'équivalence réussi = Forme impersonnelle.' }
-];
-
 const PHRASES_EXAM_BANK_L2 = [
   { natureId: 'forme_neutre_emph', sentence: 'C\'est toi qui dois parler le premier.', prompt: 'Quel procédé précis crée ici la forme emphatique ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'La forme neutre'], answer: 0, hint: 'Repère l\'encadrement « C\'est ... qui ».', expRight: 'L\'encadrement par « C\'est ... qui » met en relief « toi » : c\'est l\'extraction.', expWrong: 'Il n\'y a pas de groupe isolé par une virgule : « C\'est... qui » est une extraction.', testTip: 'C\'est ... qui / que = Extraction.' },
   { natureId: 'forme_neutre_emph', sentence: 'Tes amis, je suis certain qu\'ils comprendront ta décision.', prompt: 'Quel procédé précis crée ici la forme emphatique ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'La voix passive'], answer: 1, hint: 'Un groupe est isolé par une virgule et repris par un pronom (« ils »).', expRight: 'Le groupe « Tes amis » est détaché en tête par une virgule et repris par « ils » : c\'est le détachement.', expWrong: 'Il n\'y a pas de présentatif « c\'est... qui/que » ici : c\'est uniquement un détachement.', testTip: 'Virgule + reprise pronominale = Détachement.' },
@@ -2261,30 +2183,6 @@ const PHRASES_EXAM_BANK_L2 = [
   { natureId: 'forme_cumul', sentence: 'Mange-t-il vraiment tous ses haricots !', prompt: 'Quels sont le TYPE et les FORMES de cette phrase ?', options: ['Type interrogatif + formes affirmative, active, neutre, personnelle et exclamative', 'Type exclamatif + formes interrogative et active', 'Type déclaratif + formes affirmative et exclamative', 'Type impératif + formes affirmative et exclamative'], answer: 0, hint: 'L\'inversion « Mange-t-il » marque le type interrogatif, et le « ! » ajoute la forme exclamative.', expRight: 'L\'inversion sujet-verbe (« Mange-t-il ») indique le type interrogatif ; le « ! » ajoute la forme exclamative (avec affirmative, active, neutre, personnelle).', expWrong: 'Il n\'y a pas de « type exclamatif » : l\'inversion marque le type interrogatif, nuancé par la forme exclamative.', testTip: 'Inversion sujet-verbe = Interrogatif · « ! » = Forme exclamative.' }
 ];
 
-
-const PHRASES_EXAM_BANK_L1_S2 = [
-  { natureId: 'type_declaratif', sentence: 'Le train entre lentement en gare.', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Déclaratif (ou assertif)', 'Interrogatif', 'Impératif (ou injonctif)', 'Exclamatif'], answer: 0, hint: 'Elle énonce un fait présenté comme vrai.', expRight: 'Elle affirme un fait sans question ni ordre : type déclaratif (ou assertif).', expWrong: 'Il n\'y a ni question ni ordre : c\'est le type déclaratif.', testTip: 'Affirmer un fait = Type déclaratif.' },
-  { natureId: 'type_interrogatif', sentence: 'Est-ce que tu as compris cet exercice ?', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Déclaratif', 'Interrogatif', 'Impératif', 'Exclamatif'], answer: 1, hint: 'Repère « Est-ce que » et le « ? ».', expRight: 'Elle pose une question directe : type interrogatif.', expWrong: 'La locution « Est-ce que » et le point d\'interrogation marquent le type interrogatif.', testTip: 'Question directe (?) = Type interrogatif.' },
-  { natureId: 'type_imperatif', sentence: 'Relis attentivement ta copie !', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Exclamatif', 'Déclaratif', 'Impératif (ou injonctif)', 'Interrogatif'], answer: 2, hint: 'Le verbe « Relis » donne un conseil/ordre ; le « ! » indique la forme.', expRight: 'Elle donne un ordre/conseil : type impératif (ou injonctif) + forme exclamative.', expWrong: 'L\'exclamation est une forme, jamais un type ! L\'acte réalisé est une injonction → type impératif.', testTip: 'Ordre / conseil = Type impératif.' },
-  { natureId: 'forme_exclamative', sentence: 'Quelle magnifique victoire !', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type exclamatif', 'Type déclaratif (assertif)', 'Type interrogatif', 'Type impératif'], answer: 1, hint: 'Rappel : il n\'existe que 3 types de phrases.', expRight: 'Elle exprime un constat avec intensité : type déclaratif + forme exclamative.', expWrong: 'L\'exclamation est une FORME, pas un type : cette phrase constate un fait → type déclaratif.', testTip: '3 types seulement : déclaratif, interrogatif, impératif.' },
-  { natureId: 'forme_aff_neg', sentence: 'Il ne lit plus de bandes dessinées.', prompt: 'Sur l\'axe affirmative / négative, quelle est la forme de cette phrase ?', options: ['Forme affirmative', 'Forme négative', 'Forme passive', 'Forme neutre'], answer: 1, hint: 'Repère « ne ... plus ».', expRight: '« ne ... plus » nuance le procès négativement : forme négative.', expWrong: '« ne ... plus » marque la négation : forme négative.', testTip: 'ne... plus = Forme négative.' },
-  { natureId: 'forme_aff_neg', sentence: 'Nous avons terminé la leçon à temps.', prompt: 'Sur l\'axe affirmative / négative, cette phrase est de forme...', options: ['Affirmative', 'Négative', 'Passive', 'Impersonnelle'], answer: 0, hint: 'Elle exprime un fait sans aucune négation.', expRight: 'Elle affirme un fait sans négation : forme affirmative.', expWrong: 'Il n\'y a aucune marque de négation : c\'est la forme affirmative.', testTip: 'Sans négation = Forme affirmative.' },
-  { natureId: 'forme_act_pass', sentence: 'La lettre a été distribuée par le facteur.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Active', 'Passive', 'Impersonnelle', 'Emphatique'], answer: 1, hint: 'Le sujet « La lettre » subit l\'action.', expRight: 'Le sujet « La lettre » subit l\'action (« a été distribuée par ») : forme passive.', expWrong: 'C\'est le facteur qui fait l\'action, la lettre la subit : forme passive.', testTip: 'être + PP + par = Forme passive.' },
-  { natureId: 'forme_act_pass', sentence: 'Le facteur distribue le courrier chaque matin.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Active', 'Passive', 'Neutre', 'Impersonnelle'], answer: 0, hint: 'Le sujet « Le facteur » accomplit l\'action.', expRight: 'Le sujet « Le facteur » fait l\'action : forme active.', expWrong: 'Le sujet accomplit l\'action (il ne la subit pas) : forme active.', testTip: 'Sujet qui fait l\'action = Forme active.' },
-  { natureId: 'forme_neutre_emph', sentence: 'C\'est ce film que j\'ai préféré.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Neutre', 'Emphatique', 'Passive', 'Impersonnelle'], answer: 1, hint: 'Repère la mise en relief « C\'est ... que ».', expRight: '« C\'est ... que » met en relief « ce film » : forme emphatique (extraction).', expWrong: 'L\'encadrement « C\'est ... que » insiste sur un constituant : forme emphatique.', testTip: 'C\'est ... qui/que = Forme emphatique.' },
-  { natureId: 'forme_neutre_emph', sentence: 'Ce film, je l\'ai vu trois fois.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Neutre', 'Emphatique', 'Passive', 'Impersonnelle'], answer: 1, hint: '« Ce film » est détaché en tête et repris par « l\' ».', expRight: 'Détachement en tête + reprise par le pronom « l\' » : forme emphatique.', expWrong: 'Le déplacement en tête avec virgule et reprise pronominale marque la forme emphatique.', testTip: 'Virgule + pronom de reprise = Forme emphatique.' },
-  { natureId: 'forme_neutre_emph', sentence: 'J\'ai vu ce film trois fois.', prompt: 'Sur l\'axe neutre / emphatique, cette phrase est de forme...', options: ['Neutre', 'Emphatique', 'Passive', 'Impersonnelle'], answer: 0, hint: 'Aucun constituant n\'est extrait ni détaché.', expRight: 'Information présentée objectivement sans mise en relief : forme neutre.', expWrong: 'Il n\'y a ni extraction ni détachement ici : forme neutre.', testTip: 'Sans mise en relief = Forme neutre.' },
-  { natureId: 'forme_pers_impers', sentence: 'Il tombe de gros flocons sur la cour.', prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...', options: ['Personnelle', 'Impersonnelle', 'Passive', 'Emphatique'], answer: 1, hint: '« Il » ne désigne personne ET on peut dire « De gros flocons tombent sur la cour ».', expRight: '« Il » impersonnel + équivalence « De gros flocons tombent » : forme impersonnelle.', expWrong: '« Il » ne renvoie à personne et équivaut à une phrase non impersonnelle : forme impersonnelle.', testTip: '« Il » impersonnel + équivalence = Forme impersonnelle.' },
-  { natureId: 'forme_pers_impers', sentence: 'De gros flocons tombent sur la cour.', prompt: 'Sur l\'axe personnelle / impersonnelle, cette phrase est de forme...', options: ['Personnelle', 'Impersonnelle', 'Passive', 'Négative'], answer: 0, hint: 'Le verbe s\'accorde avec le sujet exprimé « De gros flocons ».', expRight: 'Sujet réel exprimé qui accorde le verbe : forme personnelle.', expWrong: 'Sans « il » impersonnel, la phrase est à la forme personnelle.', testTip: 'Sujet exprimé qui accorde le verbe = Forme personnelle.' },
-  { natureId: 'forme_exclamative', sentence: 'Ouvre vite cette fenêtre !', prompt: 'Quels sont le TYPE et la nuance finale de cette phrase ?', options: ['Type impératif + forme exclamative', 'Type exclamatif + forme impérative', 'Type déclaratif + forme exclamative', 'Type interrogatif + forme exclamative'], answer: 0, hint: 'Ordre donné à l\'impératif + point d\'exclamation.', expRight: 'L\'ordre donne le type impératif (injonctif) et le « ! » ajoute la forme exclamative.', expWrong: '« Exclamatif » est toujours une forme et « impératif » est un type.', testTip: 'Impératif = Type · Exclamative = Forme.' },
-  { natureId: 'forme_aff_neg', sentence: 'Rien ne semble l\'inquiéter.', prompt: 'Sur l\'axe affirmative / négative, cette phrase est de forme...', options: ['Affirmative', 'Négative', 'Passive', 'Impersonnelle'], answer: 1, hint: 'Observe « Rien ne ... ».', expRight: '« Rien ne » exprime une négation : forme négative.', expWrong: 'Même sans « pas », « Rien ne » met la phrase à la forme négative.', testTip: 'Rien ne / Personne ne = Forme négative.' },
-  { natureId: 'type_interrogatif', sentence: 'Où as-tu rangé tes notes de cours ?', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Déclaratif', 'Interrogatif', 'Impératif', 'Emphatique'], answer: 1, hint: 'Elle demande une information.', expRight: 'Elle pose une question directe : type interrogatif.', expWrong: '« Emphatique » est une forme ; ici la phrase pose une question → type interrogatif.', testTip: 'Mot interrogatif + ? = Type interrogatif.' },
-  { natureId: 'forme_act_pass', sentence: 'Ce pont a été construit au XIXe siècle.', prompt: 'Sur l\'axe actif / passif, cette phrase est de forme...', options: ['Active', 'Passive', 'Impersonnelle', 'Emphatique'], answer: 1, hint: 'Le pont subit l\'action d\'être construit.', expRight: 'Le sujet « Ce pont » subit l\'action (« a été construit ») : forme passive.', expWrong: 'Le complément d\'agent (« par des ingénieurs ») est sous-entendu : forme passive.', testTip: 'Sujet qui subit l\'action = Forme passive.' },
-  { natureId: 'forme_cumul', sentence: 'Combien de formes de phrases différentes sont listées dans ta fiche ?', prompt: 'Choisis le bon décompte :', options: ['9 formes (4 couples d\'opposition + la forme exclamative)', '3 formes (déclarative, interrogative, impérative)', '4 formes seulement', '2 formes (affirmative et négative)'], answer: 0, hint: 'Aff/Nég, Act/Pass, Neutre/Emph, Pers/Impers + Exclamative.', expRight: '4 couples (8 formes) + la forme exclamative = 9 formes de phrases.', expWrong: 'Déclaratif, interrogatif et impératif sont les 3 TYPES. Les formes sont au nombre de 9.', testTip: '3 Types · 9 Formes.' },
-  { natureId: 'type_imperatif', sentence: 'Soyez prudents sur la route.', prompt: 'Quel est le TYPE de cette phrase ?', options: ['Type déclaratif', 'Type interrogatif', 'Type impératif (ou injonctif)', 'Type passif'], answer: 2, hint: 'Le verbe « Soyez » est à l\'impératif (pas de sujet exprimé).', expRight: 'Même avec un point simple, « Soyez » donne une recommandation à l\'impératif : type impératif (injonctif).', expWrong: '« Passif » est une forme. Le verbe à l\'impératif sans sujet marque le type impératif.', testTip: 'Verbe à l\'impératif = Type impératif (injonctif).' },
-  { natureId: 'forme_cumul', sentence: 'Pourquoi peut-on dire qu\'une phrase cumule plusieurs formes ?', prompt: 'Choisis la bonne explication :', options: ['Car les formes des 5 axes compatibles s\'additionnent sans changer le type', 'Car une phrase peut être à la fois affirmative et négative', 'Car une phrase peut avoir 3 types différents en même temps', 'Car la forme remplace le type de la phrase'], answer: 0, hint: 'On cumule des axes différents, jamais deux formes contraires.', expRight: 'Une phrase a 1 seul type obligatoire mais cumule plusieurs formes d\'axes différents.', expWrong: 'On ne cumule jamais deux contraires ni plusieurs types : on cumule les formes compatibles entre elles.', testTip: '1 Type + Cumul de formes compatibles.' }
-];
-
 const PHRASES_EXAM_BANK_L2_S2 = [
   { natureId: 'forme_neutre_emph', sentence: 'C\'est demain que commencent les examens.', prompt: 'Quel procédé emphatique précis est employé ici ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 0, hint: 'Repère « C\'est ... que » encadrant « demain ».', expRight: 'L\'encadrement « C\'est ... que » extrait le complément circonstanciel « demain » : extraction.', expWrong: 'Il n\'y a pas de virgule ni de reprise pronominale : « C\'est... que » est une extraction.', testTip: 'C\'est ... qui/que = Extraction.' },
   { natureId: 'forme_neutre_emph', sentence: 'Cette règle, je la connais par cœur maintenant.', prompt: 'Quel procédé emphatique précis est employé ici ?', options: ['L\'extraction', 'Le détachement', 'La combinaison des deux', 'Aucun (forme neutre)'], answer: 1, hint: '« Cette règle » est isolée par une virgule et reprise par « la ».', expRight: 'Groupe détaché en tête par une virgule et repris par « la » : détachement.', expWrong: 'Sans « c\'est... qui/que », un groupe isolé + repris par pronom est un détachement.', testTip: 'Virgule + reprise pronominale = Détachement.' },
@@ -2309,7 +2207,8 @@ const PHRASES_EXAM_BANK_L2_S2 = [
 ];
 
 const ALL_SHEETS = [...NATURES_SHEETS, ...PHRASES_SHEETS];
-
+const NATURES_SHEET_IDS = new Set(NATURES_SHEETS.map((s) => s.id));
+const PHRASES_SHEET_IDS = new Set(PHRASES_SHEETS.map((s) => s.id));
 
 // ============================================================================
 // 5. UTILITAIRES, MARKDOWN PROPRE, PARSEUR [[QCM]] & GEMINI API
@@ -2715,28 +2614,46 @@ async function sendRelayMessage(topic, cryptoKey, payloadObj) {
 }
 
 
+
 const DEFAULT_TOPIC_PROGRESS = {
   completedSteps: [],
   bestExamL1: null,
   bestExamL2: null,
-  examHistory: { l1: [], l2: [] }, // [{ id, number, title, score, total, date, levelNote, questions, isCustom }]
-  ardoiseStatus: {},
   stats: {},
   recentErrors: []
 };
 
+const DEFAULT_EVAL_META = {
+  attempts: 0,
+  bestScore: null,
+  lastScore: null,
+  seenSentences: []
+};
+
 const DEFAULT_ALL_PROGRESS = {
   natures: { ...DEFAULT_TOPIC_PROGRESS },
-  phrases: { ...DEFAULT_TOPIC_PROGRESS }
+  phrases: { ...DEFAULT_TOPIC_PROGRESS },
+  evaluations: {
+    natures: { ...DEFAULT_EVAL_META },
+    phrases: { ...DEFAULT_EVAL_META },
+    general: { ...DEFAULT_EVAL_META }
+  }
 };
 
 function normalizeTopicProgress(raw) {
-  const merged = { ...DEFAULT_TOPIC_PROGRESS, ...(raw || {}) };
-  merged.examHistory = {
-    l1: Array.isArray(merged.examHistory?.l1) ? merged.examHistory.l1 : [],
-    l2: Array.isArray(merged.examHistory?.l2) ? merged.examHistory.l2 : []
-  };
-  return merged;
+  return { ...DEFAULT_TOPIC_PROGRESS, ...(raw || {}) };
+}
+
+function normalizeEvalMeta(raw, legacyBest = null, legacyHistory = []) {
+  const base = { ...DEFAULT_EVAL_META, ...(raw || {}) };
+  if (!Array.isArray(base.seenSentences)) base.seenSentences = [];
+  if (base.bestScore === null && typeof legacyBest === 'number') {
+    base.bestScore = legacyBest;
+  }
+  if (base.attempts === 0 && (typeof legacyBest === 'number' || (Array.isArray(legacyHistory) && legacyHistory.length > 0))) {
+    base.attempts = Math.max(1, Array.isArray(legacyHistory) ? legacyHistory.length : 0);
+  }
+  return base;
 }
 
 function loadAllProgress() {
@@ -2744,16 +2661,30 @@ function loadAllProgress() {
     const rawV4 = localStorage.getItem(STORAGE_KEY);
     if (rawV4) {
       const parsed = JSON.parse(rawV4);
+      const nat = normalizeTopicProgress(parsed.natures);
+      const phr = normalizeTopicProgress(parsed.phrases);
+      const evals = parsed.evaluations || {};
       return {
-        natures: normalizeTopicProgress(parsed.natures),
-        phrases: normalizeTopicProgress(parsed.phrases)
+        natures: nat,
+        phrases: phr,
+        evaluations: {
+          natures: normalizeEvalMeta(evals.natures, parsed.natures?.bestExamL2, parsed.natures?.examHistory?.l2),
+          phrases: normalizeEvalMeta(evals.phrases, parsed.phrases?.bestExamL2, parsed.phrases?.examHistory?.l2),
+          general: normalizeEvalMeta(evals.general)
+        }
       };
     }
     const rawV3 = localStorage.getItem(LEGACY_STORAGE_KEY);
     if (rawV3) {
+      const old = JSON.parse(rawV3);
       return {
-        natures: normalizeTopicProgress(JSON.parse(rawV3)),
-        phrases: normalizeTopicProgress(null)
+        natures: normalizeTopicProgress(old),
+        phrases: normalizeTopicProgress(null),
+        evaluations: {
+          natures: normalizeEvalMeta(null, old?.bestExamL2),
+          phrases: normalizeEvalMeta(null),
+          general: normalizeEvalMeta(null)
+        }
       };
     }
     return DEFAULT_ALL_PROGRESS;
@@ -2769,6 +2700,36 @@ function loadSavedTopic() {
   } catch {
     return 'natures';
   }
+}
+
+function buildLocalEvaluationQuestions(mode, attemptIndex = 0) {
+  if (mode === 'natures') {
+    if (attemptIndex === 0) return shuffle(EXAM_BANK_L2).slice(0, 20);
+    if (attemptIndex === 1) return shuffle(EXAM_BANK_L2_S2).slice(0, 20);
+    return shuffle([...EXAM_BANK_L2_S2, ...EXAM_BANK_L2]).slice(0, 20);
+  }
+  if (mode === 'phrases') {
+    if (attemptIndex === 0) return shuffle(PHRASES_EXAM_BANK_L2).slice(0, 20);
+    if (attemptIndex === 1) return shuffle(PHRASES_EXAM_BANK_L2_S2).slice(0, 20);
+    return shuffle([...PHRASES_EXAM_BANK_L2_S2, ...PHRASES_EXAM_BANK_L2]).slice(0, 20);
+  }
+  // mode === 'general' : 10 questions Natures + 10 questions Types & Formes mélangées
+  if (attemptIndex === 0) {
+    return shuffle([
+      ...shuffle(EXAM_BANK_L2).slice(0, 10),
+      ...shuffle(PHRASES_EXAM_BANK_L2).slice(0, 10)
+    ]);
+  }
+  if (attemptIndex === 1) {
+    return shuffle([
+      ...shuffle(EXAM_BANK_L2_S2).slice(0, 10),
+      ...shuffle(PHRASES_EXAM_BANK_L2_S2).slice(0, 10)
+    ]);
+  }
+  return shuffle([
+    ...shuffle([...EXAM_BANK_L2_S2, ...EXAM_BANK_L2]).slice(0, 10),
+    ...shuffle([...PHRASES_EXAM_BANK_L2_S2, ...PHRASES_EXAM_BANK_L2]).slice(0, 10)
+  ]);
 }
 
 async function callGeminiWithBackoff(systemInstruction, messages, apiKey) {
@@ -2820,32 +2781,49 @@ async function callGeminiWithBackoff(systemInstruction, messages, apiKey) {
 }
 
 
-async function generateAdaptiveExam({ topic, level, progress, previousExams, fallbackBank, apiKey, signal }) {
+async function generateAdaptiveExam({ mode, allProgress, evalMeta, apiKey, signal }) {
   const cleanKey = (apiKey || '').trim();
   if (!cleanKey) {
     throw new Error('NO_API_KEY');
   }
 
-  const validNatureIds = (topic === 'natures' ? NATURES_SHEETS : PHRASES_SHEETS).map((s) => s.id);
+  const naturesStats = allProgress.natures?.stats || {};
+  const phrasesStats = allProgress.phrases?.stats || {};
+  const combinedStats =
+    mode === 'natures'
+      ? naturesStats
+      : mode === 'phrases'
+      ? phrasesStats
+      : { ...naturesStats, ...phrasesStats };
 
-  // Calcul discret du niveau de l'élève pour adapter la difficulté
-  const scores = (previousExams || []).map((e) => e.score).filter((n) => typeof n === 'number');
-  const bestForLevel = level === 1 ? progress.bestExamL1 : progress.bestExamL2;
-  if (typeof bestForLevel === 'number' && scores.length === 0) scores.push(bestForLevel);
-  const avgScore = scores.length ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10 : null;
+  const combinedErrors =
+    mode === 'natures'
+      ? allProgress.natures?.recentErrors || []
+      : mode === 'phrases'
+      ? allProgress.phrases?.recentErrors || []
+      : [...(allProgress.natures?.recentErrors || []), ...(allProgress.phrases?.recentErrors || [])].slice(0, 10);
 
-  let adaptiveDirective = 'Niveau équilibré (règles essentielles + quelques pièges classiques).';
-  if (avgScore !== null) {
-    if (avgScore < 12) {
-      adaptiveDirective = `Moyenne récente de ${avgScore}/20 : consolide les bases avec des phrases claires et retravaille en priorité les notions où des erreurs ont été commises, sans pièges trop tordus.`;
-    } else if (avgScore < 17) {
-      adaptiveDirective = `Moyenne récente de ${avgScore}/20 : niveau intermédiaire solide — mélange un tiers de révision ciblée sur les erreurs récentes et deux tiers de pièges nuancés.`;
+  const validSheets =
+    mode === 'natures'
+      ? NATURES_SHEETS
+      : mode === 'phrases'
+      ? PHRASES_SHEETS
+      : ALL_SHEETS;
+  const validNatureIds = validSheets.map((s) => s.id);
+
+  const refScore = typeof evalMeta?.lastScore === 'number' ? evalMeta.lastScore : evalMeta?.bestScore;
+  let adaptiveDirective = 'Niveau d\'évaluation complet et rigoureux (précision des notions et pièges classiques).';
+  if (typeof refScore === 'number') {
+    if (refScore < 12) {
+      adaptiveDirective = `Dernier résultat de ${refScore}/20 : consolide les fondamentaux avec des phrases claires tout en gardant le niveau d'exigence de l'évaluation, en ciblant prioritairement les notions ratées.`;
+    } else if (refScore < 17) {
+      adaptiveDirective = `Dernier résultat de ${refScore}/20 : bon niveau intermédiaire — mélange un tiers de révision ciblée sur les erreurs récentes et deux tiers de pièges précis.`;
     } else {
-      adaptiveDirective = `Moyenne récente de ${avgScore}/20 : très bon niveau — augmente subtilement l'exigence avec des phrases variées, des homonymes fins ou des cumuls avancés.`;
+      adaptiveDirective = `Dernier résultat de ${refScore}/20 : excellent niveau — augmente subtilement la richesse des phrases, les homonymes délicats et les cumuls avancés.`;
     }
   }
 
-  const weakStats = Object.entries(progress.stats || {})
+  const weakStats = Object.entries(combinedStats)
     .map(([id, s]) => {
       const total = s.right + s.wrong;
       const rate = total > 0 ? Math.round((s.right / total) * 100) : 100;
@@ -2854,49 +2832,44 @@ async function generateAdaptiveExam({ topic, level, progress, previousExams, fal
     })
     .filter((x) => x.wrong > 0 && validNatureIds.includes(x.id))
     .sort((a, b) => a.rate - b.rate)
-    .slice(0, 4);
+    .slice(0, 5);
 
   const weakSummary = weakStats.length
     ? weakStats.map((w) => `${w.name} (${w.rate}% de réussite)`).join(', ')
     : 'Aucune lacune particulière détectée.';
 
-  const recentErrorsSummary = (progress.recentErrors || [])
+  const recentErrorsSummary = combinedErrors
     .slice(0, 8)
     .map((e) => `- "${e.sentence}" (cible: ${e.target}) : répondu "${e.chosen}" au lieu de "${e.correct}"`)
     .join('\n') || 'Aucune erreur récente.';
 
-  const seenSentences = new Set();
-  (previousExams || []).forEach((ex) => {
-    (ex.questions || []).forEach((q) => {
-      if (q?.sentence) seenSentences.add(q.sentence.trim());
-    });
-  });
-  const avoidList = Array.from(seenSentences).slice(-35).join(' | ');
+  const avoidList = (evalMeta?.seenSentences || []).slice(-40).join(' | ');
 
-  const topicRules = topic === 'natures'
-    ? `CHAPITRE : LES 10 NATURES DE MOTS (Terminologie moderne obligatoire).
+  const naturesSpec = `LES 10 NATURES DE MOTS (Terminologie moderne obligatoire — niveau évaluation complète) :
 - Dis TOUJOURS « adjectif » tout court (JAMAIS « adjectif qualificatif » ni « adjectif possessif »).
 - « le, la, les, l' » devant un verbe = PRONOM PERSONNEL (COD).
-- 5 variables : determinant, nom, adjectif, pronom, verbe.
-- 5 invariables : conj_coord, adverbe, preposition, interjection, conj_sub.
-- Niveau 1 : identifier la grande nature parmi les 10 (options = grandes natures : Déterminant, Nom, Adjectif, Pronom, Verbe, Conjonction de coordination, Adverbe, Préposition, Interjection, Conjonction de subordination).
-- Niveau 2 : sous-natures précises (Article défini/indéfini/défini contracté/partitif, Déterminant possessif/démonstratif/indéfini/numéral cardinal/numéral ordinal/interrogatif/exclamatif, Pronom personnel/possessif/démonstratif/relatif/interrogatif/indéfini/numéral cardinal/ordinal, Verbe d'état/d'action/Auxiliaire, Groupes GN/GAdj/GV/GP) et pièges d'homonymes.
-- IMPORTANT : le champ "target" doit apparaître exactement tel quel dans "sentence".`
-    : `CHAPITRE : LES TYPES ET LES FORMES DE PHRASES (Terminologie moderne obligatoire).
+- Sous-natures précises attendues : Article défini / indéfini / défini contracté / partitif ; Déterminant possessif / démonstratif / indéfini / numéral cardinal / numéral ordinal / interrogatif / exclamatif ; Pronom personnel / possessif / démonstratif / relatif / interrogatif / indéfini / numéral cardinal / numéral ordinal ; Verbe d'état / d'action / Auxiliaire ; Groupes syntaxiques (GN, GAdj, GV, GP) ; Conjonction de coordination / Adverbe / Préposition / Interjection / Conjonction de subordination ; pièges d'homonymes (le/la/les, leur, du/des, ce, plusieurs, deux, que, qui, en, être/avoir).
+- Pour ces questions, "target" doit apparaître EXACTEMENT tel quel dans "sentence", et "prompt" doit demander la nature précise (ou le groupe).`;
+
+  const phrasesSpec = `LES TYPES ET LES FORMES DE PHRASES (Terminologie moderne obligatoire — niveau évaluation complète) :
 - 3 SEULS TYPES obligatoires : Déclaratif (ou assertif), Interrogatif, Impératif (ou injonctif).
 - RÈGLE CAPITALE : L'exclamation n'est JAMAIS un type de phrase ! C'est toujours une FORME de phrase.
 - 9 FORMES : affirmative ↔ négative, active ↔ passive, exclamative, neutre ↔ emphatique (3 moyens : extraction « C'est... qui/que », détachement virgule + pronom de reprise, combinaison des deux), personnelle ↔ impersonnelle (« il » impersonnel + équivalence avec une phrase non impersonnelle).
-- Les formes d'axes différents se cumulent.
-- Niveau 1 : reconnaître le type obligatoire et chacune des 9 formes dans des phrases claires.
-- Niveau 2 : procédés emphatiques précis (extraction/détachement/combinaison), pièges (interrogation indirecte = déclaratif, passé composé avec être = actif, « il » personnel vs impersonnel, C'est sans qui/que = neutre) et cumul de 3 à 5 formes.
-- Mets "target": "" (chaîne vide) pour que la phrase entière soit lue proprement.`;
+- Pièges attendus : interrogation indirecte = type déclaratif ; passé composé avec être = forme active ; « il » personnel vs impersonnel ; « C'est » sans qui/que = neutre ; cumul de 3 à 5 formes.
+- Pour ces questions, mets "target": "" (chaîne vide) et une consigne précise dans "prompt".`;
 
-  const systemInstruction = `Tu es un enseignant de français expert en didactique de la grammaire. Tu crées un sujet d'examen blanc inédit de EXACTEMENT 20 questions QCM en français.
+  const modeRules =
+    mode === 'natures'
+      ? `SUJET DEMANDÉ : 20 questions exclusivement sur LES 10 NATURES DE MOTS.\n${naturesSpec}`
+      : mode === 'phrases'
+      ? `SUJET DEMANDÉ : 20 questions exclusivement sur LES TYPES ET LES FORMES DE PHRASES.\n${phrasesSpec}`
+      : `SUJET DEMANDÉ : ÉVALUATION GÉNÉRALE MÉLANGÉE — EXACTEMENT 10 questions sur les 10 natures de mots + EXACTEMENT 10 questions sur les types et formes de phrases (20 questions au total, alternées ou mélangées).\n\n${naturesSpec}\n\n${phrasesSpec}`;
 
-${topicRules}
+  const systemInstruction = `Tu es un enseignant de français expert en didactique de la grammaire. Tu crées un sujet d'évaluation inédit de EXACTEMENT 20 questions QCM en français.
+
+${modeRules}
 
 ADAPTATION AU PROFIL :
-- Niveau demandé : Niveau ${level}
 - Calibrage : ${adaptiveDirective}
 - Points faibles à retravailler en priorité : ${weakSummary}
 - Erreurs récentes :
@@ -2908,7 +2881,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
 2. Chaque objet doit contenir EXACTEMENT ces clés :
    - "natureId" : une des valeurs exactes suivantes : ${validNatureIds.join(', ')}
    - "sentence" : phrase française naturelle, inédite et sans faute
-   - "target" : mot ou groupe exact présent dans sentence (pour les 10 natures) ou "" (pour types/formes)
+   - "target" : mot ou groupe exact présent dans sentence (pour une question de nature de mot) ou "" (pour une question de type/forme de phrase)
    - "prompt" : consigne claire et courte
    - "options" : tableau de EXACTEMENT 4 choix distincts, sans ambiguïté grammaticale
    - "answer" : entier 0, 1, 2 ou 3 (vérifie 2 fois que options[answer] est la SEULE réponse rigoureusement exacte !)
@@ -2919,7 +2892,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
 
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(cleanKey)}`;
   const payload = {
-    contents: [{ role: 'user', parts: [{ text: 'Génère maintenant le tableau JSON de 20 questions inédites adaptées.' }] }],
+    contents: [{ role: 'user', parts: [{ text: 'Génère maintenant le tableau JSON de 20 questions inédites.' }] }],
     systemInstruction: { parts: [{ text: systemInstruction }] },
     generationConfig: {
       responseMimeType: 'application/json',
@@ -2958,21 +2931,28 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
     const answer = Number(item.answer);
     if (!sentence || options.length !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3) continue;
 
+    let natureId = validNatureIds.includes(item.natureId) ? item.natureId : '';
+    if (!natureId) {
+      const guessTopic = mode === 'phrases' ? 'phrases' : mode === 'natures' ? 'natures' : (item.target ? 'natures' : 'phrases');
+      const mapped = mapNatureNameToId(item.natureId || options[answer], guessTopic);
+      natureId = validNatureIds.includes(mapped) ? mapped : validNatureIds[0];
+    }
+
+    const isPhraseQuestion = PHRASES_SHEET_IDS.has(natureId);
     let target = String(item.target || '').trim();
-    if (topic === 'natures' && target && !sentence.toLowerCase().includes(target.toLowerCase())) {
+    if (isPhraseQuestion) {
+      target = '';
+    } else if (target && !sentence.toLowerCase().includes(target.toLowerCase())) {
       continue;
     }
-    if (topic === 'phrases') target = '';
-
-    const natureId = validNatureIds.includes(item.natureId)
-      ? item.natureId
-      : mapNatureNameToId(item.natureId || options[answer], topic);
 
     validated.push({
-      natureId: validNatureIds.includes(natureId) ? natureId : validNatureIds[0],
+      natureId,
       sentence,
       target,
-      prompt: String(item.prompt || (topic === 'natures' ? (level === 1 ? 'Quelle est la nature du mot surligné ?' : 'Quelle est la nature précise (ou le groupe) ?') : 'Analyse cette phrase :')).trim(),
+      prompt: String(
+        item.prompt || (isPhraseQuestion ? 'Analyse cette phrase :' : 'Quelle est la nature précise (ou le groupe) ?')
+      ).trim(),
       options,
       answer,
       hint: String(item.hint || 'Observe attentivement le rôle et le contexte dans la phrase.').trim(),
@@ -2986,10 +2966,10 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
     throw new Error('Sujet incomplet');
   }
 
-  // Si entre 12 et 19 questions valides, complète proprement jusqu'à 20 avec la banque locale
-  if (validated.length < 20 && Array.isArray(fallbackBank)) {
+  if (validated.length < 20) {
+    const fallbackPool = buildLocalEvaluationQuestions(mode, 1);
     const existingSentences = new Set(validated.map((q) => q.sentence.toLowerCase()));
-    for (const fb of shuffle(fallbackBank)) {
+    for (const fb of fallbackPool) {
       if (validated.length >= 20) break;
       if (!existingSentences.has(fb.sentence.toLowerCase())) {
         validated.push(fb);
@@ -3007,30 +2987,42 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
 // 6. COMPOSANT PRINCIPAL
 // ============================================================================
 
+const EVAL_CATALOG = [
+  {
+    id: 'natures',
+    title: 'Les 10 natures de mots',
+    subtitle: 'Sous-natures précises, groupes syntaxiques et pièges d\'homonymes.'
+  },
+  {
+    id: 'phrases',
+    title: 'Types et formes de phrases',
+    subtitle: 'Les 3 types, les 9 formes, procédés emphatiques et cumul.'
+  },
+  {
+    id: 'general',
+    title: 'Évaluation générale',
+    subtitle: 'Les 10 natures de mots et les types et formes de phrases mélangés.'
+  }
+];
+
 export default function App() {
   const [topic, setTopic] = useState(loadSavedTopic); // 'natures' | 'phrases'
   const [tab, setTab] = useState('parcours'); // 'parcours' | 'fiches' | 'examen'
   const [allProgress, setAllProgress] = useState(loadAllProgress);
   const [activeStepId, setActiveStepId] = useState(null);
   const [examConfig, setExamConfig] = useState(null);
-  const [examLoading, setExamLoading] = useState(null); // { level, number } | null
-  const [examError, setExamError] = useState('');
+  const [examLoading, setExamLoading] = useState(null); // { mode, title, done } | null
   const [confirmReset, setConfirmReset] = useState(false);
   const [apiKey, setApiKey] = useState(loadApiKey);
   const [showKeyModal, setShowKeyModal] = useState(false);
   const examAbortRef = useRef(null);
 
   const activeSteps = topic === 'natures' ? STEPS_DATA : PHRASES_STEPS_DATA;
-  const activeExamL1 = topic === 'natures' ? EXAM_BANK_L1 : PHRASES_EXAM_BANK_L1;
-  const activeExamL2 = topic === 'natures' ? EXAM_BANK_L2 : PHRASES_EXAM_BANK_L2;
-  const activeExamL1S2 = topic === 'natures' ? EXAM_BANK_L1_S2 : PHRASES_EXAM_BANK_L1_S2;
-  const activeExamL2S2 = topic === 'natures' ? EXAM_BANK_L2_S2 : PHRASES_EXAM_BANK_L2_S2;
   const progress = allProgress[topic] || DEFAULT_TOPIC_PROGRESS;
 
   const handleSelectTopic = useCallback((nextTopic) => {
     setTopic(nextTopic);
     setConfirmReset(false);
-    setExamError('');
     try {
       localStorage.setItem(TOPIC_STORAGE_KEY, nextTopic);
     } catch {
@@ -3042,7 +3034,6 @@ export default function App() {
     const trimmed = (newKey || '').trim();
     setApiKey(trimmed);
     saveApiKey(trimmed);
-    if (trimmed) setExamError('');
   }, []);
 
   const [liveContext, setLiveContext] = useState({
@@ -3061,7 +3052,12 @@ export default function App() {
   const recordResult = useCallback(
     (natureId, isCorrect, errorMeta = null) => {
       setAllProgress((prevAll) => {
-        const prev = prevAll[topic] || DEFAULT_TOPIC_PROGRESS;
+        const targetTopic = NATURES_SHEET_IDS.has(natureId)
+          ? 'natures'
+          : PHRASES_SHEET_IDS.has(natureId)
+          ? 'phrases'
+          : topic;
+        const prev = prevAll[targetTopic] || DEFAULT_TOPIC_PROGRESS;
         const key = natureId || 'general';
         const current = prev.stats[key] || { right: 0, wrong: 0 };
         const updatedStats = {
@@ -3077,7 +3073,7 @@ export default function App() {
         }
         return {
           ...prevAll,
-          [topic]: { ...prev, stats: updatedStats, recentErrors: updatedErrors }
+          [targetTopic]: { ...prev, stats: updatedStats, recentErrors: updatedErrors }
         };
       });
     },
@@ -3102,151 +3098,109 @@ export default function App() {
     [topic]
   );
 
-  const saveExamResult = useCallback(
-    (level, score, meta) => {
-      setAllProgress((prevAll) => {
-        const prev = normalizeTopicProgress(prevAll[topic]);
-        const levelKey = level === 1 ? 'l1' : 'l2';
-        const prevList = prev.examHistory[levelKey] || [];
-        let nextList = [...prevList];
+  const saveEvaluationResult = useCallback((mode, score, questions) => {
+    setAllProgress((prevAll) => {
+      const prevMeta = prevAll.evaluations?.[mode] || { ...DEFAULT_EVAL_META };
+      const newSentences = (questions || []).map((q) => q?.sentence).filter(Boolean);
+      const mergedSeen = Array.from(new Set([...(prevMeta.seenSentences || []), ...newSentences])).slice(-60);
+      const updatedMeta = {
+        attempts: (prevMeta.attempts || 0) + 1,
+        bestScore: prevMeta.bestScore === null ? score : Math.max(prevMeta.bestScore, score),
+        lastScore: score,
+        seenSentences: mergedSeen
+      };
 
-        if (meta && meta.examId) {
-          const existingIdx = nextList.findIndex((e) => e.id === meta.examId);
-          const entry = {
-            id: meta.examId,
-            number: meta.number,
-            title: meta.title,
-            score: existingIdx >= 0 ? Math.max(nextList[existingIdx].score ?? 0, score) : score,
-            lastScore: score,
-            total: meta.total || 20,
-            date: new Date().toLocaleDateString('fr-FR'),
-            questions: meta.questions,
-            isCustom: Boolean(meta.isCustom)
-          };
-          if (existingIdx >= 0) {
-            nextList[existingIdx] = entry;
-          } else {
-            nextList = [...nextList, entry].slice(-12);
-          }
+      const nextAll = {
+        ...prevAll,
+        evaluations: {
+          ...prevAll.evaluations,
+          [mode]: updatedMeta
         }
+      };
 
-        const nextTopicProg = {
-          ...prev,
-          bestExamL1: level === 1 ? (prev.bestExamL1 === null ? score : Math.max(prev.bestExamL1, score)) : prev.bestExamL1,
-          bestExamL2: level === 2 ? (prev.bestExamL2 === null ? score : Math.max(prev.bestExamL2, score)) : prev.bestExamL2,
-          examHistory: {
-            ...prev.examHistory,
-            [levelKey]: nextList
-          }
+      if (mode === 'natures' || mode === 'phrases') {
+        const tProg = prevAll[mode] || DEFAULT_TOPIC_PROGRESS;
+        nextAll[mode] = {
+          ...tProg,
+          bestExamL2: tProg.bestExamL2 === null ? score : Math.max(tProg.bestExamL2, score)
         };
+      }
 
-        return {
-          ...prevAll,
-          [topic]: nextTopicProg
-        };
-      });
-    },
-    [topic]
-  );
-
-  const handleStartReferenceExam = useCallback(
-    (level, seriesNumber = 1) => {
-      setExamError('');
-      const bank =
-        seriesNumber === 1
-          ? level === 1 ? activeExamL1 : activeExamL2
-          : level === 1 ? activeExamL1S2 : activeExamL2S2;
-      const questions = shuffle(bank).slice(0, 20);
-      setExamConfig({
-        examId: `ref_s${seriesNumber}_l${level}`,
-        number: seriesNumber,
-        title: seriesNumber === 1 ? 'Examen 1 — Sujet de référence' : 'Examen 2 — Deuxième série',
-        level,
-        questions,
-        isCustom: false,
-        isRetryErrors: false
-      });
-    },
-    [activeExamL1, activeExamL2, activeExamL1S2, activeExamL2S2]
-  );
-
-  const handleStartSavedExam = useCallback((level, savedEntry) => {
-    if (!savedEntry || !Array.isArray(savedEntry.questions) || savedEntry.questions.length === 0) return;
-    setExamError('');
-    setExamConfig({
-      examId: savedEntry.id,
-      number: savedEntry.number,
-      title: savedEntry.title,
-      level,
-      questions: savedEntry.questions,
-      isCustom: Boolean(savedEntry.isCustom),
-      isRetryErrors: false
+      return nextAll;
     });
   }, []);
 
-  const handleStartAdaptiveExam = useCallback(
-    async (level) => {
-      setExamError('');
-      const levelKey = level === 1 ? 'l1' : 'l2';
-      const historyList = progress.examHistory?.[levelKey] || [];
-      const customCount = historyList.filter((e) => e.isCustom).length;
-      const hasS2 = historyList.some((e) => e.id === `ref_s2_l${level}`);
-      const nextNumber = (hasS2 ? 3 : 2) + customCount;
+  const handleStartEvaluation = useCallback(
+    async (mode) => {
+      const meta = allProgress.evaluations?.[mode] || DEFAULT_EVAL_META;
+      const item = EVAL_CATALOG.find((e) => e.id === mode) || EVAL_CATALOG[0];
+      const attempts = meta.attempts || 0;
 
-      if (!apiKey) {
-        if (!hasS2) {
-          handleStartReferenceExam(level, 2);
-          return;
-        }
-        setExamError('NO_API_KEY');
+      // 1re fois : toujours le sujet fixe déjà prêt (fonctionne immédiatement sans clé API)
+      if (attempts === 0) {
+        const questions = buildLocalEvaluationQuestions(mode, 0);
+        setExamConfig({
+          mode,
+          title: item.title,
+          questions,
+          isRetryErrors: false
+        });
         return;
       }
 
-      if (examAbortRef.current) {
+      // 2e fois et suivantes : si clé API configurée, barre de chargement + création d'un nouveau sujet adapté
+      if (apiKey) {
+        if (examAbortRef.current) {
+          try {
+            examAbortRef.current.abort();
+          } catch {
+            // ignore
+          }
+        }
+        const controller = new AbortController();
+        examAbortRef.current = controller;
+
+        setExamLoading({ mode, title: item.title, done: false });
+
         try {
-          examAbortRef.current.abort();
-        } catch {
-          // ignore
+          const generated = await generateAdaptiveExam({
+            mode,
+            allProgress,
+            evalMeta: meta,
+            apiKey,
+            signal: controller.signal
+          });
+
+          if (controller.signal.aborted) return;
+          setExamLoading({ mode, title: item.title, done: true });
+          await new Promise((r) => setTimeout(r, 260));
+          if (controller.signal.aborted) return;
+
+          setExamLoading(null);
+          setExamConfig({
+            mode,
+            title: item.title,
+            questions: generated,
+            isRetryErrors: false
+          });
+          return;
+        } catch (err) {
+          if (err?.name === 'AbortError') return;
+          // Secours silencieux sur la 2e banque locale si erreur réseau/API
+          setExamLoading(null);
         }
       }
-      const controller = new AbortController();
-      examAbortRef.current = controller;
 
-      setExamLoading({ level, number: nextNumber });
-
-      try {
-        const fallbackBank = level === 1 ? activeExamL1S2 : activeExamL2S2;
-        const generated = await generateAdaptiveExam({
-          topic,
-          level,
-          progress,
-          previousExams: historyList,
-          fallbackBank,
-          apiKey,
-          signal: controller.signal
-        });
-
-        setExamLoading(null);
-        setExamConfig({
-          examId: `custom_${Date.now()}`,
-          number: nextNumber,
-          title: `Examen ${nextNumber} — Sujet adapté`,
-          level,
-          questions: generated,
-          isCustom: true,
-          isRetryErrors: false
-        });
-      } catch (err) {
-        setExamLoading(null);
-        if (err?.name === 'AbortError') return;
-        setExamError(
-          err?.message === 'NO_API_KEY'
-            ? 'NO_API_KEY'
-            : 'Impossible de préparer un nouveau sujet pour le moment. Vérifie ta connexion ou ta clé dans les paramètres.'
-        );
-      }
+      // Sans clé API (ou secours réseau) : lance une nouvelle série locale variée
+      const fallbackQuestions = buildLocalEvaluationQuestions(mode, attempts);
+      setExamConfig({
+        mode,
+        title: item.title,
+        questions: fallbackQuestions,
+        isRetryErrors: false
+      });
     },
-    [apiKey, topic, progress, activeExamL1S2, activeExamL2S2, handleStartReferenceExam]
+    [allProgress, apiKey]
   );
 
   const handleCancelExamLoading = useCallback(() => {
@@ -3263,7 +3217,11 @@ export default function App() {
   const handleReset = () => {
     setAllProgress((prevAll) => ({
       ...prevAll,
-      [topic]: normalizeTopicProgress(null)
+      [topic]: normalizeTopicProgress(null),
+      evaluations: {
+        ...prevAll.evaluations,
+        [topic]: { ...DEFAULT_EVAL_META }
+      }
     }));
     setConfirmReset(false);
   };
@@ -3274,13 +3232,27 @@ export default function App() {
       const labels = {
         parcours: `${topicLabel} — Parcours (${activeSteps.length} étapes)`,
         fiches: `${topicLabel} — Fiches de révision`,
-        examen: `${topicLabel} — Examens blancs`
+        examen: 'Évaluations /20'
       };
       setLiveContext({ screen: labels[tab] || 'Accueil', exercise: null });
     }
   }, [tab, topic, activeStepId, examConfig, examLoading, activeSteps.length]);
 
   const nextStep = activeSteps.find((s) => !progress.completedSteps.includes(s.id)) || activeSteps[0];
+
+  const assistantProgress = useMemo(() => {
+    if (examConfig?.mode === 'general' || tab === 'examen') {
+      return {
+        ...progress,
+        stats: { ...(allProgress.natures?.stats || {}), ...(allProgress.phrases?.stats || {}) },
+        recentErrors: [
+          ...(allProgress.natures?.recentErrors || []),
+          ...(allProgress.phrases?.recentErrors || [])
+        ].slice(0, 10)
+      };
+    }
+    return progress;
+  }, [allProgress, progress, examConfig, tab]);
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] font-sans selection:bg-indigo-100 selection:text-indigo-900">
@@ -3302,49 +3274,23 @@ export default function App() {
           }
         />
       ) : examLoading !== null ? (
-        <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-4">
-          <div className="max-w-md w-full bg-white rounded-3xl border border-[#E7E5E0] p-8 text-center space-y-5 shadow-xs">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
-              <Loader2 className="w-6 h-6 animate-spin" />
-            </div>
-            <div className="space-y-1.5">
-              <h2 className="text-lg font-bold text-[#1C1917]">
-                Préparation de l'examen {examLoading.number}…
-              </h2>
-              <p className="text-xs sm:text-sm text-stone-500 leading-relaxed">
-                Sélection de 20 nouvelles questions ajustées à votre progression.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleCancelExamLoading}
-              className="px-4 py-2 rounded-2xl text-xs font-medium text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition"
-            >
-              Annuler
-            </button>
-          </div>
-        </div>
+        <ExamLoadingScreen
+          title={examLoading.title}
+          done={examLoading.done}
+          onCancel={handleCancelExamLoading}
+        />
       ) : examConfig !== null ? (
         <ExamPlayer
-          topic={topic}
-          level={examConfig.level}
+          mode={examConfig.mode}
           examTitle={examConfig.title}
           initialQuestions={examConfig.questions}
           isRetryErrors={Boolean(examConfig.isRetryErrors)}
-          hasApiKey={Boolean(apiKey)}
           onClose={() => setExamConfig(null)}
           onRecordResult={recordResult}
           onContextChange={setLiveContext}
           onFinish={(score) => {
             if (!examConfig.isRetryErrors) {
-              saveExamResult(examConfig.level, score, {
-                examId: examConfig.examId,
-                number: examConfig.number,
-                title: examConfig.title,
-                total: examConfig.questions.length,
-                questions: examConfig.questions,
-                isCustom: examConfig.isCustom
-              });
+              saveEvaluationResult(examConfig.mode, score, examConfig.questions);
             }
           }}
           onRetryErrors={(wrongQs) =>
@@ -3354,21 +3300,10 @@ export default function App() {
               isRetryErrors: true
             })
           }
-          onNewAdaptiveExam={() => {
-            const lvl = examConfig.level;
+          onNewEvaluation={() => {
+            const m = examConfig.mode;
             setExamConfig(null);
-            handleStartAdaptiveExam(lvl);
-          }}
-          onRestart={() => {
-            if (examConfig.isCustom) {
-              setExamConfig({
-                ...examConfig,
-                questions: shuffle(examConfig.questions),
-                isRetryErrors: false
-              });
-            } else {
-              handleStartReferenceExam(examConfig.level, examConfig.number || 1);
-            }
+            handleStartEvaluation(m);
           }}
         />
       ) : (
@@ -3414,45 +3349,47 @@ export default function App() {
           </header>
 
           <main className="max-w-2xl mx-auto px-4 sm:px-5 py-5 sm:py-8 pb-36 sm:pb-24 space-y-6">
-            {/* SÉLECTEUR DE CHAPITRE DISCRET & ZEN */}
-            <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-stone-200/60 border border-[#E7E5E0]">
-              <button
-                type="button"
-                onClick={() => handleSelectTopic('natures')}
-                className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
-                  topic === 'natures'
-                    ? 'bg-white text-[#1C1917] shadow-xs'
-                    : 'text-stone-500 hover:text-[#1C1917]'
-                }`}
-              >
-                <span className="truncate">10 Natures</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
-                    topic === 'natures' ? 'bg-indigo-50 text-indigo-700' : 'bg-stone-200/80 text-stone-500'
+            {/* SÉLECTEUR DE CHAPITRE (UNIQUEMENT SUR PARCOURS ET FICHES) */}
+            {tab !== 'examen' && (
+              <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-stone-200/60 border border-[#E7E5E0]">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTopic('natures')}
+                  className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+                    topic === 'natures'
+                      ? 'bg-white text-[#1C1917] shadow-xs'
+                      : 'text-stone-500 hover:text-[#1C1917]'
                   }`}
                 >
-                  {allProgress.natures.completedSteps.length}/{STEPS_DATA.length}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSelectTopic('phrases')}
-                className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
-                  topic === 'phrases'
-                    ? 'bg-white text-[#1C1917] shadow-xs'
-                    : 'text-stone-500 hover:text-[#1C1917]'
-                }`}
-              >
-                <span className="truncate">Types & Formes</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
-                    topic === 'phrases' ? 'bg-indigo-50 text-indigo-700' : 'bg-stone-200/80 text-stone-500'
+                  <span className="truncate">10 Natures</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                      topic === 'natures' ? 'bg-indigo-50 text-indigo-700' : 'bg-stone-200/80 text-stone-500'
+                    }`}
+                  >
+                    {allProgress.natures.completedSteps.length}/{STEPS_DATA.length}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTopic('phrases')}
+                  className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+                    topic === 'phrases'
+                      ? 'bg-white text-[#1C1917] shadow-xs'
+                      : 'text-stone-500 hover:text-[#1C1917]'
                   }`}
                 >
-                  {allProgress.phrases.completedSteps.length}/{PHRASES_STEPS_DATA.length}
-                </span>
-              </button>
-            </div>
+                  <span className="truncate">Types & Formes</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                      topic === 'phrases' ? 'bg-indigo-50 text-indigo-700' : 'bg-stone-200/80 text-stone-500'
+                    }`}
+                  >
+                    {allProgress.phrases.completedSteps.length}/{PHRASES_STEPS_DATA.length}
+                  </span>
+                </button>
+              </div>
+            )}
 
             {tab === 'parcours' && (
               <div className="space-y-6 sm:space-y-8">
@@ -3558,16 +3495,8 @@ export default function App() {
 
             {tab === 'examen' && (
               <ExamIntroView
-                topic={topic}
-                bestL1={progress.bestExamL1}
-                bestL2={progress.bestExamL2}
-                examHistory={progress.examHistory}
-                hasApiKey={Boolean(apiKey)}
-                examError={examError}
-                onOpenKeyModal={() => setShowKeyModal(true)}
-                onStartReference={handleStartReferenceExam}
-                onStartSaved={handleStartSavedExam}
-                onStartAdaptive={handleStartAdaptiveExam}
+                evaluations={allProgress.evaluations}
+                onStart={handleStartEvaluation}
               />
             )}
           </main>
@@ -3613,9 +3542,9 @@ export default function App() {
 
       {/* ASSISTANT DISCRET */}
       <FloatingAssistant
-        topic={topic}
+        topic={examConfig?.mode === 'phrases' ? 'phrases' : examConfig?.mode === 'natures' ? 'natures' : topic}
         liveContext={liveContext}
-        progress={progress}
+        progress={assistantProgress}
         onRecordResult={recordResult}
         apiKey={apiKey}
         onOpenKeyModal={() => setShowKeyModal(true)}
@@ -3623,6 +3552,7 @@ export default function App() {
     </div>
   );
 }
+
 
 // ============================================================================
 // 7. BLOC DE CORRECTION PÉDAGOGIQUE + FICHE INTÉGRÉE
@@ -4375,255 +4305,164 @@ function SheetsView({ topic }) {
   );
 }
 
+
 // ============================================================================
-// 10. ONGLET EXAMEN (/20 + PLUSIEURS TESTS + SUJETS ADAPTÉS DISCRETS)
+// 10. ONGLET EXAMEN (3 ÉVALUATIONS SIMPLES + BARRE DE CHARGEMENT)
 // ============================================================================
 
-function ExamIntroView({
-  topic,
-  bestL1,
-  bestL2,
-  examHistory,
-  hasApiKey,
-  examError,
-  onOpenKeyModal,
-  onStartReference,
-  onStartSaved,
-  onStartAdaptive
-}) {
-  const [level, setLevel] = useState(1);
+function ExamLoadingScreen({ title, done, onCancel }) {
+  const [pct, setPct] = useState(12);
 
-  const levelKey = level === 1 ? 'l1' : 'l2';
-  const levelHistory = examHistory?.[levelKey] || [];
-  const refS1Entry = levelHistory.find((e) => e.id === `ref_s1_l${level}`);
-  const refS2Entry = levelHistory.find((e) => e.id === `ref_s2_l${level}`);
-  const customEntries = levelHistory.filter((e) => e.isCustom);
+  useEffect(() => {
+    if (done) {
+      setPct(100);
+      return;
+    }
+    const id = setInterval(() => {
+      setPct((prev) => {
+        if (prev >= 92) return prev;
+        const step = prev < 45 ? 7 : prev < 75 ? 4 : 1.5;
+        return Math.min(92, Math.round((prev + step) * 10) / 10);
+      });
+    }, 320);
+    return () => clearInterval(id);
+  }, [done]);
+
+  const statusText =
+    pct < 35
+      ? 'Analyse du parcours…'
+      : pct < 70
+      ? 'Création du nouveau questionnaire…'
+      : pct < 98
+      ? 'Vérification des questions et corrigés…'
+      : 'Prêt !';
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[#1C1917]">
-          Examens blancs /20 {topic === 'natures' ? '— 10 Natures' : '— Types & Formes'}
-        </h1>
-        <p className="text-sm text-stone-500 mt-1">
-          Séries de 20 questions variées avec correction détaillée et fiches liées.
-        </p>
-      </div>
-
-      {/* SÉLECTION DU NIVEAU */}
-      <div className="bg-white rounded-3xl border border-[#E7E5E0] p-5 sm:p-6 space-y-3 shadow-xs">
-        <div className="text-xs font-bold uppercase tracking-wider text-stone-400 px-1">
-          Choisir le niveau
+    <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-4">
+      <div className="max-w-md w-full bg-white rounded-3xl border border-[#E7E5E0] p-7 sm:p-8 space-y-6 shadow-xs">
+        <div className="space-y-1 text-center">
+          <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+            {title}
+          </div>
+          <h2 className="text-xl font-bold text-[#1C1917]">
+            Préparation de l'évaluation
+          </h2>
         </div>
+
         <div className="space-y-2.5">
-          <button
-            onClick={() => setLevel(1)}
-            className={`w-full text-left p-4 rounded-2xl border transition ${
-              level === 1 ? 'bg-indigo-50/70 border-indigo-400' : 'bg-white border-[#E7E5E0] hover:border-stone-300'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-bold text-[#1C1917] text-sm sm:text-base">
-                {topic === 'natures' ? 'Niveau 1 : Les 10 grandes natures' : 'Niveau 1 : Les 3 types & les 9 formes'}
-              </span>
-              {bestL1 !== null && (
-                <span className="text-xs font-semibold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full shrink-0">
-                  Record : {bestL1}/20
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-stone-500 mt-1">
-              {topic === 'natures'
-                ? 'Identifier la classe grammaticale principale de chaque mot.'
-                : 'Reconnaître chaque type obligatoire (déclaratif, interrogatif, impératif) et les 9 formes.'}
-            </p>
-          </button>
-
-          <button
-            onClick={() => setLevel(2)}
-            className={`w-full text-left p-4 rounded-2xl border transition ${
-              level === 2 ? 'bg-indigo-50/70 border-indigo-400' : 'bg-white border-[#E7E5E0] hover:border-stone-300'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-bold text-[#1C1917] text-sm sm:text-base">
-                {topic === 'natures'
-                  ? 'Niveau 2 : Précision maximale & Pièges'
-                  : 'Niveau 2 : Procédés emphatiques, Pièges & Cumul'}
-              </span>
-              {bestL2 !== null && (
-                <span className="text-xs font-semibold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full shrink-0">
-                  Record : {bestL2}/20
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-stone-500 mt-1">
-              {topic === 'natures'
-                ? 'Sous-natures précises, groupes syntaxiques et pièges d\'homonymes.'
-                : 'Extraction vs détachement vs combinaison, passif vs passé composé, impersonnel et cumul de formes.'}
-            </p>
-          </button>
-        </div>
-      </div>
-
-      {/* LISTE DES EXAMENS DISPONIBLES */}
-      <div className="space-y-3">
-        <div className="text-xs font-bold uppercase tracking-wider text-stone-400 px-1">
-          Sujets disponibles — Niveau {level}
-        </div>
-
-        {/* EXAMEN 1 : TOUJOURS LE SUJET FIXE DE RÉFÉRENCE (SANS API) */}
-        <div className="bg-white rounded-3xl border border-indigo-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-3.5 min-w-0">
-            <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 ${
-              refS1Entry ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'
-            }`}>
-              {refS1Entry ? <Check className="w-4 h-4" /> : '1'}
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-semibold text-[#1C1917] text-sm sm:text-base">Examen 1 — Sujet de référence</span>
-                {refS1Entry && (
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-                    {refS1Entry.score}/20
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-stone-500 mt-0.5">
-                20 questions de référence · disponible à tout moment.
-              </p>
-            </div>
+          <div className="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out"
+              style={{ width: `${Math.round(pct)}%` }}
+            />
           </div>
-
-          <button
-            onClick={() => onStartReference(level, 1)}
-            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 transition active:scale-[0.98] inline-flex items-center justify-center gap-1.5"
-          >
-            {refS1Entry ? 'Refaire' : 'Commencer'}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center justify-between text-xs text-stone-500">
+            <span>{statusText}</span>
+            <span className="tabular-nums font-medium">{Math.round(pct)}%</span>
+          </div>
         </div>
 
-        {/* EXAMEN 2 : DEUXIÈME SÉRIE INTÉGRÉE (HORS-LIGNE) */}
-        <div className="bg-white/90 rounded-3xl border border-[#E7E5E0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-3.5 min-w-0">
-            <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 ${
-              refS2Entry ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-100 text-stone-600'
-            }`}>
-              {refS2Entry ? <Check className="w-4 h-4" /> : '2'}
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-semibold text-[#1C1917] text-sm sm:text-base">Examen 2 — Deuxième série</span>
-                {refS2Entry && (
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-                    {refS2Entry.score}/20
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-stone-500 mt-0.5">
-                20 nouvelles questions distinctes du premier sujet.
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={() => onStartReference(level, 2)}
-            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold shrink-0 transition active:scale-[0.98] inline-flex items-center justify-center gap-1.5"
-          >
-            {refS2Entry ? 'Refaire' : 'Commencer'}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        {/* SUJETS ADAPTÉS DÉJÀ PASSÉS */}
-        {customEntries.map((entry, idx) => (
-          <div
-            key={entry.id}
-            className="bg-white/90 rounded-3xl border border-[#E7E5E0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          >
-            <div className="flex items-start gap-3.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
-                {idx + 3}
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-semibold text-[#1C1917] text-sm sm:text-base">{entry.title}</span>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-                    {entry.score}/{entry.total || 20}
-                  </span>
-                </div>
-                <p className="text-xs text-stone-500 mt-0.5">
-                  Passé le {entry.date} · 20 questions ajustées à ton parcours.
-                </p>
-              </div>
-            </div>
-
-            <button
-              onClick={() => onStartSaved(level, entry)}
-              className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold shrink-0 transition active:scale-[0.98] inline-flex items-center justify-center gap-1.5"
-            >
-              Refaire
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        ))}
-
-        {/* BOUTON SOBRE POUR CRÉER UN NOUVEAU SUJET ADAPTÉ */}
-        <div className="pt-1 space-y-2.5">
+        <div className="text-center pt-1">
           <button
             type="button"
-            onClick={() => onStartAdaptive(level)}
-            className="w-full py-3.5 px-5 rounded-3xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition active:scale-[0.99] inline-flex items-center justify-center gap-2"
+            onClick={onCancel}
+            className="px-4 py-2 rounded-2xl text-xs font-medium text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition"
           >
-            <RefreshCw className="w-4 h-4" />
-            Nouvel examen adapté à mon niveau
+            Annuler
           </button>
-
-          {examError === 'NO_API_KEY' && (
-            <div className="p-3.5 rounded-2xl bg-white border border-[#E7E5E0] flex items-center justify-between gap-3 text-xs text-stone-600">
-              <span>Ajoute une clé dans les paramètres pour composer de nouveaux sujets adaptés.</span>
-              <button
-                type="button"
-                onClick={onOpenKeyModal}
-                className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-[#1C1917] font-semibold shrink-0 transition"
-              >
-                Paramètres
-              </button>
-            </div>
-          )}
-
-          {examError && examError !== 'NO_API_KEY' && (
-            <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950">
-              {examError}
-            </div>
-          )}
-
-          {!hasApiKey && !examError && (
-            <p className="text-[11px] text-stone-400 text-center px-2">
-              Les examens 1 et 2 fonctionnent sans réglage. Une clé dans les paramètres permet de composer des sujets supplémentaires ajustés à vos résultats.
-            </p>
-          )}
         </div>
       </div>
     </div>
   );
 }
 
+function ExamIntroView({ evaluations, onStart }) {
+  return (
+    <div className="space-y-6 sm:space-y-8">
+      <div>
+        <h1 className="text-xl sm:text-2xl font-bold text-[#1C1917]">Évaluations /20</h1>
+        <p className="text-xs sm:text-sm text-stone-500 mt-1">
+          20 questions par évaluation, avec correction détaillée et fiches liées.
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        {EVAL_CATALOG.map((item, idx) => {
+          const meta = evaluations?.[item.id] || DEFAULT_EVAL_META;
+          const doneOnce = (meta.attempts || 0) > 0;
+          const isGeneral = item.id === 'general';
+
+          return (
+            <div
+              key={item.id}
+              className={`p-5 rounded-3xl border transition duration-200 ${
+                isGeneral
+                  ? 'bg-white border-indigo-200 shadow-xs'
+                  : 'bg-white/90 border-[#E7E5E0] hover:bg-white'
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <div
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 ${
+                      doneOnce
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : isGeneral
+                        ? 'bg-indigo-100 text-indigo-700'
+                        : 'bg-stone-100 text-stone-600'
+                    }`}
+                  >
+                    {doneOnce ? <Check className="w-4 h-4" /> : idx + 1}
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-[#1C1917] text-sm sm:text-base">
+                        {item.title}
+                      </span>
+                      {meta.bestScore !== null && (
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                          Record : {meta.bestScore}/20
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => onStart(item.id)}
+                  className={`w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-2xl text-xs font-semibold shrink-0 transition active:scale-[0.98] inline-flex items-center justify-center gap-1.5 ${
+                    isGeneral
+                      ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                      : 'bg-[#1C1917] hover:bg-stone-800 text-white'
+                  }`}
+                >
+                  {doneOnce ? 'Nouveau sujet' : 'Commencer'}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function ExamPlayer({
-  topic,
-  level,
+  mode,
   examTitle,
   initialQuestions,
   isRetryErrors,
-  hasApiKey,
   onClose,
   onRecordResult,
   onContextChange,
   onFinish,
   onRetryErrors,
-  onNewAdaptiveExam,
-  onRestart
+  onNewEvaluation
 }) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -4638,22 +4477,18 @@ function ExamPlayer({
   }, [initialQuestions]);
 
   const q = initialQuestions[index];
-  const getQuestionPrompt = useCallback(
-    (item) => {
-      if (item?.prompt) return item.prompt;
-      return level === 1 ? 'Quelle est la nature du mot surligné ?' : 'Quelle est la nature précise (ou le groupe) ?';
-    },
-    [level]
-  );
+  const getQuestionPrompt = useCallback((item) => {
+    if (item?.prompt) return item.prompt;
+    return 'Quelle est la nature précise (ou le groupe) ?';
+  }, []);
 
   useEffect(() => {
-    const topicLabel = topic === 'natures' ? '10 Natures' : 'Types & Formes';
     if (finished || !q) {
-      onContextChange({ screen: `${examTitle || `Examen Niveau ${level}`} (${topicLabel}) terminé`, exercise: null });
+      onContextChange({ screen: `Évaluation « ${examTitle} » terminée`, exercise: null });
       return;
     }
     onContextChange({
-      screen: `${examTitle || `Examen Niveau ${level}`} (${topicLabel} · Question ${index + 1}/${initialQuestions.length})`,
+      screen: `Évaluation « ${examTitle} » (Question ${index + 1}/${initialQuestions.length})`,
       exercise: {
         type: 'exam',
         sentence: q.sentence,
@@ -4665,7 +4500,7 @@ function ExamPlayer({
         explanation: q.expRight
       }
     });
-  }, [finished, q, index, initialQuestions.length, level, topic, examTitle, onContextChange, getQuestionPrompt]);
+  }, [finished, q, index, initialQuestions.length, examTitle, onContextChange, getQuestionPrompt]);
 
   const handlePick = useCallback(
     (optIdx) => {
@@ -4674,7 +4509,13 @@ function ExamPlayer({
         q.natureId,
         isRight,
         !isRight
-          ? { sentence: q.sentence, target: q.target || getQuestionPrompt(q), chosen: q.options[optIdx], correct: q.options[q.answer], natureId: q.natureId }
+          ? {
+              sentence: q.sentence,
+              target: q.target || getQuestionPrompt(q),
+              chosen: q.options[optIdx],
+              correct: q.options[q.answer],
+              natureId: q.natureId
+            }
           : null
       );
       const updated = { ...answers, [index]: optIdx };
@@ -4731,7 +4572,7 @@ function ExamPlayer({
             <div className="space-y-6">
               <div className="bg-white rounded-3xl border border-[#E7E5E0] p-8 text-center space-y-5 shadow-xs">
                 <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">
-                  {isRetryErrors ? 'Rattrapage des erreurs' : examTitle || `Examen Niveau ${level}`}
+                  {isRetryErrors ? 'Rattrapage des erreurs' : examTitle}
                 </div>
                 <div className="text-5xl font-bold text-indigo-600">
                   {score} <span className="text-2xl text-stone-300">/ {initialQuestions.length}</span>
@@ -4746,20 +4587,15 @@ function ExamPlayer({
                       Rejouer uniquement mes erreurs ({wrongItems.length})
                     </button>
                   )}
-                  {hasApiKey && (
-                    <button
-                      onClick={onNewAdaptiveExam}
-                      className="w-full py-3 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2"
-                    >
-                      <RefreshCw className="w-4 h-4" />
-                      Passer un nouveau sujet adapté
-                    </button>
-                  )}
-                  <button onClick={onRestart} className="w-full py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-sm transition">
-                    Refaire ce sujet
+                  <button
+                    onClick={onNewEvaluation}
+                    className="w-full py-3 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                    Nouvelle évaluation
                   </button>
                   <button onClick={onClose} className="w-full py-2.5 rounded-2xl text-stone-500 hover:text-stone-800 text-sm transition">
-                    Retour aux examens
+                    Retour aux évaluations
                   </button>
                 </div>
               </div>
@@ -4787,6 +4623,13 @@ function ExamPlayer({
             </div>
           ) : (
             <div className="bg-white rounded-3xl border border-[#E7E5E0] p-7 sm:p-8 space-y-6 shadow-xs">
+              {mode === 'general' && (
+                <div className="text-center">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-500 text-[11px] font-medium">
+                    {PHRASES_SHEET_IDS.has(q.natureId) ? 'Types & Formes' : '10 Natures'}
+                  </span>
+                </div>
+              )}
               <div className="text-xl sm:text-2xl font-medium text-[#1C1917] text-center py-4 leading-relaxed">
                 {renderHighlighted(q.sentence, q.target)}
               </div>
@@ -4824,6 +4667,7 @@ function ExamPlayer({
     </div>
   );
 }
+
 
 // ============================================================================
 // 11. ASSISTANT DISCRET (GÉNÉRATEUR DE QCM À LA VOLÉE + MARKDOWN PROPRE)
@@ -5198,6 +5042,7 @@ EXPLICATION: Explication claire et rigoureuse + test infaillible pour retenir
     </div>
   );
 }
+
 
 
 // ============================================================================
