@@ -29,7 +29,8 @@ import {
   Smartphone,
   Map,
   GraduationCap,
-  Trash2
+  Trash2,
+  LayoutGrid
 } from 'lucide-react';
 
 // ============================================================================
@@ -3564,14 +3565,24 @@ export default function App() {
                 ))}
               </nav>
 
-              <button
-                onClick={() => setShowKeyModal(true)}
-                className="p-2 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition shrink-0"
-                title="Clé API"
-                aria-label="Paramètres clé API"
-              >
-                <Key className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-0.5 shrink-0">
+                <a
+                  href="https://valouche-22.github.io/Les-Maitres/"
+                  className="p-2 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition"
+                  title="Les Maîtres"
+                  aria-label="Retour au menu des Maîtres"
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={() => setShowKeyModal(true)}
+                  className="p-2 rounded-full text-stone-400 hover:text-[#1C1917] hover:bg-stone-200/60 transition"
+                  title="Clé API"
+                  aria-label="Paramètres clé API"
+                >
+                  <Key className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </header>
 
