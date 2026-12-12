@@ -2331,6 +2331,7 @@ function shuffle(arr) {
   return copy;
 }
 
+
 function renderHighlighted(sentence, target) {
   if (!target || !sentence) return sentence;
   const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -4923,6 +4924,8 @@ function ExamPlayer({
   const [draftAxes, setDraftAxes] = useState({});
   const [finished, setFinished] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [correctionMode, setCorrectionMode] = useState(null); // 'immediate' | 'end'
+  const [feedback, setFeedback] = useState(null);
 
   useEffect(() => {
     setIndex(0);
@@ -4930,6 +4933,8 @@ function ExamPlayer({
     setDraftAxes({});
     setFinished(false);
     setShowHint(false);
+    setCorrectionMode(null);
+    setFeedback(null);
   }, [initialQuestions]);
 
   const q = initialQuestions[index];
@@ -4976,6 +4981,10 @@ function ExamPlayer({
       );
       const updated = { ...answers, [index]: recordedAns };
       setAnswers(updated);
+      if (correctionMode === 'immediate') {
+        setFeedback({ isRight, chosenStr, correctStr });
+        return;
+      }
       setDraftAxes({});
       setShowHint(false);
       if (index + 1 >= initialQuestions.length) {
@@ -4989,8 +4998,24 @@ function ExamPlayer({
         setIndex((i) => i + 1);
       }
     },
-    [answers, index, initialQuestions, q, onFinish, onRecordResult, getQuestionPrompt]
+    [answers, index, initialQuestions, q, onFinish, onRecordResult, getQuestionPrompt, correctionMode]
   );
+
+  const continueAfterFeedback = useCallback(() => {
+    setFeedback(null);
+    setDraftAxes({});
+    setShowHint(false);
+    if (index + 1 >= initialQuestions.length) {
+      const finalScore = initialQuestions.reduce(
+        (acc, item, i) => acc + (isExamAnswerCorrect(item, answers[i]) ? 1 : 0),
+        0
+      );
+      setFinished(true);
+      onFinish(finalScore);
+    } else {
+      setIndex((i) => i + 1);
+    }
+  }, [answers, index, initialQuestions, onFinish]);
 
   const handlePick = useCallback(
     (optIdx) => {
@@ -5014,8 +5039,15 @@ function ExamPlayer({
   }, [q, allDraftAxesPicked, draftAxes, advanceWithAnswer]);
 
   useEffect(() => {
-    if (finished || !q) return;
+    if (finished || !q || correctionMode === null) return;
     const onKeyDown = (e) => {
+      if (feedback) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          continueAfterFeedback();
+        }
+        return;
+      }
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if (e.key.toLowerCase() === 'h' && q.hint) {
         e.preventDefault();
@@ -5036,7 +5068,7 @@ function ExamPlayer({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [finished, q, allDraftAxesPicked, handlePick, handleSubmitDraftAxes]);
+  }, [finished, q, allDraftAxesPicked, handlePick, handleSubmitDraftAxes, correctionMode, feedback, continueAfterFeedback]);
 
   const score = initialQuestions.reduce((acc, item, i) => acc + (isExamAnswerCorrect(item, answers[i]) ? 1 : 0), 0);
   const wrongItems = initialQuestions.filter((item, i) => !isExamAnswerCorrect(item, answers[i]));
@@ -5118,6 +5150,27 @@ function ExamPlayer({
                 })}
               </div>
             </div>
+          ) : correctionMode === null ? (
+            <div className="bg-white rounded-3xl border border-[#E7E5E0] p-6 sm:p-8 space-y-5 shadow-xs text-center">
+              <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">{examTitle}</div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917]">Comment veux-tu la correction ?</h2>
+              <div className="space-y-2.5 pt-1">
+                <button
+                  onClick={() => setCorrectionMode('immediate')}
+                  className="w-full py-4 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition text-left"
+                >
+                  Au fur et à mesure
+                  <span className="block text-xs font-normal text-indigo-100 mt-0.5">Tu vois la bonne réponse et l'explication après chaque question, pour apprendre de tes erreurs tout de suite.</span>
+                </button>
+                <button
+                  onClick={() => setCorrectionMode('end')}
+                  className="w-full py-4 px-5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold transition text-left"
+                >
+                  À la fin, comme un vrai examen
+                  <span className="block text-xs font-normal text-stone-300 mt-0.5">Aucun retour avant la dernière question, puis la correction détaillée complète.</span>
+                </button>
+              </div>
+            </div>
           ) : (
             <div className="bg-white rounded-3xl border border-[#E7E5E0] p-6 sm:p-8 space-y-6 shadow-xs">
               {mode === 'general' && (
@@ -5152,9 +5205,14 @@ function ExamPlayer({
                                 <button
                                   key={optIdx}
                                   type="button"
+                                  disabled={!!feedback}
                                   onClick={() => setDraftAxes((prev) => ({ ...prev, [axIdx]: optIdx }))}
                                   className={`px-3 py-3 rounded-2xl border text-xs sm:text-sm transition active:scale-[0.98] text-center ${
-                                    isSelected
+                                    feedback && optIdx === ax.answer
+                                      ? 'bg-emerald-600 border-emerald-600 text-white font-semibold shadow-xs'
+                                      : feedback && isSelected
+                                      ? 'bg-amber-500 border-amber-500 text-white font-semibold shadow-xs'
+                                      : isSelected
                                       ? 'bg-indigo-600 border-indigo-600 text-white font-semibold shadow-xs'
                                       : 'bg-[#FAF9F6] border-[#E7E5E0] text-[#1C1917] hover:border-indigo-300 hover:bg-indigo-50/40'
                                   }`}
@@ -5169,6 +5227,7 @@ function ExamPlayer({
                     })}
                   </div>
 
+                  {!feedback && (
                   <button
                     type="button"
                     disabled={!allDraftAxesPicked}
@@ -5177,19 +5236,45 @@ function ExamPlayer({
                   >
                     Valider mes choix
                   </button>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-2.5">
                   {q.options.map((opt, idx) => (
                     <button
                       key={idx}
+                      disabled={!!feedback}
                       onClick={() => handlePick(idx)}
-                      className="w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border border-[#E7E5E0] hover:border-indigo-400 hover:bg-indigo-50/40 text-sm sm:text-base text-[#1C1917] transition active:scale-[0.99] flex items-center justify-between gap-2"
+                      className={`w-full text-left px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border text-sm sm:text-base transition flex items-center justify-between gap-2 ${
+                        feedback && idx === q.answer
+                          ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold'
+                          : feedback && answers[index] === idx
+                          ? 'border-amber-500 bg-amber-50 text-amber-900'
+                          : 'border-[#E7E5E0] hover:border-indigo-400 hover:bg-indigo-50/40 text-[#1C1917] active:scale-[0.99]'
+                      }`}
                     >
                       <span>{opt}</span>
                       <span className="hidden sm:inline text-xs text-stone-400 font-mono">{idx + 1}</span>
                     </button>
                   ))}
+                </div>
+              )}
+
+              {feedback && (
+                <div className={`rounded-2xl border p-4 sm:p-5 space-y-2 text-sm ${feedback.isRight ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
+                  <div className={`font-bold ${feedback.isRight ? 'text-emerald-800' : 'text-amber-800'}`}>
+                    {feedback.isRight ? 'Exact !' : 'Pas tout à fait.'}
+                  </div>
+                  {!feedback.isRight && <div className="text-xs text-amber-800">Ta réponse : {feedback.chosenStr}</div>}
+                  <div className="text-xs font-semibold text-emerald-700">Bonne réponse : {feedback.correctStr}</div>
+                  <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">{feedback.isRight ? q.expRight : `${q.expWrong || ''} ${q.expRight || ''}`}</p>
+                  {q.testTip && <div className="text-xs text-stone-500">💡 {q.testTip}</div>}
+                  <button
+                    onClick={continueAfterFeedback}
+                    className="w-full py-3.5 rounded-2xl bg-[#1C1917] hover:bg-stone-800 text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2"
+                  >
+                    {index + 1 >= initialQuestions.length ? 'Voir mon résultat' : 'Question suivante'} <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               )}
 
