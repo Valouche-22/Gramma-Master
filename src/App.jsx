@@ -3071,7 +3071,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
    - "sentence" : phrase française naturelle, inédite et sans faute
    - "target" : mot ou groupe exact présent dans sentence (pour nature de mot) ou "" (pour types/formes)
    - "prompt" : consigne claire et courte
-   - "options" : tableau de EXACTEMENT 4 choix distincts, sans ambiguïté grammaticale
+   - "options" : tableau de EXACTEMENT 4 choix TOUS DIFFÉRENTS les uns des autres (jamais deux options exactement identiques, jamais deux options qui disent la même chose avec d'autres mots ; des options proches mais réellement différentes restent possibles), courts et parallèles dans leur formulation, sans ambiguïté grammaticale, une seule réponse défendable. Pour une question d'orthographe ou de pluriel, propose 4 graphies différentes et demande laquelle est correcte, plutôt que des phrases « oui car… / non on devrait écrire… ». Évite les cas où deux graphies sont admises (rectifications de 1990, pluriels de composés discutés comme abat-jour/abat-jours) : choisis un exemple sans ambiguïté.
    - "answer" : entier 0, 1, 2 ou 3
    - "hint", "expRight", "expWrong", "testTip"
 3. Pour une question "axes" (uniquement sur types/formes), chaque objet contient :
@@ -3157,6 +3157,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
     const options = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()).filter(Boolean) : [];
     const answer = Number(item.answer);
     if (options.length !== 4 || !Number.isInteger(answer) || answer < 0 || answer > 3) continue;
+    if (new Set(options.map((o) => o.toLowerCase().trim())).size !== 4) continue;
 
     let natureId = validNatureIds.includes(item.natureId) ? item.natureId : '';
     if (!natureId) {
