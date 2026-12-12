@@ -4755,31 +4755,21 @@ function SheetsView({ topic }) {
 // ============================================================================
 
 function ExamLoadingScreen({ title, done, onCancel }) {
-  const [pct, setPct] = useState(12);
+  const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
-    if (done) {
-      setPct(100);
-      return;
-    }
-    const id = setInterval(() => {
-      setPct((prev) => {
-        if (prev >= 92) return prev;
-        const step = prev < 45 ? 7 : prev < 75 ? 4 : 1.5;
-        return Math.min(92, Math.round((prev + step) * 10) / 10);
-      });
-    }, 320);
+    if (done) return;
+    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(id);
   }, [done]);
 
-  const statusText =
-    pct < 35
-      ? 'Analyse du parcours…'
-      : pct < 70
-      ? 'Création du nouveau questionnaire…'
-      : pct < 98
-      ? 'Vérification des questions et corrigés…'
-      : 'Prêt !';
+  const statusText = done
+    ? 'Prêt !'
+    : seconds < 8
+    ? 'Analyse du parcours…'
+    : seconds < 25
+    ? 'Création du nouveau questionnaire…'
+    : 'Vérification des questions et corrigés…';
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-4">
@@ -4793,17 +4783,16 @@ function ExamLoadingScreen({ title, done, onCancel }) {
           </h2>
         </div>
 
-        <div className="space-y-2.5">
-          <div className="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out"
-              style={{ width: `${Math.round(pct)}%` }}
-            />
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-12 h-12 rounded-full border-4 border-stone-200 border-t-indigo-600 animate-spin" />
+          <div className="text-xs text-stone-500">
+            {statusText}
           </div>
-          <div className="flex items-center justify-between text-xs text-stone-500">
-            <span>{statusText}</span>
-            <span className="tabular-nums font-medium">{Math.round(pct)}%</span>
-          </div>
+          {!done && seconds >= 30 && (
+            <div className="text-[11px] text-stone-400 text-center">
+              Ça peut prendre un moment, l'IA rédige et vérifie chaque question.
+            </div>
+          )}
         </div>
 
         <div className="text-center pt-1">
