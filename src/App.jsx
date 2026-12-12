@@ -2401,8 +2401,51 @@ function renderInlineMarkdown(text) {
   });
 }
 
+
+// Convertit la notation LaTeX éventuelle de l'IA ($\\rightarrow$, etc.) en symboles Unicode lisibles
+function cleanLatexText(text) {
+  if (!text || typeof text !== 'string') return text;
+  const symbols = {
+    rightarrow: '→', leftarrow: '←', leftrightarrow: '↔',
+    Rightarrow: '⇒', Leftarrow: '⇐', Leftrightarrow: '⇔',
+    to: '→', gets: '←', mapsto: '↦', longrightarrow: '⟶',
+    times: '×', cdot: '·', div: '÷', pm: '±', mp: '∓',
+    leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠',
+    approx: '≈', equiv: '≡', sim: '∼', propto: '∝',
+    infty: '∞', partial: '∂', nabla: '∇', sqrt: '√',
+    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
+    theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', sigma: 'σ', phi: 'φ', omega: 'ω',
+    Delta: 'Δ', Sigma: 'Σ', Pi: 'Π', Omega: 'Ω',
+    in: '∈', notin: '∉', subset: '⊂', supset: '⊃', cup: '∪', cap: '∩',
+    forall: '∀', exists: '∃', emptyset: '∅',
+    degree: '°', circ: '°', percent: '%', euro: '€',
+    ldots: '…', cdots: '…', dots: '…',
+    checkmark: '✓', times_: '✗'
+  };
+  let out = text;
+  // \frac{a}{b} -> a/b ; \text{...}, \textbf{...}, \textit{...} -> contenu
+  out = out.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2');
+  out = out.replace(/\\(?:text|textbf|textit|mathrm|mathbf|mathit|operatorname|boxed)\{([^{}]*)\}/g, '$1');
+  // symboles connus
+  out = out.replace(/\\([A-Za-z]+)/g, (m, name) => (name in symbols ? symbols[name] : m));
+  // délimiteurs mathématiques
+  out = out.replace(/\$\$([\s\S]*?)\$\$/g, '$1');
+  out = out.replace(/\$([^$\n]*)\$/g, '$1');
+  out = out.replace(/\\\(([\s\S]*?)\\\)/g, '$1');
+  out = out.replace(/\\\[([\s\S]*?)\\\]/g, '$1');
+  // exposants / indices simples : x^2 -> x², x_1 -> x₁ (chiffres uniquement)
+  const sup = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+  const sub = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+  out = out.replace(/\^\{?([0-9-]+)\}?/g, (m, d) => d.split('').map((c) => sup[c] || c).join(''));
+  out = out.replace(/_\{?([0-9]+)\}?/g, (m, d) => d.split('').map((c) => sub[c] || c).join(''));
+  // accolades restantes de regroupement LaTeX
+  out = out.replace(/\\([{}%$#&_])/g, '$1');
+  return out;
+}
+
 function MarkdownText({ text }) {
   if (!text) return null;
+  text = cleanLatexText(text);
   const lines = text.split('\n');
   const elements = [];
   let listItems = [];
@@ -2480,6 +2523,7 @@ function MarkdownText({ text }) {
 
 // Parseur de blocs [[QCM]] ... [[/QCM]] générés à la volée par Gemini
 function parseAssistantResponse(rawText) {
+  rawText = cleanLatexText(rawText || '');
   const segments = [];
   const regex = /\[\[QCM\]\]([\s\S]*?)\[\[\/QCM\]\]/g;
   let lastIndex = 0;
@@ -2873,7 +2917,7 @@ async function callGeminiWithBackoff(systemInstruction, messages, apiKey) {
   const payload = {
     contents,
     systemInstruction: {
-      parts: [{ text: systemInstruction }]
+      parts: [{ text: systemInstruction + " N'utilise jamais de notation LaTeX (pas de $...$, pas de \\rightarrow) : écris les flèches et symboles directement en Unicode (→, ←, ↔, ×, ≤, ≥)." }]
     }
   };
 
@@ -3038,7 +3082,7 @@ CONTRAINTES ABSOLUES DE FIABILITÉ :
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(cleanKey)}`;
   const payload = {
     contents: [{ role: 'user', parts: [{ text: 'Génère maintenant le tableau JSON de 20 questions inédites.' }] }],
-    systemInstruction: { parts: [{ text: systemInstruction }] },
+    systemInstruction: { parts: [{ text: systemInstruction + " N'utilise jamais de notation LaTeX (pas de $...$, pas de \\rightarrow) : écris les flèches et symboles directement en Unicode (→, ←, ↔, ×, ≤, ≥)." }] },
     generationConfig: {
       responseMimeType: 'application/json',
       temperature: 0.75
